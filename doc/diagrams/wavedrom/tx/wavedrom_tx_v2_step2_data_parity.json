@@ -1,0 +1,108 @@
+{
+  "signal": [
+    {
+      "name": "UART TX Bit",
+      "wave": "35.5.5.2.5.5.4.6.",
+      "data": [
+        "STR",
+        "D0 (1)",
+        "D1 (0)",
+        "D2 (1)",
+        "... (D3..D5)",
+        "D6 (0)",
+        "D7 (1)",
+        "P (0)",
+        "STOP1"
+      ]
+    },
+    {},
+    [
+      "Controller",
+      {
+        "name": "state [2:0]",
+        "wave": "35...........4.6.",
+        "data": [
+          "STR",
+          "DATA",
+          "PARITY",
+          "STOP1"
+        ]
+      },
+      {
+        "name": "clr_bit",
+        "wave": "10...........1..."
+      },
+      {
+        "name": "bit_last",
+        "wave": "0..........1.0..."
+      },
+      {
+        "name": "tick_last",
+        "wave": "10101010|.101010."
+      },
+      {
+        "name": "tx_sel [1:0]",
+        "wave": "35...........4.6.",
+        "data": [
+          "00",
+          "10 (DATA — 8:1 MUX)",
+          "11 (PAR)",
+          "01"
+        ]
+      }
+    ],
+    {},
+    [
+      "Datapath V2",
+      {
+        "name": "tx_data [7:0]",
+        "wave": "5................",
+        "data": [
+          "8'hA5 = 8'b1010_0101 (Held Static — No PISO Shift Reg)"
+        ]
+      },
+      {
+        "name": "bit_cnt [2:0]",
+        "wave": "25.5.5.2.5.5.2...",
+        "data": [
+          "0",
+          "0",
+          "1",
+          "2",
+          "...",
+          "6",
+          "7",
+          "0"
+        ]
+      },
+      {
+        "name": "data_mux_in",
+        "wave": "1..0.1.2.0.1.....",
+        "data": [
+          "..."
+        ]
+      },
+      {
+        "name": "parity_bit",
+        "wave": "4................",
+        "data": [
+          "0 (Even: ^8'hA5 = 0 — Combinational, No Parity FF)"
+        ]
+      },
+      {
+        "name": "tx (Pin)",
+        "wave": "01.0.1.2.0.1.0.1.",
+        "data": [
+          "..."
+        ]
+      }
+    ]
+  ],
+  "head": {
+    "text": "Step 2 — Direct 8:1 MUX (tx_data[bit_cnt]) & Combinational Parity (8-E-2, Data = 0xA5, Even P = 0)",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}

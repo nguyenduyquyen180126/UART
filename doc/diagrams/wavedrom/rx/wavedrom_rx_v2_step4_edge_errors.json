@@ -1,0 +1,131 @@
+{
+  "signal": [
+    {
+      "name": "Scenario",
+      "wave": "8.....|8...|8......",
+      "data": [
+        "A: False Start Glitch",
+        "B1: Err Frame",
+        "B2: Overrun & Clear"
+      ]
+    },
+    {
+      "name": "rx (Pin)",
+      "wave": "10.1..|..0.|1......"
+    },
+    {
+      "name": "rx_fsm_in (Guard)",
+      "wave": "10.1..|..01|......."
+    },
+    {},
+    [
+      "rx_controller",
+      {
+        "name": "state [2:0]",
+        "wave": "2.3..2|4672|672....",
+        "data": [
+          "IDLE",
+          "CENTER",
+          "IDLE",
+          "PAR",
+          "S1",
+          "S2",
+          "IDLE",
+          "S1",
+          "S2",
+          "IDLE"
+        ]
+      },
+      {
+        "name": "tick_cnt [3:0]",
+        "wave": "2.3232|4672|672....",
+        "data": [
+          "0",
+          "0",
+          "...",
+          "7",
+          "0",
+          "15",
+          "...",
+          "15",
+          "0",
+          "...",
+          "15",
+          "0"
+        ]
+      },
+      {
+        "name": "start_valid",
+        "wave": "0.....|....|......."
+      },
+      {
+        "name": "rx_busy",
+        "wave": "0.....|1..0|1.0...."
+      },
+      {
+        "name": "ctrl_rx_done",
+        "wave": "0.....|..10|.10...."
+      },
+      {
+        "name": "ctrl_frame_err",
+        "wave": "0.....|..10|......."
+      },
+      {
+        "name": "parity_error",
+        "wave": "0.....|.1..|0......"
+      }
+    ],
+    {},
+    [
+      "Output & Guard",
+      {
+        "name": "rx_shift [7:0]",
+        "wave": "x.....|5...|5......",
+        "data": [
+          "8'hA5",
+          "8'h3C"
+        ]
+      },
+      {
+        "name": "rx_data [7:0]",
+        "wave": "2.....|...5|5......",
+        "data": [
+          "prev",
+          "8'hA5",
+          "8'hA5 (Protected)"
+        ]
+      },
+      {
+        "name": "rx_done / rts_n",
+        "wave": "0.....|...1|.....0."
+      },
+      {
+        "name": "parity_err",
+        "wave": "0.....|...1|.....0."
+      },
+      {
+        "name": "frame_err",
+        "wave": "0.....|...1|.....0."
+      },
+      {
+        "name": "error",
+        "wave": "0.....|...1|.....0."
+      },
+      {
+        "name": "overrun",
+        "wave": "0.....|....|..1..0."
+      },
+      {
+        "name": "rx_clear (APB)",
+        "wave": "0.....|....|....10."
+      }
+    ]
+  ],
+  "head": {
+    "text": "Step 4 — Edge Cases: Glitch Rejection (A), Parity/Frame Error & rx_armed Guard (B1), Overrun Guard (B2)",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}

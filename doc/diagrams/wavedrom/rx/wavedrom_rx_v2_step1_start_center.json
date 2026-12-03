@@ -1,0 +1,121 @@
+{
+  "signal": [
+    {
+      "name": "UART Bit",
+      "wave": "23.......5.....5..",
+      "data": [
+        "IDLE",
+        "START BIT (16 Ticks)",
+        "D0 = 1 (16 Ticks)",
+        "D1 = 0"
+      ]
+    },
+    {
+      "name": "baud_tick (16x)",
+      "wave": "0..pp|pp|pp|pp|pp|"
+    },
+    {
+      "name": "rx (Pin)",
+      "wave": "10.......1.....0.."
+    },
+    {
+      "name": "rx_fsm_in (2-FF)",
+      "wave": "1.0.......1.....0."
+    },
+    {},
+    [
+      "rx_controller",
+      {
+        "name": "state [2:0]",
+        "wave": "2..3...5..........",
+        "data": [
+          "IDLE",
+          "CENTER",
+          "DATA (rx_busy = 1)"
+        ]
+      },
+      {
+        "name": "clr_baud",
+        "wave": "1..0.............."
+      },
+      {
+        "name": "tick_clr",
+        "wave": "1..0..10.........."
+      },
+      {
+        "name": "bit_clr",
+        "wave": "1......0.........."
+      },
+      {
+        "name": "rx_busy",
+        "wave": "0......1.........."
+      },
+      {
+        "name": "start_valid",
+        "wave": "0.....10.........."
+      },
+      {
+        "name": "sample_data",
+        "wave": "0...........10...."
+      }
+    ],
+    {},
+    [
+      "Datapath V2",
+      {
+        "name": "tick_cnt [3:0]",
+        "wave": "2..332352552552552",
+        "data": [
+          "0",
+          "0",
+          "1",
+          "...",
+          "7",
+          "0",
+          "...",
+          "8",
+          "9",
+          "...",
+          "15",
+          "0",
+          "...",
+          "8",
+          "9",
+          "..."
+        ]
+      },
+      {
+        "name": "bit_cnt [2:0]",
+        "wave": "2......5.....5....",
+        "data": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "rx_shift [7:0]",
+        "wave": "x......5.....5....",
+        "data": [
+          "[7:5]=0",
+          "b0=1"
+        ]
+      },
+      {
+        "name": "rx_par_acc",
+        "wave": "x......4.....4....",
+        "data": [
+          "0 (Even)",
+          "1 (0^1)"
+        ]
+      }
+    ]
+  ],
+  "head": {
+    "text": "Step 1 — RX Start Detection, 2-FF Sync & 16x Center Sampling (8-E-2, Data = 0xA5)",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}

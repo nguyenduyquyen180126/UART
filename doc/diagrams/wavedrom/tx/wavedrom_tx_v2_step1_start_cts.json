@@ -1,0 +1,115 @@
+{
+  "signal": [
+    {
+      "name": "UART TX Bit",
+      "wave": "2....3...5...5...5",
+      "data": [
+        "IDLE / WAIT_CTS",
+        "START (16 Ticks)",
+        "D0 = 1 (16 Ticks)",
+        "D1 = 0 (16 Ticks)",
+        "D2"
+      ]
+    },
+    {
+      "name": "baud_tick (16x)",
+      "wave": "0....pp|ppp|ppp|pp"
+    },
+    {
+      "name": "start_tx",
+      "wave": "010..............."
+    },
+    {
+      "name": "cts_n (Pin)",
+      "wave": "1.0..............."
+    },
+    {
+      "name": "cts_n_sync2",
+      "wave": "1...0............."
+    },
+    {},
+    [
+      "tx_controller",
+      {
+        "name": "state [2:0]",
+        "wave": "2.8..3...5........",
+        "data": [
+          "IDLE",
+          "WAIT_CTS",
+          "START",
+          "DATA (tx_done = 0)"
+        ]
+      },
+      {
+        "name": "tx_done",
+        "wave": "1.0..............."
+      },
+      {
+        "name": "clr_baud",
+        "wave": "1....0............"
+      },
+      {
+        "name": "clr_bit",
+        "wave": "1........0........"
+      },
+      {
+        "name": "tx_sel [1:0]",
+        "wave": "2....3...5........",
+        "data": [
+          "01 (MARK)",
+          "00 (START)",
+          "10 (DATA — 8:1 MUX)"
+        ]
+      }
+    ],
+    {},
+    [
+      "Datapath V2",
+      {
+        "name": "tick_cnt [3:0]",
+        "wave": "2....3323552555255",
+        "data": [
+          "0",
+          "0",
+          "1",
+          "...",
+          "15",
+          "0",
+          "1",
+          "...",
+          "15",
+          "0",
+          "1",
+          "...",
+          "15",
+          "0"
+        ]
+      },
+      {
+        "name": "tick_last",
+        "wave": "0.......10..10..10"
+      },
+      {
+        "name": "bit_cnt [2:0]",
+        "wave": "2........5...5...5",
+        "data": [
+          "0",
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "name": "tx (Pin)",
+        "wave": "1....0...1...0...1"
+      }
+    ]
+  ],
+  "head": {
+    "text": "Step 1 — TX Start Request, 2-FF cts_n Sync, WAIT_CTS → START → DATA & 16x Tick (8-E-2, Data = 0xA5)",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}

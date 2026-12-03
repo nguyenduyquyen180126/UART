@@ -1,0 +1,107 @@
+{
+  "signal": [
+    {
+      "name": "UART Bit",
+      "wave": "4..6...7...2.....",
+      "data": [
+        "PARITY (0)",
+        "STOP1 (1)",
+        "STOP2 (1)",
+        "IDLE (Mark)"
+      ]
+    },
+    {
+      "name": "baud_tick (16x)",
+      "wave": "pp|.pp|.pl......."
+    },
+    {
+      "name": "rx_fsm_in",
+      "wave": "0..1............."
+    },
+    {},
+    [
+      "rx_controller",
+      {
+        "name": "state [2:0]",
+        "wave": "46...7...2.......",
+        "data": [
+          "PAR",
+          "STOP1",
+          "STOP2",
+          "IDLE (Early Return — skips 2nd half of STOP2)"
+        ]
+      },
+      {
+        "name": "tick_cnt [3:0]",
+        "wave": "4622672272.......",
+        "data": [
+          "15",
+          "0",
+          "...",
+          "...",
+          "15",
+          "0",
+          "...",
+          "...",
+          "15",
+          "0"
+        ]
+      },
+      {
+        "name": "clr_baud",
+        "wave": "0........1......."
+      },
+      {
+        "name": "tick_clr",
+        "wave": "0........1......."
+      },
+      {
+        "name": "rx_busy",
+        "wave": "1........0......."
+      },
+      {
+        "name": "ctrl_rx_done",
+        "wave": "0.......10......."
+      },
+      {
+        "name": "ctrl_frame_err",
+        "wave": "1..0............."
+      }
+    ],
+    {},
+    [
+      "Output Regs",
+      {
+        "name": "rx_data [7:0]",
+        "wave": "2........5.......",
+        "data": [
+          "prev",
+          "8'hA5 (Latched & Held)"
+        ]
+      },
+      {
+        "name": "rx_done",
+        "wave": "0........1....0.."
+      },
+      {
+        "name": "rts_n",
+        "wave": "0........1....0.."
+      },
+      {
+        "name": "rx_clear (APB)",
+        "wave": "0............10.."
+      },
+      {
+        "name": "error",
+        "wave": "0................"
+      }
+    ]
+  ],
+  "head": {
+    "text": "Step 3 — 2-Stop Bits (stop_b_num=1: STOP1→STOP2), Early-Return to IDLE, Output Latch & rx_clear",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}
