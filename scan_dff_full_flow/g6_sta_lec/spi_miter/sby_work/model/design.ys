@@ -1,0 +1,8 @@
+# running in /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/g6_sta_lec/spi_miter/sby_work/src/
+read -formal spi2apb_v1.v spi2apb_v2.v miter.sv
+prep -top spi2apb_miter
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

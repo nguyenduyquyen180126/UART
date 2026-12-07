@@ -1,0 +1,25 @@
+{
+  "DESIGN_NAME": "tt_um_hust_apb_uart",
+  "VERILOG_FILES": [
+    "dir::tt_um_hust_apb_uart.v",
+    "dir::apb_regs.v",
+    "dir::apb_uart.v",
+    "dir::bit_cnt.v",
+    "dir::rx_baud_gen.v",
+    "dir::rx_controller.v",
+    "dir::rx_uart.v",
+    "dir::spi2apb.v",
+    "dir::tick_cnt.v",
+    "dir::top_uart.v",
+    "dir::tx_baud_gen.v",
+    "dir::tx_bit_cnt.v",
+    "dir::tx_controller.v",
+    "dir::tx_tick_cnt.v",
+    "dir::tx_uart.v"
+  ],
+  "DIE_AREA": "0 0 161.00 111.52",
+  "FP_DEF_TEMPLATE": "dir::../tt/tech/sky130A/def/tt_block_1x1_pg.def",
+  "VDD_PIN": "VPWR",
+  "GND_PIN": "VGND",
+  "RT_MAX_LAYER": "met4"
+}

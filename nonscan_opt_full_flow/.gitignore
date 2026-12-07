@@ -1,0 +1,12 @@
+# Transient simulation databases, LibreLane runs, cloned tt-support-tools (.git), and TT submissions
+**/work/
+**/*.wlf
+**/*.vcd
+**/*.vvp
+**/transcript
+**/wlft*
+**/__pycache__/
+*.pyc
+tinytapeout_nonscan_opt/runs/
+tinytapeout_nonscan_opt/tt/
+tinytapeout_nonscan_opt/tt_submission/

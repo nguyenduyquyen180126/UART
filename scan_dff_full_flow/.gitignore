@@ -1,0 +1,18 @@
+# Transient simulation databases, waveforms, and compiled binaries
+**/work/
+**/*.wlf
+**/*.vcd
+**/*.vvp
+**/transcript
+**/wlft*
+**/run_P*/
+**/run_H*/
+**/merged.ucdb
+**/__pycache__/
+*.pyc
+
+# LibreLane P&R runs, cloned tt-support-tools (.git), and generated TT submission bundles
+tinytapeout_scan/runs/
+tinytapeout_scan/tt/
+tinytapeout_scan/tt_submission/
+apb_uart_standalone/runs/

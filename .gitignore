@@ -70,3 +70,10 @@ build/
 
 fpga/serv_req_info.txt
 fpga/sld*
+
+# Transient EQY work directories generated at repository root
+/apb_uart_pnr/
+/apb_uart_scan/
+/tt_pnr_nonscan_opt/
+/tt_pnr_scan/
+/tt_um_scan_prepnr/
