@@ -1,0 +1,2269 @@
+
+Cadence Voltus(TM) IC Power Integrity Solution.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s089_1, built Fri Mar 7 10:32:07 PST 2025
+Options:	-stylus -batch -cpus 4 -no_gui -files scripts/run_voltus_ir.tcl -log reports/final/voltus_ir.log 
+Date:		Wed Dec 16 20:09:49 2026
+Host:		edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*AMD EPYC 7402 24-Core Processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[20:09:49.444353] Configured Lic search path (23.02-s006): 5280@192.168.32.10
+
+		vtsxl	Voltus Power Integrity Solution XL	23.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Change the soft stacksize limit to 0.2%RAM (773 mbytes). Set global soft_stack_size_limit to change the value.
+set_multi_cpu_usage -local_cpu 4
+environment variable TMPDIR is '/tmp/ssv_tmpdir_6900_0440f37a-d57a-49b9-8be4-9fb09f828dff_iUxA2W'.
+#@ Processing -execute option
+@voltus 1> 
+#@ Processing -files option
+Sourcing tcl/tk file 'scripts/run_voltus_ir.tcl' ...
+@voltus 1> source scripts/run_voltus_ir.tcl
+#@ Begin verbose source scripts/run_voltus_ir.tcl (pre)
+@file 1: # =============================================================================
+@file 2: # Voltus 23.14 Step 12: Static IR-Drop Signoff (Real VCD + Vectorless, TT 25C 1.8V)
+@file 3: # Usage: voltus -stylus -batch -cpus 4 -no_gui -files scripts/run_voltus_ir.tcl -log reports/final/voltus_ir.log
+@file 4: # =============================================================================
+@file 5:
+@file 6: file mkdir reports/final outputs/final/pgv_techonly \
+    reports/final/voltus_pwr_vcd reports/final/voltus_ir_vcd \
+    reports/final/voltus_pwr_vectorless reports/final/voltus_ir_vectorless
+@file 9:
+@@file 10: set_multi_cpu_usage -local_cpu 4
+@file 11:
+@file 12: # --- 1. Load Signoff Physical + MMMC + Netlist + DEF + SPEF ---
+@@file 13: read_physical -lefs { \
+    /PDK/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef \
+    /PDK/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef \
+}
+
+Loading LEF file /PDK/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef ...
+
+Loading LEF file /PDK/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef ...
+WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /PDK/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+**WARN: (IMPLF-108):	There is no overlap layer defined in any LEF file
+so you are unable to create rectilinear partition in a hierarchical flow.
+Set DBUPerIGU to M1 pitch 460.
+**WARN: (IMPLF-201):	Pin 'X' in macro 'sky130_fd_sc_hd__probec_p_8' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+**WARN: (IMPLF-201):	Pin 'X' in macro 'sky130_fd_sc_hd__probe_p_8' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+**WARN: (IMPLF-201):	Pin 'LO' in macro 'sky130_fd_sc_hd__macro_sparecell' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+**WARN: (IMPLF-201):	Pin 'HI' in macro 'sky130_fd_sc_hd__conb_1' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+**WARN: (IMPLF-201):	Pin 'LO' in macro 'sky130_fd_sc_hd__conb_1' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+@@file 17: read_mmmc scripts/mmmc.tcl
+#@ Begin verbose source scripts/mmmc.tcl (pre)
+@file 1: # =============================================================================
+@file 2: # Innovus 21.19 Multi-Mode Multi-Corner (MMMC) Configuration for SKY130 HD
+@file 3: # 3 Corners (SS 100C 1.60V, TT 25C 1.80V, FF -40C 1.95V) x 2 Modes (func, scan)
+@file 4: # =============================================================================
+@file 5:
+@file 6: set LIB_DIR "/PDK/sky130_fd_sc_hd/lib"
+@file 7: set QRC_TCH "/PDK/sky130qrc.tch"
+@file 8:
+@file 9: # Library sets
+@@file 10: create_library_set -name lib_ss -timing [list "${LIB_DIR}/sky130_fd_sc_hd__ss_100C_1v60.lib"]
+@@file 11: create_library_set -name lib_tt -timing [list "${LIB_DIR}/sky130_fd_sc_hd__tt_025C_1v80.lib"]
+@@file 12: create_library_set -name lib_ff -timing [list "${LIB_DIR}/sky130_fd_sc_hd__ff_n40C_1v95.lib"]
+@file 13:
+@file 14: # Operating / timing conditions
+@@file 15: create_timing_condition -name tc_ss -library_sets [list lib_ss]
+@@file 16: create_timing_condition -name tc_tt -library_sets [list lib_tt]
+@@file 17: create_timing_condition -name tc_ff -library_sets [list lib_ff]
+@file 18:
+@file 19: # RC Corners using SKY130 QRC techfile
+@@file 20: create_rc_corner -name rc_max \
+    -temperature 100 \
+    -pre_route_res 1 \
+    -post_route_res 1 \
+    -pre_route_cap 1 \
+    -post_route_cap 1 \
+    -post_route_cross_cap 1 \
+    -pre_route_clock_res 0 \
+    -pre_route_clock_cap 0 \
+    -qrc_tech "${QRC_TCH}"
+@file 30:
+@@file 31: create_rc_corner -name rc_nom \
+    -temperature 25 \
+    -pre_route_res 1 \
+    -post_route_res 1 \
+    -pre_route_cap 1 \
+    -post_route_cap 1 \
+    -post_route_cross_cap 1 \
+    -pre_route_clock_res 0 \
+    -pre_route_clock_cap 0 \
+    -qrc_tech "${QRC_TCH}"
+@file 41:
+@@file 42: create_rc_corner -name rc_min \
+    -temperature -40 \
+    -pre_route_res 1 \
+    -post_route_res 1 \
+    -pre_route_cap 1 \
+    -post_route_cap 1 \
+    -post_route_cross_cap 1 \
+    -pre_route_clock_res 0 \
+    -pre_route_clock_cap 0 \
+    -qrc_tech "${QRC_TCH}"
+@file 52:
+@file 53: # Delay Corners
+@@file 54: create_delay_corner -name dc_ss -timing_condition {tc_ss} -rc_corner rc_max
+@@file 55: create_delay_corner -name dc_tt -timing_condition {tc_tt} -rc_corner rc_nom
+@@file 56: create_delay_corner -name dc_ff -timing_condition {tc_ff} -rc_corner rc_min
+@file 57:
+@file 58: # Constraint Modes
+@@file 59: create_constraint_mode -name func_mode -sdc_files [list sdc/tt_um_hust_apb_uart_func.sdc]
+@@file 60: create_constraint_mode -name scan_mode -sdc_files [list sdc/tt_um_hust_apb_uart_scan.sdc]
+@file 61:
+@file 62: # Analysis Views
+@@file 63: create_analysis_view -name av_func_ss -constraint_mode func_mode -delay_corner dc_ss
+@@file 64: create_analysis_view -name av_func_tt -constraint_mode func_mode -delay_corner dc_tt
+@@file 65: create_analysis_view -name av_func_ff -constraint_mode func_mode -delay_corner dc_ff
+@@file 66: create_analysis_view -name av_scan_ss -constraint_mode scan_mode -delay_corner dc_ss
+@@file 67: create_analysis_view -name av_scan_ff -constraint_mode scan_mode -delay_corner dc_ff
+@file 68:
+@@file 69: set_analysis_view \
+    -setup [list av_func_ss av_scan_ss av_func_tt] \
+    -hold  [list av_func_ff av_scan_ff av_func_ss av_func_tt]
+Number of views requested 4 are allowed with the current licenses... continuing with set_analysis_view.
+#@ End verbose source scripts/mmmc.tcl
+Starting library reading in 'Multi-threaded flow' (with '4' threads)
+Reading   timing library /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib.
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_bleeder_1'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__diode_2'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+Read 428 cells in library sky130_fd_sc_hd__ss_100C_1v60.
+Reading   timing library /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib.
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_dc' used in group 'dc_current' on line 581 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The dc_current group 'ccsn_dc' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for dc_current group 'ccsn_dc' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 581)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_ovrf' used in group 'vector' on line 633 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_ovrf' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_ovrf' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 633)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_ovrf' used in group 'vector' on line 639 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_ovrf' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_ovrf' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 639)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_ovrf' used in group 'vector' on line 619 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_ovrf' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_ovrf' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 619)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_ovrf' used in group 'vector' on line 625 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_ovrf' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_ovrf' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 625)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 698 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 698)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 705 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 705)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 712 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 712)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 719 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 719)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 726 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 726)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 733 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 733)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 740 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 740)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 647 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 647)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 654 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 654)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 661 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 661)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 668 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 668)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 675 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 675)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 682 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 682)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 689 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 689)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 580. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_dc' used in group 'dc_current' on line 751 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The dc_current group 'ccsn_dc' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for dc_current group 'ccsn_dc' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 751)
+Message <TECHLIB-1175> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Message <TECHLIB-1256> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 750. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 993. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 1163. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 1406. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 1576. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 1819. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 1989. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 2232. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 2402. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 3041. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 3211. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 3454. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 3624. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 3867. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 4037. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 4280. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 4450. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 4693. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 4863. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+Message <TECHLIB-1173> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_bleeder_1'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__diode_2'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+Message <TECHLIB-302> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Read 428 cells in library sky130_fd_sc_hd__ff_n40C_1v95.
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'CLK_N', with  related_pin 'CLK_N' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'CLK_N', with  related_pin 'CLK_N' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'CLK_N', with  related_pin 'CLK_N' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'CLK_N', with  related_pin 'CLK_N' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'CLK', with  related_pin 'CLK' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'CLK', with  related_pin 'CLK' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfrbp_1' and for pin 'CLK', with  related_pin 'CLK' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfrbp_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfrbp_1' and for pin 'CLK', with  related_pin 'CLK' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfrbp_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+Message <TECHLIB-1442> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Library reading multithread flow ended.
+@@file 18: read_netlist outputs/final/tt_um_hust_apb_uart_final.v -top tt_um_hust_apb_uart
+#% Begin Load netlist data ... (date=12/16 20:10:13, mem=1512.3M)
+*** Begin netlist parsing (mem=2083.7M) ***
+Reading verilog netlist 'outputs/final/tt_um_hust_apb_uart_final.v'
+
+*** Memory Usage v#2 (Current mem = 2327.684M, initial mem = 852.402M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=2327.7M) ***
+#% End Load netlist data ... (date=12/16 20:10:13, total cpu=0:00:00.6, real=0:00:00.0, peak res=1643.5M, current mem=1643.5M)
+Set top cell to tt_um_hust_apb_uart.
+Building hierarchical netlist for Cell tt_um_hust_apb_uart ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 887 modules.
+** info: there are 709 stdCell insts.
+** info: there are 709 stdCell insts with at least one signal pin.
+
+*** Memory Usage v#2 (Current mem = 2605.684M, initial mem = 852.402M) ***
+@@file 19: init_design
+Set Default Input Pin Transition as 0.1 ps.
+Adjust met3 preferred direction offset from 0.34 to 0.17.
+Adjust met4 preferred direction offset from 0.46 to 0.23.
+Adjust met5 preferred direction offset from 1.7 to 0.17.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.4 defined in technology file in preferred direction.
+Generated pitch 0.69 in met4 is different from 0.92 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.68 defined in technology file in preferred direction.
+Extraction setup Started for TopCell tt_um_hust_apb_uart 
+sdc/tt_um_hust_apb_uart_func.sdc
+Summary of Active RC-Corners : 
+ 
+ Analysis View: av_func_ss
+    RC-Corner Name        : rc_max
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 100 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_scan_ss
+    RC-Corner Name        : rc_max
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 100 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_func_tt
+    RC-Corner Name        : rc_nom
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_func_ff
+    RC-Corner Name        : rc_min
+    RC-Corner Index       : 2
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_scan_ff
+    RC-Corner Name        : rc_min
+    RC-Corner Index       : 2
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+Initializing multi-corner resistance tables ...
+Starting library reading in 'Multi-threaded flow' (with '4' threads)
+Reading   timing library /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib.
+Read 428 cells in library sky130_fd_sc_hd__tt_025C_1v80.
+Library reading multithread flow ended.
+Multithreaded Timing Analysis is initialized with 4 threads
+
+Reading timing constraints file 'sdc/tt_um_hust_apb_uart_func.sdc' ...
+Current (total cpu=0:00:30.2, real=0:00:26.0, peak res=2398.3M, current mem=2398.2M)
+INFO (CTE): Constraints read successfully.
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_max_fanout                                    | 1              | 0              
+set_max_capacitance                               | 1              | 0              
+current_design                                    | 3              | 0              
+get_ports                                         | 6              | 0              
+create_clock                                      | 1              | 0              
+set_driving_cell                                  | 1              | 0              
+get_clocks                                        | 10             | 0              
+set_max_transition                                | 1              | 0              
+set_false_path                                    | 1              | 0              
+set_clock_transition                              | 2              | 0              
+set_case_analysis                                 | 1              | 0              
+set_clock_uncertainty                             | 2              | 0              
+all_inputs                                        | 1              | 0              
+all_outputs                                       | 3              | 0              
+set_output_delay                                  | 2              | 0              
+set_input_delay                                   | 4              | 0              
+set_load                                          | 1              | 0              
+------------------------------------------------------------------------------------
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2432.0M, current mem=2432.0M)
+Current (total cpu=0:00:30.3, real=0:00:26.0, peak res=2432.0M, current mem=2432.0M)
+Reading timing constraints file 'sdc/tt_um_hust_apb_uart_scan.sdc' ...
+Current (total cpu=0:00:30.4, real=0:00:26.0, peak res=2432.1M, current mem=2432.1M)
+INFO (CTE): Constraints read successfully.
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_max_fanout                                    | 1              | 0              
+set_max_capacitance                               | 1              | 0              
+current_design                                    | 3              | 0              
+all_outputs                                       | 1              | 0              
+set_driving_cell                                  | 1              | 0              
+set_output_delay                                  | 2              | 0              
+set_load                                          | 1              | 0              
+set_input_delay                                   | 2              | 0              
+all_inputs                                        | 1              | 0              
+set_clock_uncertainty                             | 2              | 0              
+set_max_transition                                | 1              | 0              
+set_case_analysis                                 | 1              | 0              
+set_clock_transition                              | 2              | 0              
+get_clocks                                        | 8              | 0              
+create_clock                                      | 1              | 0              
+get_ports                                         | 7              | 0              
+------------------------------------------------------------------------------------
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2432.4M, current mem=2432.4M)
+Current (total cpu=0:00:30.5, real=0:00:26.0, peak res=2432.4M, current mem=2432.4M)
+Total number of combinational cells: 319
+Total number of sequential cells: 68
+Total number of tristate cells: 13
+Total number of level shifter cells: 7
+Total number of power gating cells: 0
+Total number of isolation cells: 11
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 10
+List of usable buffers: sky130_fd_sc_hd__buf_1 sky130_fd_sc_hd__buf_12 sky130_fd_sc_hd__buf_16 sky130_fd_sc_hd__buf_2 sky130_fd_sc_hd__buf_4 sky130_fd_sc_hd__buf_6 sky130_fd_sc_hd__buf_8 sky130_fd_sc_hd__clkbuf_1 sky130_fd_sc_hd__clkbuf_16 sky130_fd_sc_hd__clkbuf_2 sky130_fd_sc_hd__clkbuf_4 sky130_fd_sc_hd__clkbuf_8 sky130_fd_sc_hd__dlymetal6s2s_1 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__probe_p_8
+Total number of usable buffers: 15
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: sky130_fd_sc_hd__bufinv_16 sky130_fd_sc_hd__clkinv_1 sky130_fd_sc_hd__bufinv_8 sky130_fd_sc_hd__clkinv_16 sky130_fd_sc_hd__clkinv_2 sky130_fd_sc_hd__clkinv_4 sky130_fd_sc_hd__clkinv_8 sky130_fd_sc_hd__inv_1 sky130_fd_sc_hd__clkinvlp_2 sky130_fd_sc_hd__clkinvlp_4 sky130_fd_sc_hd__inv_12 sky130_fd_sc_hd__inv_16 sky130_fd_sc_hd__inv_2 sky130_fd_sc_hd__inv_4 sky130_fd_sc_hd__inv_6 sky130_fd_sc_hd__inv_8
+Total number of usable inverters: 16
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: sky130_fd_sc_hd__bufbuf_16 sky130_fd_sc_hd__bufbuf_8 sky130_fd_sc_hd__clkdlybuf4s15_1 sky130_fd_sc_hd__clkdlybuf4s15_2 sky130_fd_sc_hd__clkdlybuf4s18_1 sky130_fd_sc_hd__clkdlybuf4s18_2 sky130_fd_sc_hd__clkdlybuf4s25_1 sky130_fd_sc_hd__clkdlybuf4s50_1 sky130_fd_sc_hd__clkdlybuf4s25_2 sky130_fd_sc_hd__clkdlybuf4s50_2 sky130_fd_sc_hd__dlygate4sd2_1 sky130_fd_sc_hd__dlygate4sd1_1 sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__dlymetal6s6s_1 sky130_fd_sc_hd__dlymetal6s4s_1
+Total number of identified usable delay cells: 15
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+@@file 20: read_def outputs/final/tt_um_hust_apb_uart_final.def
+Reading DEF file 'outputs/final/tt_um_hust_apb_uart_final.def', current time is Wed Dec 16 20:10:15 2026 ...
+--- DIVIDERCHAR '/'
+--- UnitsPerDBU = 1.0000
+Adjust met3 preferred direction offset from 0.34 to 0.17.
+Adjust met4 preferred direction offset from 0.46 to 0.23.
+Adjust met5 preferred direction offset from 1.7 to 0.17.
+Start create_tracks
+Generated pitch 3.66 in met5 is different from 3.4 defined in technology file in preferred direction.
+Generated pitch 0.69 in met4 is different from 0.92 defined in technology file in preferred direction.
+Generated pitch 0.61 in met3 is different from 0.68 defined in technology file in preferred direction.
+--- DIEAREA (0 0) (161000 111520)
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Extracting macro/IO cell pins and blockage ...... 
+Pin and blockage extraction finished
+defIn read 10000 lines...
+defIn read 20000 lines...
+DEF file 'outputs/final/tt_um_hust_apb_uart_final.def' is parsed, current time is Wed Dec 16 20:10:15 2026.
+Updating the floorplan ...
+@@file 21: read_spef outputs/final/tt_um_hust_apb_uart_ss.spef.gz -rc_corner rc_max
+@@file 22: read_spef outputs/final/tt_um_hust_apb_uart_tt.spef.gz -rc_corner rc_nom
+@@file 23: read_spef outputs/final/tt_um_hust_apb_uart_ff.spef.gz -rc_corner rc_min
+
+SPEF files for RC Corner rc_max:
+Top-level spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz'.
+
+SPEF files for RC Corner rc_nom:
+Top-level spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz'.
+
+SPEF files for RC Corner rc_min:
+Top-level spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz'.
+Start spef parsing (MEM=3185.7).
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 10 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 20 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 30 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 40 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 50 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 60 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 70 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 80 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 90 %
+The SPEF file, 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz', has encountered the error/warning message(s) during its reading.
+**WARN: (SPEF-1152):	Net 'uio_in[7] ( having pins uio_in[7] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[6] ( having pins uio_in[6] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[5] ( having pins uio_in[5] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[4] ( having pins uio_in[4] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[3] ( having pins uio_in[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[2] ( having pins uio_in[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[1] ( having pins uio_in[1] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[0] ( having pins uio_in[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'ena ( having pins ena )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+SPEF file outputs/final/tt_um_hust_apb_uart_tt.spef.gz.
+Number of Resistors     : 4261
+Number of Ground Caps   : 4874
+Number of Coupling Caps : 1468
+
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 10 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 20 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 30 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 40 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 50 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 60 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 70 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 80 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 90 %
+The SPEF file, 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz', has encountered the error/warning message(s) during its reading.
+**WARN: (SPEF-1152):	Net 'uio_in[7] ( having pins uio_in[7] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[6] ( having pins uio_in[6] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[5] ( having pins uio_in[5] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[4] ( having pins uio_in[4] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[3] ( having pins uio_in[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[2] ( having pins uio_in[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[1] ( having pins uio_in[1] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[0] ( having pins uio_in[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'ena ( having pins ena )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+SPEF file outputs/final/tt_um_hust_apb_uart_ss.spef.gz.
+Number of Resistors     : 4261
+Number of Ground Caps   : 4874
+Number of Coupling Caps : 1468
+
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 10 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 20 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 30 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 40 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 50 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 60 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 70 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 80 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 90 %
+The SPEF file, 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz', has encountered the error/warning message(s) during its reading.
+**WARN: (SPEF-1152):	Net 'uio_in[7] ( having pins uio_in[7] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[6] ( having pins uio_in[6] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (EMS-27):	Message (SPEF-1152) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+SPEF file outputs/final/tt_um_hust_apb_uart_ff.spef.gz.
+Number of Resistors     : 4261
+Number of Ground Caps   : 4874
+Number of Coupling Caps : 1468
+
+End spef parsing (MEM=3226.7 CPU=0:00:00.4 REAL=0:00:00.0).
+@file 24:
+@file 25: # --- 2. Build SKY130 Tech-Only PGV Library (VPWR=1.8V, VGND=0V, 25C) ---
+@@file 26: set_pg_library_mode \
+    -cell_type techonly \
+    -extraction_tech_file /PDK/sky130qrc.tch \
+    -power_pins {VPWR 1.8} \
+    -ground_pins {VGND} \
+    -bulk_power_pins {VPB 1.8} \
+    -bulk_ground_pins {VNB} \
+    -default_power_voltage 1.8 \
+    -temperature 25
+@@file 35: write_pg_library -out_dir outputs/final/pgv_techonly
+Started PGV Library Generator at 20:10:16 12/16/2026
+
+** INFO:  (VOLTUS_LGEN-3599): Library generation settings: 
+	Mode: TECH 
+	Capacitance: area_cap 
+	Current Distribution: estimation 
+	Grid Port Definition: LEF 
+	Grid Current Sinks: LEF pin 
+	Power Gate: no
+
+** INFO:  (VOLTUS_LGEN-3598): Processing LEF files: 
+/PDK/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+/PDK/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+
+** WARN:  (VOLTUS_LGEN-4286): The Lef Layer to Library Layer mapping for
+the layers given below may be inconsistent and lead to incorrect results.
+It is recommended to review the automatically generated Lef Layermap and
+provide a correct one manually in case of incorrect results. 
+
+	LEF LAYER NAME			LIBRARY LAYER NAME
+
+
+** INFO:  (VOLTUS_LGEN-3611): No lef leyarmap specified. Tool has
+internally generated the mapping between technology layers and lef layers
+using information in technology file and technology lef. To specify your
+own layer mapping, use set_pg_library_mode -lef_layermap.
+
+  TECH-LAYER    LEF-LAYER
+  licon    licon
+  li1    li1
+  mcon    mcon
+  met1    met1
+  via    via
+  met2    met2
+  via2    via2
+  met3    met3
+  via3    via3
+  met4    met4
+  via4    via4
+  met5    met5
+
+
+** INFO:  (VOLTUS_LGEN-4253): Multiple Via layers CONT licon  are present
+between the two Metal Layers none and li1. It is recommended to review the
+automatically generated Layer Map.
+
+** WARN:  (VOLTUS_LGEN-3086): Couldn't locate LEF layer pwell in layer map.
+Ignoring this data.
+
+** WARN:  (VOLTUS_LGEN-3086): Couldn't locate LEF layer nwell in layer map.
+Ignoring this data.
+
+** WARN:  (VOLTUS_LGEN-3087): The following LEF layers were referenced
+while parsing the LEF file /PDK/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef,
+but they do not have an entry in the layer map set_pg_library_mode
+-lef_layermap. Data on these layers was ignored:
+nwell
+pwell
+
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node LOWLVPWR has not been
+specified using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8
+as default voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node LOWLVPWR has not been
+specified using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8
+as default voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node VPWRIN has not been
+specified using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8
+as default voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node VPWRIN has not been
+specified using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8
+as default voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node LOWLVPWR has not been
+specified using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8
+as default voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node VPWRIN has not been
+specified using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8
+as default voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node LOWLVPWR has not been
+specified using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8
+as default voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** WARN:  (VOLTUS_LGEN-3577): Voltage for node KAPWR has not been specified
+using "set_pg_library_mode -power_pins -ground_pins".  Using 1.8 as default
+voltage value.
+
+** INFO:  (VOLTUS_LGEN-3606): 
+Power Grid View Generation Statistics:
+        # Total number of cells: 437 
+        # TECH view created: 437 (100%)
+Finished PGV Library Generator at 20:10:22 12/16/2026 (cpu=0:00:02, real=0:00:06)
+@file 36:
+@file 37: set tech_cl [file normalize outputs/final/pgv_techonly/techonly.cl]
+@file 38: if {![file exists $tech_cl]} {...}
+@file 46: puts "=== Using tech PGV library: $tech_cl ==="
+=== Using tech PGV library: /home/tanh_k67/uart_cadence_full_flow/outputs/final/pgv_techonly/techonly.cl ===
+@@file 47: set_db power_grid_libraries [list $tech_cl]
+@file 48:
+@file 49: # --- 3. Configure Rail Analysis BEFORE set_pg_nets (avoids view-change reset) ---
+@@file 50: set_rail_analysis_config \
+    -method static \
+    -accuracy xd \
+    -analysis_view av_func_tt \
+    -power_grid_libraries [list $tech_cl] \
+    -temperature 25 \
+    -enable_rlrp_analysis true \
+    -enable_reff_analysis true
+av_scan_ff av_func_tt av_func_ff av_scan_ss av_func_ss
+**WARN: (VOLTUS-1007):	The distributed processing (DP) mode will be made obsolete in a future release and it is recommended to use the Extensively Parallel (XP) mode. The obsolete DP mode still works in this release, but to avoid this warning and to ensure compatibility with future releases, update your scripts to use the set_rail_analysis_mode -enable_xp true..
+av_scan_ff av_func_tt av_func_ff av_scan_ss av_func_ss
+**WARN: (VOLTUS-1179):	Settings of all PG nets have been reset to default due to change in the analysis view using set_rail_analysis_mode. Re-run set_pg_nets to set threshold values based on design requirements.
+@file 58:
+@@file 59: set_pg_nets -net VPWR -voltage 1.8 -threshold 1.62 -force
+@@file 60: set_pg_nets -net VGND -voltage 0.0 -threshold 0.18 -force
+@@file 61: set_rail_analysis_domain -domain_name PD_ALL -power_nets {VPWR} -ground_nets {VGND} -threshold 0.1
+@@file 62: set_power_pads -net VPWR -format xy -file scripts/vpwr_pads.pp
+@@file 63: set_power_pads -net VGND -format xy -file scripts/vgnd_pads.pp
+@file 64:
+@file 65: # =============================================================================
+@file 66: # Run 1: Real VCD Static IR-Drop (sim/final_tt_tapeout.vcd, tb_tt_tapeout/dut)
+@file 67: # =============================================================================
+@file 68: puts "=== RUN 1/2: Starting Voltus Static Power + IR-Drop (Real VCD) ==="
+=== RUN 1/2: Starting Voltus Static Power + IR-Drop (Real VCD) ===
+@@file 69: set_power_output_dir reports/final/voltus_pwr_vcd
+@@file 70: set_db power_method static
+@@file 71: set_db power_write_static_currents true
+@file 72:
+@@file 73: read_activity_file -reset
+@@file 74: read_activity_file -format VCD -scope tb_tt_tapeout/dut sim/final_tt_tapeout.vcd
+'read_activity_file' finished successfully.
+@@file 75: propagate_activity
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE DB initialization (MEM=2417.632812 CPU=0:00:00.0 REAL=0:00:00.0) 
+#################################################################################
+# Design Name: tt_um_hust_apb_uart
+# Design Mode: 65nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (4 T). (MEM=2415.46)
+End delay calculation. (MEM=2563.77 CPU=0:00:01.6 REAL=0:00:00.0)
+sdc/tt_um_hust_apb_uart_func.sdc
+Begin loading slews from CTE ...
+Loading slews from CTE completed...
+End delay calculation (fullDC). (MEM=2560.17 CPU=0:00:01.9 REAL=0:00:00.0)
+clk(25MHz) CK: assigning clock clk to net clk
+Parsing VCD file sim/final_tt_tapeout.vcd
+
+Starting Reading VCD variables
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT)
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 10%
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 20%
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 30%
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 40%
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 50%
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 60%
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 70%
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 80%
+2026-Dec-16 20:10:26 (2026-Dec-16 13:10:26 GMT): 90%
+
+Finished Reading VCD variables
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT)
+   With this vcd command,  4515425 value changes and 0.00648768 second
+simulation time were counted for power consumption calculation.
+
+  Filename (activity)                    : sim/final_tt_tapeout.vcd
+  Names in file that matched to design   : 3670/9646
+  Annotation coverage for this file
+   (Unique nets matched/Total nets)       : 727/727 = 100%
+
+  5976 nets were found in the VCD file(s) but were not in
+  the design.  These nets are not reported because
+  'set_power_analysis_mode' -report_missing_nets' is set to false
+(default).
+
+  Total annotation coverage for all files of type VCD: 727/727 = 100%
+  Percent of VCD annotated nets with zero toggles: 23/727 = 3.16369%
+
+
+Starting Levelizing
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT)
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 10%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 20%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 30%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 40%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 50%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 60%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 70%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 80%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 90%
+
+Finished Levelizing
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT)
+
+Starting Activity Propagation
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT)
+
+Finished Activity Propagation
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT)
+
+Activity annotation summary:
+        Primary Inputs : 19/19 = 100%
+          Flop outputs : 177/177 = 100%
+  Memory/Macro outputs : 0/0 = 0%
+      Tristate outputs : 0/0 = 0%
+            Total Nets : 727/727 = 100%
+
+@@file 76: report_power -view av_func_tt -out_file reports/final/voltus_pwr_vcd/power_vcd.rpt
+env CDS_WORKAREA is set to /home/tanh_k67/uart_cadence_full_flow
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VGND
+           1.8V	    VPWR
+/home/tanh_k67/uart_cadence_full_flow/outputs/final/pgv_techonly/techonly.cl
+Using Power View: av_func_tt.
+Load RC corner of view av_func_tt
+
+Begin Power Analysis
+
+             0V	    VGND
+           1.8V	    VPWR
+
+Begin Processing Timing Library for Power Calculation
+
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2569.93MB/8451.77MB/2570.17MB)
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2570.18MB/8451.77MB/2570.19MB)
+
+Begin Processing Timing Window Data for Power Calculation
+
+clk(25MHz) CK: assigning clock clk to net clk
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2570.81MB/8451.77MB/2570.81MB)
+
+Parsing VCD file sim/final_tt_tapeout.vcd
+
+Starting Reading VCD variables
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT)
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 10%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 20%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 30%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 40%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 50%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 60%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 70%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 80%
+2026-Dec-16 20:10:29 (2026-Dec-16 13:10:29 GMT): 90%
+
+Finished Reading VCD variables
+2026-Dec-16 20:10:32 (2026-Dec-16 13:10:32 GMT)
+   With this vcd command,  4515425 value changes and 0.00648768 second
+simulation time were counted for power consumption calculation.
+
+  Filename (activity)                    : sim/final_tt_tapeout.vcd
+  Names in file that matched to design   : 3670/9646
+  Annotation coverage for this file
+   (Unique nets matched/Total nets)       : 727/727 = 100%
+
+  5976 nets were found in the VCD file(s) but were not in
+  the design.  These nets are not reported because
+  'set_power_analysis_mode' -report_missing_nets' is set to false
+(default).
+
+  Total annotation coverage for all files of type VCD: 727/727 = 100%
+  Percent of VCD annotated nets with zero toggles: 23/727 = 3.16369%
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2570.48MB/8451.77MB/2570.81MB)
+
+Begin Processing Signal Activity
+
+
+Starting Activity Propagation
+2026-Dec-16 20:10:32 (2026-Dec-16 13:10:32 GMT)
+
+Finished Activity Propagation
+2026-Dec-16 20:10:32 (2026-Dec-16 13:10:32 GMT)
+
+Activity annotation summary:
+        Primary Inputs : 19/19 = 100%
+          Flop outputs : 177/177 = 100%
+  Memory/Macro outputs : 0/0 = 0%
+      Tristate outputs : 0/0 = 0%
+            Total Nets : 727/727 = 100%
+
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2570.49MB/8451.77MB/2570.81MB)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 0
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+
+
+
+Starting Calculating power
+2026-Dec-16 20:10:32 (2026-Dec-16 13:10:32 GMT)
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 10%
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 20%
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 30%
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 40%
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 50%
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 60%
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 70%
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 80%
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT): 90%
+
+Finished Calculating power
+2026-Dec-16 20:10:33 (2026-Dec-16 13:10:33 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2576.15MB/8487.78MB/2576.16MB)
+
+Begin Processing User Attributes
+
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2576.16MB/8487.78MB/2576.23MB)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2576.23MB/8487.78MB/2576.23MB)
+
+Ended Power Analysis: (cpu=0:00:03, real=0:00:03, mem(process/total/peak)=2576.23MB/8487.78MB/2576.24MB)
+
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2576.31MB/8487.78MB/2576.31MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.09486366 	   79.9115%
+Total Switching Power:       0.02384412 	   20.0859%
+Total Leakage Power:         0.00000315 	    0.0026%
+Total Power:                 0.11871093
+-----------------------------------------------------------------------------------------
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__nor4bb_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__a221oi_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__nor3b_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__o41ai_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__sdfstp_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__a211oi_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__clkinv_2 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__sdlclkp_4 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__a21boi_0 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__or3_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__o2bb2ai_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__a221o_2 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__mux2_2 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__sedfxtp_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__nand3b_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__and2_2 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__o221ai_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__nor4b_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__or4b_2 has no power pin defined in LEF/PGV.
+
+** WARN:  (VOLTUS_POWR-3424): Cell sky130_fd_sc_hd__o21bai_1 has no power pin defined in LEF/PGV.
+
+** WARN:  (EMS-27): Message (VOLTUS_POWR-3424) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2576.88MB/8487.78MB/2576.93MB)
+
+
+Output file is reports/final/voltus_pwr_vcd/power_vcd.rpt
+@file 77:
+@file 78: set pti_vcd [lsort [glob -nocomplain reports/final/voltus_pwr_vcd/*.ptiavg]]
+@file 79: puts "=== VCD .ptiavg files: $pti_vcd ==="
+=== VCD .ptiavg files: reports/final/voltus_pwr_vcd/static_VGND.ptiavg reports/final/voltus_pwr_vcd/static_VPWR.ptiavg ===
+@file 80: if {[llength $pti_vcd] == 0} {...}
+@@file 83: set_power_data -reset
+@@file 84: set_power_data -format current $pti_vcd
+@@file 85: report_rail -type domain -output_dir reports/final/voltus_ir_vcd PD_ALL
+Both domain threshold and net threshold of associated nets have been specified for domain PD_ALL. Net threshold will be used.
+
+
+Started Rail Analysis at 20:10:33 12/16/2026
+
+ 
+Opening dproc sockets
+connection complete
+
+Multi-CPU Configuration:
+	#CPU: 4
+	Mode: local
+	Host: edabk
+
+
+Start distributed processes ...
+INFO (PRL-36): The timeout for a remote job to respond is 3600 seconds.
+
+Submit command for task runs will be: local
+INFO (PRL-725): EDP: start server on edabk:40262
+
+INFO (PRL-725): EDP: start server on edabk:56439
+
+INFO (PRL-819): Connected to edabk 48529 0 ( PID=7816 ). Wait time was 1 seconds
+
+INFO (PRL-819): Connected to edabk 34629 1 ( PID=7824 ). Wait time was 1 seconds
+
+INFO (PRL-742): EDP: all 2 edp client(s) are launched
+
+
+Running OCI  extraction for /home/tanh_k67/uart_cadence_full_flow/outputs/final/tt_um_hust_apb_uart_final.def ...
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Begin Preparing Data for Parasitic Extraction
+Extracting following DFM effects:
+MetalFill        : n/a
+WEE Effects      : OFF
+Erosion Effects  : n/a
+T/B Enlargements : n/a
+R(w) Effects     : n/a
+R(w,s) Effects   : n/a
+R(sw,st) Effects : n/a
+TC(w) Effects    : n/a
+Some effects indicate n/a because of non-availability of relevant input data (or) requested to be off.
+Ended Preparing Data for Parasitic Extraction: (cpu=0:00:01, real=0:00:00, mem(process/total/peak)=19.85MB/29729.78MB/3210.36MB)
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Begin Parasitic Extraction
+Extracting Progress:
+    0% at 20:10:38 12/16/2026
+   50% at 20:10:43 12/16/2026
+  100% at 20:10:44 12/16/2026
+Ended Parasitic Extraction: (cpu=0:00:07, real=0:00:05, mem(process/total/peak)=7.91MB/28179.36MB/3210.36MB)
+
+
+Analyze Rail Settings:
+	Temp directory: /tmp/ssv_tmpdir_6900_0440f37a-d57a-49b9-8be4-9fb09f828dff_iUxA2W
+	Output directory: reports/final/voltus_ir_vcd
+	Run directory: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/
+
+
+(proc 0) Invoking: "/Cadence/SSV231/tools.lnx86/ssvtools/bin/64bit/voltus_rail_smg -cmd reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/voltus_rail_smg.VGND.cmd -l reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/voltus_rail_smg.VGND.log" ...
+(proc 0) Begin Merging power grid
+(proc 1) Invoking: "/Cadence/SSV231/tools.lnx86/ssvtools/bin/64bit/voltus_rail_smg -cmd reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/voltus_rail_smg.VPWR.cmd -l reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/voltus_rail_smg.VPWR.log" ...
+(proc 1) Begin Merging power grid
+(proc 0) Tech reference temperature: 30
+(proc 0) Target temperature: 25
+(proc 0) 
+(proc 0) Grid Statistics of Net VGND:
+(proc 0) - NODE
+(proc 0)   Total node: 2646
+(proc 0)     Top Level grid node: 2646
+(proc 0)       Top level interface node: 2260
+(proc 0)     Missing interface node: 0
+(proc 0)     Cell internal node: 0
+(proc 0) - ELEM
+(proc 0)   Total element: 2745
+(proc 0)     Top Level grid element: 2745
+(proc 1) Tech reference temperature: 30
+(proc 1) Target temperature: 25
+(proc 0)     Cell internal element: 0
+(proc 1) 
+(proc 0) - INST
+(proc 0)   Instance logically connected: 2260
+(proc 0)     Tech: 2260
+(proc 0)     StdCell: 0
+(proc 0)     Macro:
+(proc 0)       Early: 0
+(proc 0)       IR: 0
+(proc 0)     Current Region:  0
+(proc 0)   Dropped instance due to missing/incomplete cell library: 0
+(proc 0) - TAP
+(proc 0)   Total tap: 2260
+(proc 0) 
+(proc 0) Ended Merging power grid: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=21.80MB/28238.79MB/3210.36MB)
+(proc 1) Grid Statistics of Net VPWR:
+(proc 1) - NODE
+(proc 1)   Total node: 2633
+(proc 1)     Top Level grid node: 2633
+(proc 1)       Top level interface node: 2260
+(proc 1)     Missing interface node: 0
+(proc 1)     Cell internal node: 0
+(proc 1) - ELEM
+(proc 1)   Total element: 2732
+(proc 1)     Top Level grid element: 2732
+(proc 1)     Cell internal element: 0
+(proc 1) - INST
+(proc 1)   Instance logically connected: 2260
+(proc 1)     Tech: 2260
+(proc 1)     StdCell: 0
+(proc 1)     Macro:
+(proc 1)       Early: 0
+(proc 1)       IR: 0
+(proc 1)     Current Region:  0
+(proc 1)   Dropped instance due to missing/incomplete cell library: 0
+(proc 1) - TAP
+(proc 1)   Total tap: 2260
+(proc 1) 
+(proc 1) Ended Merging power grid: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=21.82MB/26624.96MB/3210.36MB)
+
+Begin Preparing Data for Rail Analysis
+
+Net VGND
+  Power Pin Location File: /home/tanh_k67/uart_cadence_full_flow/scripts/vgnd_pads.pp
+  # Voltage Source Added/Total (%): 8/8 (100.00%)
+
+  Power Database: reports/final/voltus_pwr_vcd/static_VGND.ptiavg
+  # Current Taps Matched/Total (%): 709/709 (100.00%)
+  # Instances Matched: 709
+
+Net VPWR
+  Power Pin Location File: /home/tanh_k67/uart_cadence_full_flow/scripts/vpwr_pads.pp
+  # Voltage Source Added/Total (%): 8/8 (100.00%)
+
+  Power Database: reports/final/voltus_pwr_vcd/static_VPWR.ptiavg
+  # Current Taps Matched/Total (%): 709/709 (100.00%)
+  # Instances Matched: 709
+
+Begin PowerGrid Integrity Analysis
+
+Begin Redistribute Disconnected Cap
+Ended Redistribute Disconnected Cap: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=88.62MB/29648.19MB/3210.36MB)
+
+Ended PowerGrid Integrity Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=89.72MB/29648.19MB/3210.36MB)
+
+Ended Preparing Data for Rail Analysis: (cpu=0:00:00, real=0:00:01, mem(process/total/peak)=94.05MB/140963.46MB/3210.36MB)
+
+
+Begin Steady-State Analysis
+Ended Steady-State Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=97.65MB/140963.46MB/3210.36MB)
+
+
+Begin Report Generation
+The report generation will be performed on multiple processes and the voltus.log will be updated once all the reports are generated.
+
+
+Net VGND:
+
+
+Begin Preparing Database for Report Generation
+
+Circuit profile:
+                                                      Current    Voltage
+Layer Name                       Nodes   Resistors    Sources    Sources
+----- --------------------  ----------  ----------  ---------  ---------
+0     met4                         133         127          0          8
+1     via3                           0         126          0          0
+2     met3                         127          11          0          0
+3     via2                           0         114          0          0
+4     met2                         122           8          0          0
+5     via                            0         114          0          0
+6     met1                        2264        2245       2150          0
+                            ----------  ----------  ---------  ---------
+7     Circuit total               2647        2745       2150          8
+Ended Preparing Database for Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=288.62MB/150249.99MB/3462.55MB)
+
+Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=288.73MB/150249.99MB/3462.55MB)
+
+Begin IR Drop (Linear) Report Generation
+  Voltage: 0
+  Threshold: 0.18
+  Minimum, Average, Maximum IR Drop: 0.000V, 7.011uV, 30.945uV
+    Range 1(  27.077uV  -    30.948uV ):         7 (  0.26%)
+    Range 2(  23.209uV  -    27.077uV ):         4 (  0.15%)
+    Range 3(  19.341uV  -    23.209uV ):        12 (  0.45%)
+    Range 4(  15.473uV  -    19.341uV ):        37 (  1.40%)
+    Range 5(  11.604uV  -    15.473uV ):       168 (  6.35%)
+    Range 6(   7.736uV  -    11.604uV ):       567 ( 21.43%)
+    Range 7(   3.868uV  -     7.736uV ):      1487 ( 56.20%)
+    Range 8(    0.000V  -     3.868uV ):       364 ( 13.76%)
+    Layer with maximum IR Drop:  met1
+      met4: 6.725e-06 [0 - 6.725e-06]
+      met3: 8.5636e-06 [1.2889e-07 - 8.6925e-06]
+      met2: 1.078e-05 [1.3545e-06 - 1.2135e-05]
+      met1: 2.9398e-05 [1.5472e-06 - 3.0945e-05]
+  IR Report: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/VGND.main.rpt
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/ir_linear.gif
+Ended IR Drop (Linear) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.18MB/150249.99MB/3462.55MB)
+
+
+Begin IR Drop (Limit) Report Generation
+  Voltage: 0
+  Threshold: 0.18
+  Minimum, Average, Maximum IR Drop: 0.000V, 7.011uV, 30.945uV
+    Range 1(    0.180V  -      0.180V ):         0 (  0.00%)
+    Range 2(    0.165V  -      0.180V ):         0 (  0.00%)
+    Range 3(    0.150V  -      0.165V ):         0 (  0.00%)
+    Range 4(    0.135V  -      0.150V ):         0 (  0.00%)
+    Range 5(    0.120V  -      0.135V ):         0 (  0.00%)
+    Range 6(    0.105V  -      0.120V ):         0 (  0.00%)
+    Range 7(  90.000mV  -      0.105V ):         0 (  0.00%)
+    Range 8(  -1.000uV  -    90.000mV ):      2646 (100.00%)
+    Layer with maximum IR Drop:  met1
+      met4: 6.725e-06 [0 - 6.725e-06]
+      met3: 8.5636e-06 [1.2889e-07 - 8.6925e-06]
+      met2: 1.078e-05 [1.3545e-06 - 1.2135e-05]
+      met1: 2.9398e-05 [1.5472e-06 - 3.0945e-05]
+  IR Report: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/VGND.main.rpt
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/ir_limit.gif
+Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.19MB/150249.99MB/3462.55MB)
+
+
+Begin Tap Current Report Generation
+  Minimum, Average, Maximum Tap Current: -7.109uA, -30.675nA, 0.000A
+  Total Current: -65.951uA
+    Range 1(  -1.000GA  -    -1.000mA ):         0 (  0.00%)
+    Range 2(  -1.000mA  -  -100.000uA ):         0 (  0.00%)
+    Range 3(-100.000uA  -   -10.000uA ):         0 (  0.00%)
+    Range 4( -10.000uA  -    -1.000uA ):         7 (  0.33%)
+    Range 5(  -1.000uA  -  -100.000nA ):        92 (  4.28%)
+    Range 6(-100.000nA  -   -10.000nA ):        63 (  2.93%)
+    Range 7( -10.000nA  -    -1.000nA ):       146 (  6.79%)
+    Range 8(  -1.000nA  -      0.000A ):      1842 ( 85.67%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/tc.gif
+Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.26MB/150249.99MB/3462.55MB)
+
+
+Begin Instance Based IR Drop Report Generation
+  Minimum, Average, Maximum Instance Based IR Drop: 1.548uV, 7.401uV, 30.945uV
+    Range 1(    0.180V  -      0.180V ):         0 (  0.00%)
+    Range 2(    0.165V  -      0.180V ):         0 (  0.00%)
+    Range 3(    0.150V  -      0.165V ):         0 (  0.00%)
+    Range 4(    0.135V  -      0.150V ):         0 (  0.00%)
+    Range 5(    0.120V  -      0.135V ):         0 (  0.00%)
+    Range 6(    0.105V  -      0.120V ):         0 (  0.00%)
+    Range 7(  90.000mV  -      0.105V ):         0 (  0.00%)
+    Range 8(  -1.000uV  -    90.000mV ):      2150 (100.00%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/iv.gif
+Ended Instance Based IR Drop Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.44MB/150249.99MB/3462.55MB)
+
+
+Begin Effective Instance Voltage Report Generation
+Ended Effective Instance Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.64MB/150249.99MB/3462.55MB)
+
+
+Begin Voltage Source Current Report Generation
+  Minimum, Average, Maximum Voltage Source Current: 5.759uA, 8.244uA, 10.223uA
+  Total Current: 65.951uA
+    Range 1(   9.665uA  -    10.224uA ):         1 ( 12.50%)
+    Range 2(   9.107uA  -     9.665uA ):         2 ( 25.00%)
+    Range 3(   8.549uA  -     9.107uA ):         2 ( 25.00%)
+    Range 4(   7.991uA  -     8.549uA ):         0 (  0.00%)
+    Range 5(   7.433uA  -     7.991uA ):         0 (  0.00%)
+    Range 6(   6.875uA  -     7.433uA ):         1 ( 12.50%)
+    Range 7(   6.317uA  -     6.875uA ):         0 (  0.00%)
+    Range 8(   5.759uA  -     6.317uA ):         2 ( 25.00%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/vc.gif
+Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.69MB/150250.00MB/3462.55MB)
+
+
+Begin Resistor Current Report Generation
+  Minimum, Average, Maximum Resistor Current: 78.692pA, 0.483uA, 9.205uA
+    Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
+    Range 2( 100.000uA  -     1.000mA ):         0 (  0.00%)
+    Range 3(  10.000uA  -   100.000uA ):         0 (  0.00%)
+    Range 4(   1.000uA  -    10.000uA ):       301 ( 10.97%)
+    Range 5(   0.100uA  -     1.000uA ):      1724 ( 62.81%)
+    Range 6(  10.000nA  -     0.100uA ):       639 ( 23.28%)
+    Range 7(   1.000nA  -    10.000nA ):        37 (  1.35%)
+    Range 8(  78.684pA  -     1.000nA ):        44 (  1.60%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/rc.gif
+Ended Resistor Current Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=289.96MB/150250.00MB/3462.55MB)
+
+
+Begin Resistor Voltage Report Generation
+  Minimum, Average, Maximum Resistor Voltage: 3.638pV, 0.203uV, 4.509uV
+    Range 1(   3.945uV  -     4.509uV ):         3 (  0.11%)
+    Range 2(   3.382uV  -     3.945uV ):         6 (  0.22%)
+    Range 3(   2.818uV  -     3.382uV ):         2 (  0.07%)
+    Range 4(   2.254uV  -     2.818uV ):         7 (  0.26%)
+    Range 5(   1.691uV  -     2.254uV ):        13 (  0.47%)
+    Range 6(   1.127uV  -     1.691uV ):        66 (  2.40%)
+    Range 7(   0.564uV  -     1.127uV ):       149 (  5.43%)
+    Range 8(   3.638pV  -     0.564uV ):      2499 ( 91.04%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/rv.gif
+Ended Resistor Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.99MB/150250.00MB/3462.55MB)
+
+
+Begin Power Gate I/Idsat Report Generation
+  No data found
+Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.99MB/150250.00MB/3462.55MB)
+
+
+Begin Power Gate Voltage Report Generation
+  No data found.
+Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.02MB/150250.00MB/3462.55MB)
+
+
+Begin Resistance of the Least Resistive Path Report Generation
+  Minimum, Average, Maximum Resistance of the Least Resistive Path: 3.502Ohm, 6.697Ohm, 9.951Ohm
+    Range 1(    9.145Ohm  -      9.952Ohm ):        56 (  2.48%)
+    Range 2(    8.339Ohm  -      9.145Ohm ):       245 ( 10.84%)
+    Range 3(    7.533Ohm  -      8.339Ohm ):       425 ( 18.81%)
+    Range 4(    6.727Ohm  -      7.533Ohm ):       414 ( 18.32%)
+    Range 5(    5.921Ohm  -      6.727Ohm ):       391 ( 17.30%)
+    Range 6(    5.114Ohm  -      5.921Ohm ):       379 ( 16.77%)
+    Range 7(    4.308Ohm  -      5.114Ohm ):       263 ( 11.64%)
+    Range 8(    3.502Ohm  -      4.308Ohm ):        87 (  3.85%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/rlrp.gif
+Ended Resistance of the Least Resistive Path Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.21MB/150250.00MB/3462.55MB)
+
+
+Begin Voltage Across Vias and Contacts Report Generation
+Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.21MB/150250.00MB/3462.55MB)
+
+
+Begin Weak Grid Connectivity Report
+Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.24MB/150250.00MB/3462.55MB)
+
+
+Begin Grid Integrity Report Generation
+  # Missing Cell Power-Grid Views: 0
+  # Physically Disconnected Instances: 0
+  # Instances with Floating Power Pins: 0
+  # Disconnected Wire Segments: 0
+  # Weakly Connected Metal Segments: 2
+  # Dropped Voltage Sources: 0
+Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.32MB/150250.00MB/3462.55MB)
+
+
+Begin Effective resistance Report Generation
+  Minimum, Average, Maximum Effective Resistance: 2.138Ohm, 3.309Ohm, 4.602Ohm
+    Range 1(    4.294Ohm  -      4.603Ohm ):         3 (  0.13%)
+    Range 2(    3.986Ohm  -      4.294Ohm ):        31 (  1.37%)
+    Range 3(    3.678Ohm  -      3.986Ohm ):       480 ( 21.24%)
+    Range 4(    3.370Ohm  -      3.678Ohm ):       649 ( 28.72%)
+    Range 5(    3.062Ohm  -      3.370Ohm ):       449 ( 19.87%)
+    Range 6(    2.754Ohm  -      3.062Ohm ):       344 ( 15.22%)
+    Range 7(    2.446Ohm  -      2.754Ohm ):       234 ( 10.35%)
+    Range 8(    2.137Ohm  -      2.446Ohm ):        70 (  3.10%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VGND/effr.gif
+Ended Effective resistance Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.44MB/150249.99MB/3462.55MB)
+
+
+
+Net VPWR:
+
+
+Begin Preparing Database for Report Generation
+
+Circuit profile:
+                                                      Current    Voltage
+Layer Name                       Nodes   Resistors    Sources    Sources
+----- --------------------  ----------  ----------  ---------  ---------
+0     met4                         126         120          0          8
+1     via3                           0         126          0          0
+2     met3                         126          10          0          0
+3     via2                           0         114          0          0
+4     met2                         114           0          0          0
+5     via                            0         114          0          0
+6     met1                        2267        2248       2153          0
+                            ----------  ----------  ---------  ---------
+7     Circuit total               2634        2732       2153          8
+Ended Preparing Database for Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=288.46MB/150249.37MB/3462.55MB)
+
+Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=288.64MB/150249.37MB/3462.55MB)
+
+Begin IR Drop (Linear) Report Generation
+  Voltage: 1.8
+  Threshold: 1.62
+  Minimum, Average, Maximum IR Drop: 1.800V, 1.800V, 1.800V
+    Range 1(    1.800V  -      1.800V ):        10 (  0.38%)
+    Range 2(    1.800V  -      1.800V ):         7 (  0.27%)
+    Range 3(    1.800V  -      1.800V ):         8 (  0.30%)
+    Range 4(    1.800V  -      1.800V ):        31 (  1.18%)
+    Range 5(    1.800V  -      1.800V ):       113 (  4.29%)
+    Range 6(    1.800V  -      1.800V ):       554 ( 21.04%)
+    Range 7(    1.800V  -      1.800V ):      1553 ( 58.98%)
+    Range 8(    1.800V  -      1.800V ):       357 ( 13.56%)
+    Layer with maximum IR Drop:  met1
+      met4: 6.0797e-06 [1.8 - 1.8]
+      met3: 7.7486e-06 [1.8 - 1.8]
+      met2: 1.0133e-05 [1.8 - 1.8]
+      met1: 2.9325e-05 [1.8 - 1.8]
+  IR Report: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/VPWR.main.rpt
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/ir_linear.gif
+Ended IR Drop (Linear) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.10MB/150249.99MB/3462.55MB)
+
+
+Begin IR Drop (Limit) Report Generation
+  Voltage: 1.8
+  Threshold: 1.62
+  Minimum, Average, Maximum IR Drop: 1.800V, 1.800V, 1.800V
+    Range 1(    1.620V  -      1.620V ):         0 (  0.00%)
+    Range 2(    1.620V  -      1.635V ):         0 (  0.00%)
+    Range 3(    1.635V  -      1.650V ):         0 (  0.00%)
+    Range 4(    1.650V  -      1.665V ):         0 (  0.00%)
+    Range 5(    1.665V  -      1.680V ):         0 (  0.00%)
+    Range 6(    1.680V  -      1.695V ):         0 (  0.00%)
+    Range 7(    1.695V  -      1.710V ):         0 (  0.00%)
+    Range 8(    1.710V  -      1.800V ):      2633 (100.00%)
+    Layer with maximum IR Drop:  met1
+      met4: 6.0797e-06 [1.8 - 1.8]
+      met3: 7.7486e-06 [1.8 - 1.8]
+      met2: 1.0133e-05 [1.8 - 1.8]
+      met1: 2.9325e-05 [1.8 - 1.8]
+  IR Report: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/VPWR.main.rpt
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/ir_limit.gif
+Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.10MB/150250.00MB/3462.55MB)
+
+
+Begin Tap Current Report Generation
+  Minimum, Average, Maximum Tap Current: 0.000A, 30.632nA, 7.109uA
+  Total Current: 65.951uA
+    Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
+    Range 2( 100.000uA  -     1.000mA ):         0 (  0.00%)
+    Range 3(  10.000uA  -   100.000uA ):         0 (  0.00%)
+    Range 4(   1.000uA  -    10.000uA ):         7 (  0.33%)
+    Range 5( 100.000nA  -     1.000uA ):        92 (  4.27%)
+    Range 6(  10.000nA  -   100.000nA ):        62 (  2.88%)
+    Range 7(   1.000nA  -    10.000nA ):       149 (  6.92%)
+    Range 8(    0.000A  -     1.000nA ):      1843 ( 85.60%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/tc.gif
+Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.22MB/150250.00MB/3462.55MB)
+
+
+Begin Instance Based IR Drop Report Generation
+  Minimum, Average, Maximum Instance Based IR Drop: 1.800V, 1.800V, 1.800V
+    Range 1(    1.620V  -      1.620V ):         0 (  0.00%)
+    Range 2(    1.620V  -      1.635V ):         0 (  0.00%)
+    Range 3(    1.635V  -      1.650V ):         0 (  0.00%)
+    Range 4(    1.650V  -      1.665V ):         0 (  0.00%)
+    Range 5(    1.665V  -      1.680V ):         0 (  0.00%)
+    Range 6(    1.680V  -      1.695V ):         0 (  0.00%)
+    Range 7(    1.695V  -      1.710V ):         0 (  0.00%)
+    Range 8(    1.710V  -      1.800V ):      2153 (100.00%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/iv.gif
+Ended Instance Based IR Drop Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.59MB/150249.99MB/3462.55MB)
+
+
+Begin Effective Instance Voltage Report Generation
+
+ Avg EIV:
+  Minimum, Average, Maximum Effective Instance Voltage: 1.800V, 1.800V, 1.800V
+    Range 1(    1.800V  -      1.800V ):         6 (  0.27%)
+    Range 2(    1.800V  -      1.800V ):         2 (  0.09%)
+    Range 3(    1.800V  -      1.800V ):         3 (  0.13%)
+    Range 4(    1.800V  -      1.800V ):        32 (  1.42%)
+    Range 5(    1.800V  -      1.800V ):       141 (  6.24%)
+    Range 6(    1.800V  -      1.800V ):       354 ( 15.66%)
+    Range 7(    1.800V  -      1.800V ):      1341 ( 59.34%)
+    Range 8(    1.800V  -      1.800V ):       381 ( 16.86%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR_VGND.avg_div.gif
+  GIF Limit plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR_VGND.avg_limit_div.gif
+  **** Note: Histogram and gif file are generated based on elapsed EIV results.
+Ended Effective Instance Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.74MB/150250.00MB/3462.55MB)
+
+
+Begin Voltage Source Current Report Generation
+  Minimum, Average, Maximum Voltage Source Current: -10.014uA, -8.274uA, -5.751uA
+  Total Current: -66.191uA
+    Range 1( -10.015uA  -    -9.481uA ):         3 ( 37.50%)
+    Range 2(  -9.481uA  -    -8.948uA ):         1 ( 12.50%)
+    Range 3(  -8.948uA  -    -8.415uA ):         0 (  0.00%)
+    Range 4(  -8.415uA  -    -7.883uA ):         1 ( 12.50%)
+    Range 5(  -7.883uA  -    -7.350uA ):         1 ( 12.50%)
+    Range 6(  -7.350uA  -    -6.817uA ):         0 (  0.00%)
+    Range 7(  -6.817uA  -    -6.284uA ):         1 ( 12.50%)
+    Range 8(  -6.284uA  -    -5.750uA ):         1 ( 12.50%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/vc.gif
+Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.80MB/150250.00MB/3462.55MB)
+
+
+Begin Resistor Current Report Generation
+  Minimum, Average, Maximum Resistor Current: 0.000A, 0.480uA, 9.417uA
+    Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
+    Range 2( 100.000uA  -     1.000mA ):         0 (  0.00%)
+    Range 3(  10.000uA  -   100.000uA ):         0 (  0.00%)
+    Range 4(   1.000uA  -    10.000uA ):       383 ( 14.02%)
+    Range 5(   0.100uA  -     1.000uA ):      1191 ( 43.59%)
+    Range 6(  10.000nA  -     0.100uA ):         2 (  0.07%)
+    Range 7(   1.000nA  -    10.000nA ):         0 (  0.00%)
+    Range 8(    0.000A  -     1.000nA ):      1156 ( 42.31%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/rc.gif
+Ended Resistor Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.04MB/150250.00MB/3462.55MB)
+
+
+Begin Resistor Voltage Report Generation
+  Minimum, Average, Maximum Resistor Voltage: 0.000V, 0.199uV, 3.815uV
+    Range 1(   3.338uV  -     3.815uV ):         6 (  0.22%)
+    Range 2(   2.861uV  -     3.338uV ):         2 (  0.07%)
+    Range 3(   2.384uV  -     2.861uV ):         5 (  0.18%)
+    Range 4(   1.907uV  -     2.384uV ):        13 (  0.48%)
+    Range 5(   1.431uV  -     1.907uV ):        28 (  1.02%)
+    Range 6(   0.954uV  -     1.431uV ):        64 (  2.34%)
+    Range 7(   0.477uV  -     0.954uV ):       232 (  8.49%)
+    Range 8(    0.000V  -     0.477uV ):      2382 ( 87.19%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/rv.gif
+Ended Resistor Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.06MB/150250.00MB/3462.55MB)
+
+
+Begin Power Gate I/Idsat Report Generation
+  No data found
+Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.07MB/150250.00MB/3462.55MB)
+
+
+Begin Power Gate Voltage Report Generation
+  No data found.
+Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.09MB/150250.00MB/3462.55MB)
+
+
+Begin Resistance of the Least Resistive Path Report Generation
+  Minimum, Average, Maximum Resistance of the Least Resistive Path: 3.419Ohm, 6.583Ohm, 10.070Ohm
+    Range 1(    9.239Ohm  -     10.071Ohm ):        38 (  1.68%)
+    Range 2(    8.408Ohm  -      9.239Ohm ):       208 (  9.20%)
+    Range 3(    7.576Ohm  -      8.408Ohm ):       371 ( 16.42%)
+    Range 4(    6.745Ohm  -      7.576Ohm ):       413 ( 18.27%)
+    Range 5(    5.914Ohm  -      6.745Ohm ):       446 ( 19.73%)
+    Range 6(    5.082Ohm  -      5.914Ohm ):       407 ( 18.01%)
+    Range 7(    4.251Ohm  -      5.082Ohm ):       295 ( 13.05%)
+    Range 8(    3.419Ohm  -      4.251Ohm ):        82 (  3.63%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/rlrp.gif
+Ended Resistance of the Least Resistive Path Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.28MB/150250.01MB/3462.55MB)
+
+
+Begin Voltage Across Vias and Contacts Report Generation
+Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.29MB/150250.01MB/3462.55MB)
+
+
+Begin Weak Grid Connectivity Report
+Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.31MB/150250.01MB/3462.55MB)
+
+
+Begin Grid Integrity Report Generation
+  # Missing Cell Power-Grid Views: 0
+  # Physically Disconnected Instances: 0
+  # Instances with Floating Power Pins: 0
+  # Disconnected Wire Segments: 0
+  # Weakly Connected Metal Segments: 2
+  # Dropped Voltage Sources: 0
+Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.39MB/150250.01MB/3462.55MB)
+
+
+Begin Effective resistance Report Generation
+  Minimum, Average, Maximum Effective Resistance: 2.002Ohm, 3.255Ohm, 3.991Ohm
+    Range 1(    3.743Ohm  -      3.992Ohm ):       258 ( 11.42%)
+    Range 2(    3.494Ohm  -      3.743Ohm ):       659 ( 29.16%)
+    Range 3(    3.245Ohm  -      3.494Ohm ):       393 ( 17.39%)
+    Range 4(    2.997Ohm  -      3.245Ohm ):       239 ( 10.58%)
+    Range 5(    2.748Ohm  -      2.997Ohm ):       304 ( 13.45%)
+    Range 6(    2.500Ohm  -      2.748Ohm ):       262 ( 11.59%)
+    Range 7(    2.251Ohm  -      2.500Ohm ):       133 (  5.88%)
+    Range 8(    2.002Ohm  -      2.251Ohm ):        12 (  0.53%)
+  GIF plot: reports/final/voltus_ir_vcd/PD_ALL_25C_avg_1/Reports/VPWR/effr.gif
+Ended Effective resistance Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.51MB/150250.01MB/3462.55MB)
+
+
+Begin Domain Based REFF Report Generation
+
+Begin Domain Based Reff Generation Report Generation
+Ended Domain Based Reff Generation Report Generation
+
+Ended Domain Based REFF Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=574.36MB/150507.20MB/3742.18MB)
+
+Ended Report Generation: (cpu=0:00:00, real=0:00:07, mem(process/total/peak)=574.38MB/150507.20MB/3742.18MB)
+
+
+Rail Analysis Statistics:
+Warning messages:      0
+Error messages:        0
+
+Rail Analysis completed successfully.
+
+Finished Rail Analysis at 20:10:54 12/16/2026 (cpu=0:00:10, real=0:00:21, peak mem=3742.33MB)
+Current Voltus IC Power Integrity Solution resource usage: (total cpu=0:01:00, real=0:01:07, mem=3161.10MB)
+@file 86:
+@file 87: # =============================================================================
+@file 88: # Run 2: Vectorless Static IR-Drop (av_func_tt default switching activity)
+@file 89: # =============================================================================
+@file 90: puts "=== RUN 2/2: Starting Voltus Static Power + IR-Drop (Vectorless) ==="
+=== RUN 2/2: Starting Voltus Static Power + IR-Drop (Vectorless) ===
+@@file 91: set_power_output_dir reports/final/voltus_pwr_vectorless
+@@file 92: set_db power_method static
+@@file 93: set_db power_write_static_currents true
+@file 94:
+@@file 95: read_activity_file -reset
+@@file 96: propagate_activity
+             0V	    VGND
+           1.8V	    VPWR
+clk(25MHz) CK: assigning clock clk to net clk
+
+Starting Activity Propagation
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT)
+** INFO:  (VOLTUS_POWR-1356): No default input activity has been set. Defaulting to 0.2.
+Use 'set_default_switching_activity -input_activity' command to change the default activity value.
+
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 10%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 20%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 30%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 40%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 50%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 60%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 70%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 80%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 90%
+
+Finished Activity Propagation
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT)
+
+Activity annotation summary:
+        Primary Inputs : 1/19 = 5.26316%
+          Flop outputs : 0/177 = 0%
+  Memory/Macro outputs : 0/0 = 0%
+      Tristate outputs : 0/0 = 0%
+            Total Nets : 1/727 = 0.137552%
+
+@@file 97: report_power -view av_func_tt -out_file reports/final/voltus_pwr_vectorless/power_vectorless.rpt
+env CDS_WORKAREA is set to /home/tanh_k67/uart_cadence_full_flow
+/home/tanh_k67/uart_cadence_full_flow/outputs/final/pgv_techonly/techonly.cl
+Using Power View: av_func_tt.
+Load RC corner of view av_func_tt
+             0V	    VGND
+           1.8V	    VPWR
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 0
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+
+
+
+Starting Calculating power
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT)
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 10%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 20%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 30%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 40%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 50%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 60%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 70%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 80%
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT): 90%
+
+Finished Calculating power
+2026-Dec-16 20:13:54 (2026-Dec-16 13:13:54 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2587.45MB/8495.78MB/3742.33MB)
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2587.45MB/8495.78MB/3742.33MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.09021094 	   76.9904%
+Total Switching Power:       0.02695767 	   23.0070%
+Total Leakage Power:         0.00000311 	    0.0027%
+Total Power:                 0.11717173
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2587.46MB/8495.78MB/3742.33MB)
+
+
+Output file is reports/final/voltus_pwr_vectorless/power_vectorless.rpt
+@file 98:
+@file 99: set pti_vec [lsort [glob -nocomplain reports/final/voltus_pwr_vectorless/*.ptiavg]]
+@file 100: puts "=== Vectorless .ptiavg files: $pti_vec ==="
+=== Vectorless .ptiavg files: reports/final/voltus_pwr_vectorless/static_VGND.ptiavg reports/final/voltus_pwr_vectorless/static_VPWR.ptiavg ===
+@file 101: if {[llength $pti_vec] == 0} {...}
+@@file 104: set_power_data -reset
+@@file 105: set_power_data -format current $pti_vec
+@@file 106: report_rail -type domain -output_dir reports/final/voltus_ir_vectorless PD_ALL
+Both domain threshold and net threshold of associated nets have been specified for domain PD_ALL. Net threshold will be used.
+
+
+Started Rail Analysis at 20:13:54 12/16/2026
+
+ 
+Opening dproc sockets
+connection complete
+
+Multi-CPU Configuration:
+	#CPU: 4
+	Mode: local
+	Host: edabk
+
+
+Start distributed processes ...
+INFO (PRL-36): The timeout for a remote job to respond is 3600 seconds.
+
+Submit command for task runs will be: local
+INFO (PRL-725): EDP: start server on edabk:44268
+
+INFO (PRL-725): EDP: start server on edabk:48195
+
+INFO (PRL-819): Connected to edabk 41069 0 ( PID=10159 ). Wait time was 1 seconds
+
+INFO (PRL-819): Connected to edabk 40809 1 ( PID=10162 ). Wait time was 1 seconds
+
+INFO (PRL-742): EDP: all 2 edp client(s) are launched
+
+
+Running OCI  extraction for /home/tanh_k67/uart_cadence_full_flow/outputs/final/tt_um_hust_apb_uart_final.def ...
+
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Extraction option setup as:
+setenv gray_data NONE
+setenv enable_cluster_overhang_via false
+setenv enable_dfm_mask_conflict_shape false
+Extraction data found under work directory, data can be reused, skip extraction.
+
+Analyze Rail Settings:
+	Temp directory: /tmp/ssv_tmpdir_6900_0440f37a-d57a-49b9-8be4-9fb09f828dff_iUxA2W
+	Output directory: reports/final/voltus_ir_vectorless
+	Run directory: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/
+
+
+(proc 0) Invoking: "/Cadence/SSV231/tools.lnx86/ssvtools/bin/64bit/voltus_rail_smg -cmd reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/voltus_rail_smg.VGND.cmd -l reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/voltus_rail_smg.VGND.log" ...
+(proc 1) Invoking: "/Cadence/SSV231/tools.lnx86/ssvtools/bin/64bit/voltus_rail_smg -cmd reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/voltus_rail_smg.VPWR.cmd -l reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/voltus_rail_smg.VPWR.log" ...
+(proc 0) Begin Merging power grid
+(proc 1) Begin Merging power grid
+(proc 1) Tech reference temperature: 30
+(proc 1) Target temperature: 25
+(proc 0) Tech reference temperature: 30
+(proc 1) 
+(proc 0) Target temperature: 25
+(proc 0) 
+(proc 1) Grid Statistics of Net VPWR:
+(proc 1) - NODE
+(proc 1)   Total node: 2633
+(proc 1)     Top Level grid node: 2633
+(proc 1)       Top level interface node: 2260
+(proc 1)     Missing interface node: 0
+(proc 0) Grid Statistics of Net VGND:
+(proc 1)     Cell internal node: 0
+(proc 0) - NODE
+(proc 1) - ELEM
+(proc 0)   Total node: 2646
+(proc 1)   Total element: 2732
+(proc 0)     Top Level grid node: 2646
+(proc 0)       Top level interface node: 2260
+(proc 1)     Top Level grid element: 2732
+(proc 0)     Missing interface node: 0
+(proc 1)     Cell internal element: 0
+(proc 0)     Cell internal node: 0
+(proc 0) - ELEM
+(proc 1) - INST
+(proc 0)   Total element: 2745
+(proc 1)   Instance logically connected: 2260
+(proc 0)     Top Level grid element: 2745
+(proc 0)     Cell internal element: 0
+(proc 1)     Tech: 2260
+(proc 0) - INST
+(proc 1)     StdCell: 0
+(proc 0)   Instance logically connected: 2260
+(proc 1)     Macro:
+(proc 0)     Tech: 2260
+(proc 1)       Early: 0
+(proc 0)     StdCell: 0
+(proc 1)       IR: 0
+(proc 0)     Macro:
+(proc 0)       Early: 0
+(proc 1)     Current Region:  0
+(proc 0)       IR: 0
+(proc 1)   Dropped instance due to missing/incomplete cell library: 0
+(proc 1) - TAP
+(proc 0)     Current Region:  0
+(proc 1)   Total tap: 2260
+(proc 0)   Dropped instance due to missing/incomplete cell library: 0
+(proc 1) 
+(proc 0) - TAP
+(proc 1) Ended Merging power grid: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=21.80MB/28239.81MB/3742.33MB)
+(proc 0)   Total tap: 2260
+(proc 0) 
+(proc 0) Ended Merging power grid: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=21.82MB/26624.97MB/3742.33MB)
+
+Begin Preparing Data for Rail Analysis
+
+Net VGND
+  Power Pin Location File: /home/tanh_k67/uart_cadence_full_flow/scripts/vgnd_pads.pp
+  # Voltage Source Added/Total (%): 8/8 (100.00%)
+
+  Power Database: reports/final/voltus_pwr_vectorless/static_VGND.ptiavg
+  # Current Taps Matched/Total (%): 709/709 (100.00%)
+  # Instances Matched: 709
+
+Net VPWR
+  Power Pin Location File: /home/tanh_k67/uart_cadence_full_flow/scripts/vpwr_pads.pp
+  # Voltage Source Added/Total (%): 8/8 (100.00%)
+
+  Power Database: reports/final/voltus_pwr_vectorless/static_VPWR.ptiavg
+  # Current Taps Matched/Total (%): 709/709 (100.00%)
+  # Instances Matched: 709
+
+Begin PowerGrid Integrity Analysis
+
+Begin Redistribute Disconnected Cap
+Ended Redistribute Disconnected Cap: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=89.10MB/29648.19MB/3742.33MB)
+
+Ended PowerGrid Integrity Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=90.07MB/29648.19MB/3742.33MB)
+
+Ended Preparing Data for Rail Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=94.09MB/140963.46MB/3742.33MB)
+
+
+Begin Steady-State Analysis
+Ended Steady-State Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=97.35MB/140963.46MB/3742.33MB)
+
+
+Begin Report Generation
+The report generation will be performed on multiple processes and the voltus.log will be updated once all the reports are generated.
+
+
+Net VGND:
+
+
+Begin Preparing Database for Report Generation
+
+Circuit profile:
+                                                      Current    Voltage
+Layer Name                       Nodes   Resistors    Sources    Sources
+----- --------------------  ----------  ----------  ---------  ---------
+0     met4                         133         127          0          8
+1     via3                           0         126          0          0
+2     met3                         127          11          0          0
+3     via2                           0         114          0          0
+4     met2                         122           8          0          0
+5     via                            0         114          0          0
+6     met1                        2264        2245       2150          0
+                            ----------  ----------  ---------  ---------
+7     Circuit total               2647        2745       2150          8
+Ended Preparing Database for Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=288.46MB/150249.38MB/3742.33MB)
+
+Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=288.57MB/150249.38MB/3742.33MB)
+
+Begin IR Drop (Linear) Report Generation
+  Voltage: 0
+  Threshold: 0.18
+  Minimum, Average, Maximum IR Drop: 0.000V, 6.900uV, 33.849uV
+    Range 1(  29.618uV  -    33.852uV ):         8 (  0.30%)
+    Range 2(  25.386uV  -    29.618uV ):         3 (  0.11%)
+    Range 3(  21.155uV  -    25.386uV ):         8 (  0.30%)
+    Range 4(  16.924uV  -    21.155uV ):        12 (  0.45%)
+    Range 5(  12.693uV  -    16.924uV ):        54 (  2.04%)
+    Range 6(   8.462uV  -    12.693uV ):       516 ( 19.50%)
+    Range 7(   4.231uV  -     8.462uV ):      1605 ( 60.66%)
+    Range 8(    0.000V  -     4.231uV ):       440 ( 16.63%)
+    Layer with maximum IR Drop:  met1
+      met4: 7.0852e-06 [0 - 7.0852e-06]
+      met3: 8.9888e-06 [1.2172e-07 - 9.1105e-06]
+      met2: 1.3187e-05 [1.1432e-06 - 1.433e-05]
+      met1: 3.2483e-05 [1.3659e-06 - 3.3849e-05]
+  IR Report: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/VGND.main.rpt
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/ir_linear.gif
+Ended IR Drop (Linear) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.03MB/150250.00MB/3742.33MB)
+
+
+Begin IR Drop (Limit) Report Generation
+  Voltage: 0
+  Threshold: 0.18
+  Minimum, Average, Maximum IR Drop: 0.000V, 6.900uV, 33.849uV
+    Range 1(    0.180V  -      0.180V ):         0 (  0.00%)
+    Range 2(    0.165V  -      0.180V ):         0 (  0.00%)
+    Range 3(    0.150V  -      0.165V ):         0 (  0.00%)
+    Range 4(    0.135V  -      0.150V ):         0 (  0.00%)
+    Range 5(    0.120V  -      0.135V ):         0 (  0.00%)
+    Range 6(    0.105V  -      0.120V ):         0 (  0.00%)
+    Range 7(  90.000mV  -      0.105V ):         0 (  0.00%)
+    Range 8(  -1.000uV  -    90.000mV ):      2646 (100.00%)
+    Layer with maximum IR Drop:  met1
+      met4: 7.0852e-06 [0 - 7.0852e-06]
+      met3: 8.9888e-06 [1.2172e-07 - 9.1105e-06]
+      met2: 1.3187e-05 [1.1432e-06 - 1.433e-05]
+      met1: 3.2483e-05 [1.3659e-06 - 3.3849e-05]
+  IR Report: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/VGND.main.rpt
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/ir_limit.gif
+Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.03MB/150250.00MB/3742.33MB)
+
+
+Begin Tap Current Report Generation
+  Minimum, Average, Maximum Tap Current: -7.109uA, -30.277nA, 0.000A
+  Total Current: -65.095uA
+    Range 1(  -1.000GA  -    -1.000mA ):         0 (  0.00%)
+    Range 2(  -1.000mA  -  -100.000uA ):         0 (  0.00%)
+    Range 3(-100.000uA  -   -10.000uA ):         0 (  0.00%)
+    Range 4( -10.000uA  -    -1.000uA ):         4 (  0.19%)
+    Range 5(  -1.000uA  -  -100.000nA ):       107 (  4.98%)
+    Range 6(-100.000nA  -   -10.000nA ):        80 (  3.72%)
+    Range 7( -10.000nA  -    -1.000nA ):       174 (  8.09%)
+    Range 8(  -1.000nA  -      0.000A ):      1785 ( 83.02%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/tc.gif
+Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.11MB/150250.01MB/3742.33MB)
+
+
+Begin Instance Based IR Drop Report Generation
+  Minimum, Average, Maximum Instance Based IR Drop: 1.368uV, 7.261uV, 33.849uV
+    Range 1(    0.180V  -      0.180V ):         0 (  0.00%)
+    Range 2(    0.165V  -      0.180V ):         0 (  0.00%)
+    Range 3(    0.150V  -      0.165V ):         0 (  0.00%)
+    Range 4(    0.135V  -      0.150V ):         0 (  0.00%)
+    Range 5(    0.120V  -      0.135V ):         0 (  0.00%)
+    Range 6(    0.105V  -      0.120V ):         0 (  0.00%)
+    Range 7(  90.000mV  -      0.105V ):         0 (  0.00%)
+    Range 8(  -1.000uV  -    90.000mV ):      2150 (100.00%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/iv.gif
+Ended Instance Based IR Drop Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.29MB/150250.00MB/3742.33MB)
+
+
+Begin Effective Instance Voltage Report Generation
+Ended Effective Instance Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.48MB/150250.00MB/3742.33MB)
+
+
+Begin Voltage Source Current Report Generation
+  Minimum, Average, Maximum Voltage Source Current: 6.124uA, 8.137uA, 12.946uA
+  Total Current: 65.095uA
+    Range 1(  12.094uA  -    12.948uA ):         1 ( 12.50%)
+    Range 2(  11.241uA  -    12.094uA ):         0 (  0.00%)
+    Range 3(  10.388uA  -    11.241uA ):         0 (  0.00%)
+    Range 4(   9.535uA  -    10.388uA ):         0 (  0.00%)
+    Range 5(   8.682uA  -     9.535uA ):         0 (  0.00%)
+    Range 6(   7.830uA  -     8.682uA ):         3 ( 37.50%)
+    Range 7(   6.977uA  -     7.830uA ):         1 ( 12.50%)
+    Range 8(   6.123uA  -     6.977uA ):         3 ( 37.50%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/vc.gif
+Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.69MB/150250.00MB/3742.33MB)
+
+
+Begin Resistor Current Report Generation
+  Minimum, Average, Maximum Resistor Current: 1.026nA, 0.475uA, 10.314uA
+    Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
+    Range 2( 100.000uA  -     1.000mA ):         0 (  0.00%)
+    Range 3(  10.000uA  -   100.000uA ):         1 (  0.04%)
+    Range 4(   1.000uA  -    10.000uA ):       242 (  8.82%)
+    Range 5(   0.100uA  -     1.000uA ):      1810 ( 65.94%)
+    Range 6(  10.000nA  -     0.100uA ):       564 ( 20.55%)
+    Range 7(   1.000nA  -    10.000nA ):       128 (  4.66%)
+    Range 8(  99.990pA  -     1.000nA ):         0 (  0.00%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/rc.gif
+Ended Resistor Current Report Generation: (cpu=0:00:01, real=0:00:01, mem(process/total/peak)=289.96MB/150250.00MB/3742.33MB)
+
+
+Begin Resistor Voltage Report Generation
+  Minimum, Average, Maximum Resistor Voltage: 1.137pV, 0.200uV, 5.220uV
+    Range 1(   4.567uV  -     5.220uV ):         3 (  0.11%)
+    Range 2(   3.915uV  -     4.567uV ):         0 (  0.00%)
+    Range 3(   3.262uV  -     3.915uV ):         4 (  0.15%)
+    Range 4(   2.610uV  -     3.262uV ):         5 (  0.18%)
+    Range 5(   1.957uV  -     2.610uV ):         5 (  0.18%)
+    Range 6(   1.305uV  -     1.957uV ):        36 (  1.31%)
+    Range 7(   0.652uV  -     1.305uV ):       156 (  5.68%)
+    Range 8(   1.137pV  -     0.652uV ):      2536 ( 92.39%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/rv.gif
+Ended Resistor Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.99MB/150250.00MB/3742.33MB)
+
+
+Begin Power Gate I/Idsat Report Generation
+  No data found
+Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.99MB/150250.00MB/3742.33MB)
+
+
+Begin Power Gate Voltage Report Generation
+  No data found.
+Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.02MB/150250.00MB/3742.33MB)
+
+
+Begin Resistance of the Least Resistive Path Report Generation
+  Minimum, Average, Maximum Resistance of the Least Resistive Path: 3.502Ohm, 6.697Ohm, 9.951Ohm
+    Range 1(    9.145Ohm  -      9.952Ohm ):        56 (  2.48%)
+    Range 2(    8.339Ohm  -      9.145Ohm ):       245 ( 10.84%)
+    Range 3(    7.533Ohm  -      8.339Ohm ):       425 ( 18.81%)
+    Range 4(    6.727Ohm  -      7.533Ohm ):       414 ( 18.32%)
+    Range 5(    5.921Ohm  -      6.727Ohm ):       391 ( 17.30%)
+    Range 6(    5.114Ohm  -      5.921Ohm ):       379 ( 16.77%)
+    Range 7(    4.308Ohm  -      5.114Ohm ):       263 ( 11.64%)
+    Range 8(    3.502Ohm  -      4.308Ohm ):        87 (  3.85%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/rlrp.gif
+Ended Resistance of the Least Resistive Path Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.21MB/150250.01MB/3742.33MB)
+
+
+Begin Voltage Across Vias and Contacts Report Generation
+Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.21MB/150250.01MB/3742.33MB)
+
+
+Begin Weak Grid Connectivity Report
+Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.24MB/150250.01MB/3742.33MB)
+
+
+Begin Grid Integrity Report Generation
+  # Missing Cell Power-Grid Views: 0
+  # Physically Disconnected Instances: 0
+  # Instances with Floating Power Pins: 0
+  # Disconnected Wire Segments: 0
+  # Weakly Connected Metal Segments: 2
+  # Dropped Voltage Sources: 0
+Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.32MB/150250.01MB/3742.33MB)
+
+
+Begin Effective resistance Report Generation
+  Minimum, Average, Maximum Effective Resistance: 2.138Ohm, 3.309Ohm, 4.602Ohm
+    Range 1(    4.294Ohm  -      4.603Ohm ):         3 (  0.13%)
+    Range 2(    3.986Ohm  -      4.294Ohm ):        31 (  1.37%)
+    Range 3(    3.678Ohm  -      3.986Ohm ):       480 ( 21.24%)
+    Range 4(    3.370Ohm  -      3.678Ohm ):       649 ( 28.72%)
+    Range 5(    3.062Ohm  -      3.370Ohm ):       449 ( 19.87%)
+    Range 6(    2.754Ohm  -      3.062Ohm ):       344 ( 15.22%)
+    Range 7(    2.446Ohm  -      2.754Ohm ):       234 ( 10.35%)
+    Range 8(    2.137Ohm  -      2.446Ohm ):        70 (  3.10%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VGND/effr.gif
+Ended Effective resistance Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.44MB/150250.02MB/3742.33MB)
+
+
+
+Net VPWR:
+
+
+Begin Preparing Database for Report Generation
+
+Circuit profile:
+                                                      Current    Voltage
+Layer Name                       Nodes   Resistors    Sources    Sources
+----- --------------------  ----------  ----------  ---------  ---------
+0     met4                         126         120          0          8
+1     via3                           0         126          0          0
+2     met3                         126          10          0          0
+3     via2                           0         114          0          0
+4     met2                         114           0          0          0
+5     via                            0         114          0          0
+6     met1                        2267        2248       2153          0
+                            ----------  ----------  ---------  ---------
+7     Circuit total               2634        2732       2153          8
+Ended Preparing Database for Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=288.50MB/150249.99MB/3742.33MB)
+
+Initializing Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=288.50MB/150249.99MB/3742.33MB)
+
+Begin IR Drop (Linear) Report Generation
+  Voltage: 1.8
+  Threshold: 1.62
+  Minimum, Average, Maximum IR Drop: 1.800V, 1.800V, 1.800V
+    Range 1(    1.800V  -      1.800V ):        11 (  0.42%)
+    Range 2(    1.800V  -      1.800V ):         8 (  0.30%)
+    Range 3(    1.800V  -      1.800V ):         7 (  0.27%)
+    Range 4(    1.800V  -      1.800V ):         7 (  0.27%)
+    Range 5(    1.800V  -      1.800V ):        43 (  1.63%)
+    Range 6(    1.800V  -      1.800V ):       460 ( 17.47%)
+    Range 7(    1.800V  -      1.800V ):      1628 ( 61.83%)
+    Range 8(    1.800V  -      1.800V ):       469 ( 17.81%)
+    Layer with maximum IR Drop:  met1
+      met4: 6.3181e-06 [1.8 - 1.8]
+      met3: 7.8678e-06 [1.8 - 1.8]
+      met2: 1.204e-05 [1.8 - 1.8]
+      met1: 3.1114e-05 [1.8 - 1.8]
+  IR Report: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/VPWR.main.rpt
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/ir_linear.gif
+Ended IR Drop (Linear) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.11MB/150250.00MB/3742.33MB)
+
+
+Begin IR Drop (Limit) Report Generation
+  Voltage: 1.8
+  Threshold: 1.62
+  Minimum, Average, Maximum IR Drop: 1.800V, 1.800V, 1.800V
+    Range 1(    1.620V  -      1.620V ):         0 (  0.00%)
+    Range 2(    1.620V  -      1.635V ):         0 (  0.00%)
+    Range 3(    1.635V  -      1.650V ):         0 (  0.00%)
+    Range 4(    1.650V  -      1.665V ):         0 (  0.00%)
+    Range 5(    1.665V  -      1.680V ):         0 (  0.00%)
+    Range 6(    1.680V  -      1.695V ):         0 (  0.00%)
+    Range 7(    1.695V  -      1.710V ):         0 (  0.00%)
+    Range 8(    1.710V  -      1.800V ):      2633 (100.00%)
+    Layer with maximum IR Drop:  met1
+      met4: 6.3181e-06 [1.8 - 1.8]
+      met3: 7.8678e-06 [1.8 - 1.8]
+      met2: 1.204e-05 [1.8 - 1.8]
+      met1: 3.1114e-05 [1.8 - 1.8]
+  IR Report: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/VPWR.main.rpt
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/ir_limit.gif
+Ended IR Drop (Limit) Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.11MB/150250.00MB/3742.33MB)
+
+
+Begin Tap Current Report Generation
+  Minimum, Average, Maximum Tap Current: 0.000A, 30.235nA, 7.109uA
+  Total Current: 65.095uA
+    Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
+    Range 2( 100.000uA  -     1.000mA ):         0 (  0.00%)
+    Range 3(  10.000uA  -   100.000uA ):         0 (  0.00%)
+    Range 4(   1.000uA  -    10.000uA ):         4 (  0.19%)
+    Range 5( 100.000nA  -     1.000uA ):       107 (  4.97%)
+    Range 6(  10.000nA  -   100.000nA ):        78 (  3.62%)
+    Range 7(   1.000nA  -    10.000nA ):       171 (  7.94%)
+    Range 8(    0.000A  -     1.000nA ):      1793 ( 83.28%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/tc.gif
+Ended Tap Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.23MB/150250.00MB/3742.33MB)
+
+
+Begin Instance Based IR Drop Report Generation
+  Minimum, Average, Maximum Instance Based IR Drop: 1.800V, 1.800V, 1.800V
+    Range 1(    1.620V  -      1.620V ):         0 (  0.00%)
+    Range 2(    1.620V  -      1.635V ):         0 (  0.00%)
+    Range 3(    1.635V  -      1.650V ):         0 (  0.00%)
+    Range 4(    1.650V  -      1.665V ):         0 (  0.00%)
+    Range 5(    1.665V  -      1.680V ):         0 (  0.00%)
+    Range 6(    1.680V  -      1.695V ):         0 (  0.00%)
+    Range 7(    1.695V  -      1.710V ):         0 (  0.00%)
+    Range 8(    1.710V  -      1.800V ):      2153 (100.00%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/iv.gif
+Ended Instance Based IR Drop Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.60MB/150250.00MB/3742.33MB)
+
+
+Begin Effective Instance Voltage Report Generation
+
+ Avg EIV:
+  Minimum, Average, Maximum Effective Instance Voltage: 1.800V, 1.800V, 1.800V
+    Range 1(    1.800V  -      1.800V ):         7 (  0.31%)
+    Range 2(    1.800V  -      1.800V ):         1 (  0.04%)
+    Range 3(    1.800V  -      1.800V ):         3 (  0.13%)
+    Range 4(    1.800V  -      1.800V ):        11 (  0.49%)
+    Range 5(    1.800V  -      1.800V ):        39 (  1.73%)
+    Range 6(    1.800V  -      1.800V ):       276 ( 12.21%)
+    Range 7(    1.800V  -      1.800V ):      1364 ( 60.35%)
+    Range 8(    1.800V  -      1.800V ):       559 ( 24.73%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR_VGND.avg_div.gif
+  GIF Limit plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR_VGND.avg_limit_div.gif
+  **** Note: Histogram and gif file are generated based on elapsed EIV results.
+Ended Effective Instance Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.75MB/150250.01MB/3742.33MB)
+
+
+Begin Voltage Source Current Report Generation
+  Minimum, Average, Maximum Voltage Source Current: -12.434uA, -8.166uA, -6.151uA
+  Total Current: -65.326uA
+    Range 1( -12.436uA  -   -11.649uA ):         1 ( 12.50%)
+    Range 2( -11.649uA  -   -10.864uA ):         0 (  0.00%)
+    Range 3( -10.864uA  -   -10.078uA ):         0 (  0.00%)
+    Range 4( -10.078uA  -    -9.293uA ):         0 (  0.00%)
+    Range 5(  -9.293uA  -    -8.507uA ):         1 ( 12.50%)
+    Range 6(  -8.507uA  -    -7.722uA ):         3 ( 37.50%)
+    Range 7(  -7.722uA  -    -6.936uA ):         1 ( 12.50%)
+    Range 8(  -6.936uA  -    -6.150uA ):         2 ( 25.00%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/vc.gif
+Ended Voltage Source Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=289.81MB/150250.01MB/3742.33MB)
+
+
+Begin Resistor Current Report Generation
+  Minimum, Average, Maximum Resistor Current: 0.000A, 0.477uA, 9.634uA
+    Range 1(   1.000mA  -     1.000GA ):         0 (  0.00%)
+    Range 2( 100.000uA  -     1.000mA ):         0 (  0.00%)
+    Range 3(  10.000uA  -   100.000uA ):         0 (  0.00%)
+    Range 4(   1.000uA  -    10.000uA ):       352 ( 12.88%)
+    Range 5(   0.100uA  -     1.000uA ):      1262 ( 46.19%)
+    Range 6(  10.000nA  -     0.100uA ):         0 (  0.00%)
+    Range 7(   1.000nA  -    10.000nA ):         0 (  0.00%)
+    Range 8(    0.000A  -     1.000nA ):      1118 ( 40.92%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/rc.gif
+Ended Resistor Current Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.05MB/150250.00MB/3742.33MB)
+
+
+Begin Resistor Voltage Report Generation
+  Minimum, Average, Maximum Resistor Voltage: 0.000V, 0.196uV, 4.411uV
+    Range 1(   3.859uV  -     4.411uV ):         3 (  0.11%)
+    Range 2(   3.308uV  -     3.859uV ):         3 (  0.11%)
+    Range 3(   2.757uV  -     3.308uV ):         0 (  0.00%)
+    Range 4(   2.205uV  -     2.757uV ):         2 (  0.07%)
+    Range 5(   1.654uV  -     2.205uV ):        16 (  0.59%)
+    Range 6(   1.103uV  -     1.654uV ):        50 (  1.83%)
+    Range 7(   0.551uV  -     1.103uV ):       199 (  7.28%)
+    Range 8(    0.000V  -     0.551uV ):      2459 ( 90.01%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/rv.gif
+Ended Resistor Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.07MB/150250.00MB/3742.33MB)
+
+
+Begin Power Gate I/Idsat Report Generation
+  No data found
+Ended Power Gate I/Idsat Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.08MB/150250.00MB/3742.33MB)
+
+
+Begin Power Gate Voltage Report Generation
+  No data found.
+Ended Power Gate Voltage Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.11MB/150250.00MB/3742.33MB)
+
+
+Begin Resistance of the Least Resistive Path Report Generation
+  Minimum, Average, Maximum Resistance of the Least Resistive Path: 3.419Ohm, 6.583Ohm, 10.070Ohm
+    Range 1(    9.239Ohm  -     10.071Ohm ):        38 (  1.68%)
+    Range 2(    8.408Ohm  -      9.239Ohm ):       208 (  9.20%)
+    Range 3(    7.576Ohm  -      8.408Ohm ):       371 ( 16.42%)
+    Range 4(    6.745Ohm  -      7.576Ohm ):       413 ( 18.27%)
+    Range 5(    5.914Ohm  -      6.745Ohm ):       446 ( 19.73%)
+    Range 6(    5.082Ohm  -      5.914Ohm ):       407 ( 18.01%)
+    Range 7(    4.251Ohm  -      5.082Ohm ):       295 ( 13.05%)
+    Range 8(    3.419Ohm  -      4.251Ohm ):        82 (  3.63%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/rlrp.gif
+Ended Resistance of the Least Resistive Path Report Generation: (cpu=0:00:01, real=0:00:00, mem(process/total/peak)=290.29MB/150250.00MB/3742.33MB)
+
+
+Begin Voltage Across Vias and Contacts Report Generation
+Ended Voltage Across Vias and Contacts Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.30MB/150250.00MB/3742.33MB)
+
+
+Begin Weak Grid Connectivity Report
+Ended Weak Grid Connectivity Report: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.32MB/150250.00MB/3742.33MB)
+
+
+Begin Grid Integrity Report Generation
+  # Missing Cell Power-Grid Views: 0
+  # Physically Disconnected Instances: 0
+  # Instances with Floating Power Pins: 0
+  # Disconnected Wire Segments: 0
+  # Weakly Connected Metal Segments: 2
+  # Dropped Voltage Sources: 0
+Ended Grid Integrity Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.40MB/150250.00MB/3742.33MB)
+
+
+Begin Effective resistance Report Generation
+  Minimum, Average, Maximum Effective Resistance: 2.002Ohm, 3.255Ohm, 3.991Ohm
+    Range 1(    3.743Ohm  -      3.992Ohm ):       258 ( 11.42%)
+    Range 2(    3.494Ohm  -      3.743Ohm ):       659 ( 29.16%)
+    Range 3(    3.245Ohm  -      3.494Ohm ):       393 ( 17.39%)
+    Range 4(    2.997Ohm  -      3.245Ohm ):       239 ( 10.58%)
+    Range 5(    2.748Ohm  -      2.997Ohm ):       304 ( 13.45%)
+    Range 6(    2.500Ohm  -      2.748Ohm ):       262 ( 11.59%)
+    Range 7(    2.251Ohm  -      2.500Ohm ):       133 (  5.88%)
+    Range 8(    2.002Ohm  -      2.251Ohm ):        12 (  0.53%)
+  GIF plot: reports/final/voltus_ir_vectorless/PD_ALL_25C_avg_1/Reports/VPWR/effr.gif
+Ended Effective resistance Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=290.52MB/150250.00MB/3742.33MB)
+
+
+Begin Domain Based REFF Report Generation
+
+Begin Domain Based Reff Generation Report Generation
+Ended Domain Based Reff Generation Report Generation
+
+Ended Domain Based REFF Report Generation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=574.00MB/150507.20MB/3746.56MB)
+
+Ended Report Generation: (cpu=0:00:00, real=0:00:07, mem(process/total/peak)=574.03MB/150507.20MB/3746.56MB)
+
+
+Rail Analysis Statistics:
+Warning messages:      0
+Error messages:        0
+
+Rail Analysis completed successfully.
+
+Finished Rail Analysis at 20:14:09 12/16/2026 (cpu=0:00:02, real=0:00:15, peak mem=3746.71MB)
+Current Voltus IC Power Integrity Solution resource usage: (total cpu=0:01:17, real=0:04:22, mem=3165.46MB)
+@file 107:
+@file 108: puts "=== Voltus Static IR-Drop Signoff Completed ==="
+=== Voltus Static IR-Drop Signoff Completed ===
+@file 109: exit
+
+--------------------------------------------------------------------------------
+Exiting Voltus IC Power Integrity Solution on Wed Dec 16 20:17:10 2026
+  Total CPU time:     0:01:18
+  Total real time:    0:07:23
+  Peak memory (main): 3746.71MB
+

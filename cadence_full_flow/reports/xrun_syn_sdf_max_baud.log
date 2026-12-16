@@ -1,0 +1,1235 @@
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s013: Started on Dec 16, 2026 at 19:54:04 +07
+xrun
+	-clean
+	-64bit
+	-sv
+	-top tb_max_baud
+	-access +rwc
+	-timescale 1ns/1ps
+	-override_timescale
+	-seq_udp_delay 2ps
+	-sdf_cmd_file sim/sdf_max_baud.cmd
+	-xmlibdirname sim/xcelium_max_baud_syn_sdf
+	-l reports/xrun_syn_sdf_max_baud.log
+	/PDK/sky130_fd_sc_hd/verilog/primitives.v
+	-v /PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+	outputs/syn/tt_um_hust_apb_uart_syn.v
+	tb/tb_max_baud.v
+xrun: *N,CLEAN: Removing existing directory sim/xcelium_max_baud_syn_sdf.
+file: /PDK/sky130_fd_sc_hd/verilog/primitives.v
+	primitive worklib.sky130_fd_sc_hd__udp_dff$NSR:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dff$NSR_pp$PG$N:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dff$P:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dff$P_pp$PG$N:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dff$PR:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dff$PR_pp$PG$N:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dff$PS:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dff$PS_pp$PG$N:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dlatch$lP:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dlatch$lP_pp$PG$N:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dlatch$P:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dlatch$P_pp$PG$N:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dlatch$PR:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_dlatch$PR_pp$PG$N:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_mux_2to1:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_mux_2to1_N:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_mux_4to2:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_pwrgood$l_pp$G:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_pwrgood$l_pp$PG:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_pwrgood$l_pp$PG$S:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_pwrgood_pp$G:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_pwrgood_pp$P:v
+		errors: 0, warnings: 0
+	primitive worklib.sky130_fd_sc_hd__udp_pwrgood_pp$PG:v
+		errors: 0, warnings: 0
+file: outputs/syn/tt_um_hust_apb_uart_syn.v
+	module worklib.dft_icg_RC_CG_MOD:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_1:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_2:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_3:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_4:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_5:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_6:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_12:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_7:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_8:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_9:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_10:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_11:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_15:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_17:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_16:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_20:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_13:v
+		errors: 0, warnings: 0
+	module worklib.dft_icg_RC_CG_MOD_18:v
+		errors: 0, warnings: 0
+	module worklib.top_uart_CLK_FREQ25000000:v
+		errors: 0, warnings: 0
+	module worklib.uart_dft_core:v
+		errors: 0, warnings: 0
+	module worklib.tt_um_hust_apb_uart:v
+		errors: 0, warnings: 0
+file: tb/tb_max_baud.v
+	module worklib.tb_max_baud:v
+		errors: 0, warnings: 0
+file: /PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+    output Y   ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,1782|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1_N;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,1783|14): Implicit net port (A1_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2_N;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,1784|14): Implicit net port (A2_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,1785|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,1786|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a2bb2oi_1:v
+		errors: 0, warnings: 5
+    output Y   ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,4295|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,4296|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,4297|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1_N;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,4298|14): Implicit net port (B1_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a21boi_1:v
+		errors: 0, warnings: 4
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,6375|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,6376|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,6377|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,6378|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a21oi_1:v
+		errors: 0, warnings: 4
+    output X ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,7421|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,7422|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,7423|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,7424|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,7425|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a22o_1:v
+		errors: 0, warnings: 5
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,8537|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,8538|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,8539|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,8540|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,8541|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a22oi_1:v
+		errors: 0, warnings: 5
+    output X ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,9645|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,9646|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,9647|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A3;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,9648|12): Implicit net port (A3) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,9649|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a31o_1:v
+		errors: 0, warnings: 5
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,10725|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,10726|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,10727|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A3;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,10728|12): Implicit net port (A3) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,10729|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a31oi_1:v
+		errors: 0, warnings: 5
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,17629|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,17630|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,17631|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,17632|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,17633|12): Implicit net port (C1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a211oi_1:v
+		errors: 0, warnings: 5
+    output X ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,18723|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,18724|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,18725|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,18726|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,18727|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,18728|12): Implicit net port (C1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a221o_1:v
+		errors: 0, warnings: 6
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,19917|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,19918|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,19919|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,19920|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,19921|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,19922|12): Implicit net port (C1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a221oi_1:v
+		errors: 0, warnings: 6
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,21157|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,21158|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,21159|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,21160|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,21161|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,21162|12): Implicit net port (C1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,21163|12): Implicit net port (C2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__a222oi_1:v
+		errors: 0, warnings: 7
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,26411|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,26412|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,26413|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__and2_0:v
+		errors: 0, warnings: 3
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,26721|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,26722|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,26723|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__and2_1:v
+		errors: 0, warnings: 3
+    output X  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,27657|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,27658|13): Implicit net port (A_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,27659|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__and2b_1:v
+		errors: 0, warnings: 3
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,28613|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,28614|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,28615|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,28616|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__and3_1:v
+		errors: 0, warnings: 4
+    output X  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,29579|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,29580|13): Implicit net port (A_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,29581|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,29582|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__and3b_1:v
+		errors: 0, warnings: 4
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,30565|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,30566|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,30567|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,30568|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,30569|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__and4_1:v
+		errors: 0, warnings: 5
+    output X  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,31561|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,31562|13): Implicit net port (A_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,31563|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,31564|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,31565|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__and4b_1:v
+		errors: 0, warnings: 5
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,33559|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,33560|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__buf_1:v
+		errors: 0, warnings: 2
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,40799|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,40800|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__clkinv_1:v
+		errors: 0, warnings: 2
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,69607|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,69608|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__inv_1:v
+		errors: 0, warnings: 2
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,69907|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,69908|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__inv_2:v
+		errors: 0, warnings: 2
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,82288|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,82289|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,82290|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,82291|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__maj3_1:v
+		errors: 0, warnings: 4
+    output X ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,83324|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A0;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,83325|12): Implicit net port (A0) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,83326|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  S ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,83327|11): Implicit net port (S) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__mux2_1:v
+		errors: 0, warnings: 4
+    output X ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,83654|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A0;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,83655|12): Implicit net port (A0) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,83656|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  S ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,83657|11): Implicit net port (S) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__mux2_2:v
+		errors: 0, warnings: 4
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,87029|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,87030|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,87031|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nand2_1:v
+		errors: 0, warnings: 3
+    output Y  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,88275|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,88276|13): Implicit net port (A_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,88277|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nand2b_1:v
+		errors: 0, warnings: 3
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,89231|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,89232|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,89233|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,89234|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nand3_1:v
+		errors: 0, warnings: 4
+    output Y  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,90197|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,90198|13): Implicit net port (A_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,90199|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,90200|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nand3b_1:v
+		errors: 0, warnings: 4
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,91183|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,91184|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,91185|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,91186|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,91187|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nand4_1:v
+		errors: 0, warnings: 5
+    output Y  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,92179|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,92180|13): Implicit net port (A_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,92181|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,92182|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,92183|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nand4b_1:v
+		errors: 0, warnings: 5
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,94185|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,94186|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,94187|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nor2_1:v
+		errors: 0, warnings: 3
+    output Y  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,95441|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,95442|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,95443|13): Implicit net port (B_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nor2b_1:v
+		errors: 0, warnings: 3
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,96427|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,96428|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,96429|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,96430|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nor3_1:v
+		errors: 0, warnings: 4
+    output Y  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,97423|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,97424|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,97425|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,97426|13): Implicit net port (C_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nor3b_1:v
+		errors: 0, warnings: 4
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,98439|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,98440|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,98441|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,98442|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,98443|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nor4_1:v
+		errors: 0, warnings: 5
+    output Y  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,99455|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,99456|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,99457|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,99458|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,99459|13): Implicit net port (D_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nor4b_1:v
+		errors: 0, warnings: 5
+    output Y  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,100469|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,100470|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,100471|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,100472|13): Implicit net port (C_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,100473|13): Implicit net port (D_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__nor4bb_1:v
+		errors: 0, warnings: 5
+    output Y   ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,102623|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1_N;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,102624|14): Implicit net port (A1_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2_N;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,102625|14): Implicit net port (A2_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,102626|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,102627|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o2bb2ai_1:v
+		errors: 0, warnings: 5
+    output X ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,103719|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,103720|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,103721|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,103722|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o21a_1:v
+		errors: 0, warnings: 4
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,105087|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,105088|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,105089|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,105090|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o21ai_1:v
+		errors: 0, warnings: 4
+    output X   ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,106118|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,106119|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,106120|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1_N;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,106121|14): Implicit net port (B1_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o21ba_1:v
+		errors: 0, warnings: 4
+    output Y   ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,107165|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,107166|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2  ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,107167|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1_N;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,107168|14): Implicit net port (B1_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o21bai_1:v
+		errors: 0, warnings: 4
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,109355|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,109356|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,109357|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,109358|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,109359|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o22ai_1:v
+		errors: 0, warnings: 5
+    output X ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,110463|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,110464|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,110465|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A3;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,110466|12): Implicit net port (A3) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,110467|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o31a_1:v
+		errors: 0, warnings: 5
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,111543|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,111544|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,111545|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A3;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,111546|12): Implicit net port (A3) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,111547|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o31ai_1:v
+		errors: 0, warnings: 5
+    output X ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,112649|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,112650|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,112651|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A3;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,112652|12): Implicit net port (A3) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,112653|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,112654|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o32a_1:v
+		errors: 0, warnings: 6
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,113855|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,113856|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,113857|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A3;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,113858|12): Implicit net port (A3) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,113859|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,113860|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o32ai_1:v
+		errors: 0, warnings: 6
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,116209|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,116210|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,116211|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A3;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,116212|12): Implicit net port (A3) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A4;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,116213|12): Implicit net port (A4) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,116214|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o41ai_1:v
+		errors: 0, warnings: 6
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,118417|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,118418|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,118419|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,118420|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,118421|12): Implicit net port (C1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o211ai_1:v
+		errors: 0, warnings: 5
+    output Y ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,120705|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,120706|12): Implicit net port (A1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,120707|12): Implicit net port (A2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,120708|12): Implicit net port (B1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B2;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,120709|12): Implicit net port (B2) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C1;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,120710|12): Implicit net port (C1) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__o221ai_1:v
+		errors: 0, warnings: 6
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,126731|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,126732|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,126733|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__or2_0:v
+		errors: 0, warnings: 3
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,127041|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,127042|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,127043|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__or2_1:v
+		errors: 0, warnings: 3
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,127351|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,127352|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,127353|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__or2_2:v
+		errors: 0, warnings: 3
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,128933|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,128934|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,128935|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,128936|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__or3_1:v
+		errors: 0, warnings: 4
+    output X  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,129899|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,129900|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,129901|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,129902|13): Implicit net port (C_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__or3b_1:v
+		errors: 0, warnings: 4
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,130885|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,130886|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,130887|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,130888|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,130889|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__or4_1:v
+		errors: 0, warnings: 5
+    output X  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,131881|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,131882|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,131883|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,131884|11): Implicit net port (C) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,131885|13): Implicit net port (D_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__or4b_1:v
+		errors: 0, warnings: 5
+    output X  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,132895|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,132896|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,132897|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  C_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,132898|13): Implicit net port (C_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D_N;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,132899|13): Implicit net port (D_N) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__or4bb_1:v
+		errors: 0, warnings: 5
+    output Q      ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,137225|11): Implicit net port (Q) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  CLK    ;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,137226|13): Implicit net port (CLK) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D      ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,137227|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCD    ;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,137228|13): Implicit net port (SCD) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCE    ;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,137229|13): Implicit net port (SCE) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  RESET_B;
+                 |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,137230|17): Implicit net port (RESET_B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__sdfrtp_1:v
+		errors: 0, warnings: 6
+    output Q    ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,139312|11): Implicit net port (Q) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  CLK  ;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,139313|13): Implicit net port (CLK) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D    ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,139314|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCD  ;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,139315|13): Implicit net port (SCD) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCE  ;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,139316|13): Implicit net port (SCE) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SET_B;
+               |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,139317|15): Implicit net port (SET_B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__sdfstp_1:v
+		errors: 0, warnings: 6
+    output Q  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,141295|11): Implicit net port (Q) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  CLK;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,141296|13): Implicit net port (CLK) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,141297|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCD;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,141298|13): Implicit net port (SCD) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCE;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,141299|13): Implicit net port (SCE) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__sdfxtp_1:v
+		errors: 0, warnings: 5
+    output GCLK;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,142416|14): Implicit net port (GCLK) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCE ;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,142417|13): Implicit net port (SCE) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  GATE;
+              |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,142418|14): Implicit net port (GATE) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  CLK ;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,142419|13): Implicit net port (CLK) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__sdlclkp_1:v
+		errors: 0, warnings: 4
+    output Q  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,144378|11): Implicit net port (Q) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  CLK;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,144379|13): Implicit net port (CLK) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  D  ;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,144380|11): Implicit net port (D) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  DE ;
+            |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,144381|12): Implicit net port (DE) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCD;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,144382|13): Implicit net port (SCD) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  SCE;
+             |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,144383|13): Implicit net port (SCE) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__sedfxtp_1:v
+		errors: 0, warnings: 6
+    output Y;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,146722|11): Implicit net port (Y) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,146723|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,146724|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__xnor2_1:v
+		errors: 0, warnings: 3
+    output X;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,148708|11): Implicit net port (X) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  A;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,148709|11): Implicit net port (A) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+    input  B;
+           |
+xmvlog: *W,NODNTW (/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v,148710|11): Implicit net port (B) is not allowed since `default_nettype is declared as 'none'; 'wire' used instead [19.2(IEEE 2001)].
+	module verilog.sky130_fd_sc_hd__xor2_1:v
+		errors: 0, warnings: 3
+xmelab: *N,INFSUD: -NOSPECIFY is automatically used with -SEQ_UDP_DELAY.
+xmelab: *W,SDFIGN: Ignore -sdf_cmd_file because of -nospecify option.
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+		Caching library 'verilog' ....... Done
+	Top level design units:
+		tb_max_baud
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.tt_um_hust_apb_uart:v <0x7980790b>
+			streams:   0, words:     0
+		worklib.tb_max_baud:v <0x6675a511>
+			streams:  18, words: 47216
+		verilog.sky130_fd_sc_hd__o21ba_1:v <0x58d89eaf>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__mux2_1:v <0x39f5d22b>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o21bai_1:v <0x2a3e6226>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__mux2_2:v <0x19fa0b2b>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o32ai_1:v <0x130f3797>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o221ai_1:v <0x3594366f>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__maj3_1:v <0x1218b48f>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o31ai_1:v <0x6de4186b>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a222oi_1:v <0x51dc8e39>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a211oi_1:v <0x14d6fcc3>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o21a_1:v <0x1a8781db>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a31oi_1:v <0x38d74dec>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a2bb2oi_1:v <0x1fd8cfb1>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a21boi_1:v <0x3b81ec10>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__sedfxtp_1:v <0x77af05ad>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a221oi_1:v <0x3197ba6d>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o32a_1:v <0x2b0d4a84>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a31o_1:v <0x6106cbc9>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o21ai_1:v <0x2213acdf>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__xor2_1:v <0x07576652>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a22oi_1:v <0x61815abe>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o2bb2ai_1:v <0x7fc18ef7>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o211ai_1:v <0x7cac0c06>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o31a_1:v <0x618ae986>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__xnor2_1:v <0x601d2e86>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a21oi_1:v <0x49e08ac5>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a221o_1:v <0x6a3689e1>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o22ai_1:v <0x51444177>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__o41ai_1:v <0x273465a8>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__a22o_1:v <0x717c40a1>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__sdfxtp_1:v <0x49b06239>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__sdfstp_1:v <0x75b7c70f>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__sdfrtp_1:v <0x14691200>
+			streams:   0, words:     0
+		verilog.sky130_fd_sc_hd__sdlclkp_1:v <0x310126e2>
+			streams:   0, words:     0
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                     Instances  Unique
+		Modules:                   743      89
+		UDPs:                      339       5
+		Primitives:              1,737       8
+		Registers:                 224      56
+		Scalar wires:            4,030       -
+		Expanded wires:              8       1
+		Vectored wires:              1       -
+		Always blocks:               2       2
+		Initial blocks:              2       2
+		Parallel blocks:             1       1
+		Cont. assignments:           0      46
+		Pseudo assignments:          5       -
+		Timing checks:           2,198       -
+		Delayed tcheck signals:    762       -
+		Simulation timescale:      1ps
+	Writing initial simulation snapshot: worklib.tb_max_baud:v
+Loading snapshot worklib.tb_max_baud:v .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+
+=== [1] Spec Ceiling E5 Guard: BAUD=0x0000 rejected, BAUD=0x0001 accepted ===
+
+=== [2] Direct TX Bit-Period Measurement at 1,562,500 bps ===
+  [MEAS] 2-bit duration at BAUD=0x0001 (25 MHz): 1280 ns (ideal = 1280 ns -> 1.562 Mbps)
+
+=== [3] Back-to-Back 8-Byte Streaming Loopback at 1.5625 Mbps (8N1) ===
+
+=== [4] Multi-Format Matrix at 1.5625 Mbps (8E1, 8O2, 7E1, 5N1) ===
+
+=== [5] Fractional High-Speed Baud BAUD=0x8001 (div=1.5 -> 1,041,667 bps) ===
+
+=== [6] External RX Tolerance (+/-2.0%) at 1.5625 Mbps (BAUD=0x0001) ===
+
+======================================================================
+MAX BAUD VERIFICATION SUMMARY: CHECKS=137 FAIL=0 (Peak = 1,562,500 bps @ 25 MHz)
+======================================================================
+PASS: tb_max_baud all checks passed!
+Simulation complete via $finish(1) at time 1966360 NS + 0
+./tb/tb_max_baud.v:320         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 16, 2026 at 19:54:07 +07  (total: 00:00:03)

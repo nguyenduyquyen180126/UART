@@ -1,0 +1,642 @@
+Clock tree timing engine global stage delay update for dc_ss:both.early...
+Clock tree timing engine global stage delay update for dc_ss:both.early done. (took cpu=0:00:00.1 real=0:00:00.0)
+Clock tree timing engine global stage delay update for dc_ss:both.late...
+Clock tree timing engine global stage delay update for dc_ss:both.late done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for dc_tt:both.early...
+Clock tree timing engine global stage delay update for dc_tt:both.early done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for dc_tt:both.late...
+Clock tree timing engine global stage delay update for dc_tt:both.late done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for dc_ff:hold.early...
+Clock tree timing engine global stage delay update for dc_ff:hold.early done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for dc_ff:hold.late...
+Clock tree timing engine global stage delay update for dc_ff:hold.late done. (took cpu=0:00:00.0 real=0:00:00.0)
+
+Skew Group Structure:
+=====================
+
+--------------------------------------------------------------------
+Skew Group       Sources    Constrained Sinks    Unconstrained Sinks
+--------------------------------------------------------------------
+clk/func_mode       1              158                    0
+clk/scan_mode       1              158                    0
+--------------------------------------------------------------------
+
+Skew Group Summary:
+===================
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Timing Corner       Skew Group       ID Target    Min ID    Max ID    Avg ID    Std.Dev. ID    Skew Target Type    Skew Target    Skew     Skew window occupancy
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+dc_ss:both.early    clk/func_mode        -        0.271     0.491     0.410        0.058       ignored                  -         0.220              -
+                    clk/scan_mode        -        0.271     0.491     0.410        0.058       ignored                  -         0.220              -
+dc_ss:both.late     clk/func_mode    none         0.272     0.491     0.410        0.058       explicit            *0.150         0.220    83.5% {0.342, 0.491}
+                    clk/scan_mode    none         0.272     0.491     0.410        0.058       explicit            *0.150         0.220    83.5% {0.342, 0.491}
+dc_tt:both.early    clk/func_mode        -        0.149     0.266     0.232        0.034       ignored                  -         0.117              -
+                    clk/scan_mode        -        0.149     0.266     0.232        0.034       ignored                  -         0.117              -
+dc_tt:both.late     clk/func_mode        -        0.149     0.266     0.232        0.034       ignored                  -         0.117              -
+                    clk/scan_mode        -        0.149     0.266     0.232        0.034       ignored                  -         0.117              -
+dc_ff:hold.early    clk/func_mode        -        0.101     0.191     0.161        0.025       ignored                  -         0.090              -
+                    clk/scan_mode        -        0.101     0.191     0.161        0.025       ignored                  -         0.090              -
+dc_ff:hold.late     clk/func_mode        -        0.101     0.191     0.161        0.025       ignored                  -         0.090              -
+                    clk/scan_mode        -        0.101     0.191     0.161        0.025       ignored                  -         0.090              -
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+* - indicates that target was not met.
+
+Skew Group Min/Max path pins:
+=============================
+
+----------------------------------------------------------------------------
+Timing Corner       Skew Group       Min ID    PathID    Max ID    PathID
+----------------------------------------------------------------------------
+dc_ss:both.early    clk/func_mode    0.271        1      0.491        2
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+                    clk/scan_mode    0.271       13      0.491       14
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+dc_ss:both.late     clk/func_mode    0.272        3      0.491        4
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+                    clk/scan_mode    0.272       15      0.491       16
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+dc_tt:both.early    clk/func_mode    0.149        5      0.266        6
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+                    clk/scan_mode    0.149       17      0.266       18
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+dc_tt:both.late     clk/func_mode    0.149        7      0.266        8
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+                    clk/scan_mode    0.149       19      0.266       20
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+dc_ff:hold.early    clk/func_mode    0.101        9      0.191       10
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_carry_q_reg/CLK
+                    clk/scan_mode    0.101       21      0.191       22
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_carry_q_reg/CLK
+dc_ff:hold.late     clk/func_mode    0.101       11      0.191       12
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_carry_q_reg/CLK
+                    clk/scan_mode    0.101       23      0.191       24
+-    min u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-    max u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_carry_q_reg/CLK
+----------------------------------------------------------------------------
+
+Timing for timing corner dc_ss:both.early, min clock_path:
+==========================================================
+
+PathID    : 1
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     : 0.271
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.137  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.004   0.004   0.007  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.267   0.271   0.146  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.271   0.146  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ss:both.early, max clock_path:
+==========================================================
+
+PathID    : 2
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10]/CLK
+Delay     : 0.491
+
+----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ---------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.137  (0.000,12.590)   -           20    
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.004   0.004   0.008  -      (51.290,50.150)   88.850   -       
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.486   0.490   0.327  0.066  (49.450,50.830)    2.520     16    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10]/CLK
+-     sky130_fd_sc_hd__sdfrtp_1   rise   0.002   0.491   0.327  -      (37.490,68.850)   29.980   -       
+----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ss:both.late, min clock_path:
+=========================================================
+
+PathID    : 3
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     : 0.272
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.137  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.004   0.004   0.007  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.267   0.271   0.146  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.272   0.146  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ss:both.late, max clock_path:
+=========================================================
+
+PathID    : 4
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10]/CLK
+Delay     : 0.491
+
+----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ---------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.137  (0.000,12.590)   -           20    
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.004   0.004   0.008  -      (51.290,50.150)   88.850   -       
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.486   0.490   0.327  0.066  (49.450,50.830)    2.520     16    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10]/CLK
+-     sky130_fd_sc_hd__sdfrtp_1   rise   0.002   0.491   0.327  -      (37.490,68.850)   29.980   -       
+----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.early, min clock_path:
+==========================================================
+
+PathID    : 5
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     : 0.149
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.139  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.004   0.004   0.006  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.145   0.149   0.094  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.149   0.094  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.early, max clock_path:
+==========================================================
+
+PathID    : 6
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+Delay     : 0.266
+
+----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ---------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.139  (0.000,12.590)   -           20    
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.003   0.003   0.007  -      (51.290,50.150)   88.850   -       
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.261   0.264   0.208  0.068  (49.450,50.830)    2.520     16    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+-     sky130_fd_sc_hd__sdfrtp_1   rise   0.002   0.266   0.208  -      (36.570,74.290)   36.340   -       
+----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.late, min clock_path:
+=========================================================
+
+PathID    : 7
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     : 0.149
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.139  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.004   0.004   0.006  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.145   0.149   0.094  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.149   0.094  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.late, max clock_path:
+=========================================================
+
+PathID    : 8
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+Delay     : 0.266
+
+----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ---------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.139  (0.000,12.590)   -           20    
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.003   0.003   0.007  -      (51.290,50.150)   88.850   -       
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.261   0.264   0.208  0.068  (49.450,50.830)    2.520     16    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+-     sky130_fd_sc_hd__sdfrtp_1   rise   0.002   0.266   0.208  -      (36.570,74.290)   36.340   -       
+----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ff:hold.early, min clock_path:
+==========================================================
+
+PathID    : 9
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     : 0.101
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.142  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.003   0.003   0.005  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.098   0.101   0.073  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.101   0.073  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ff:hold.early, max clock_path:
+==========================================================
+
+PathID    : 10
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg/CLK
+Delay     :  0.191
+
+---------------------------------------------------------------------------------------------------------------
+Name  Lib cell                   Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                        (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace --------------------------------------------------------------------------------------------
+clk
+-     -                          rise   -       0.000   0.003  0.142  (0.000,12.590)   -           20    
+u_dft_core/uart_top/CTS_ccl_a_buf_00001/A
+-     sky130_fd_sc_hd__clkbuf_8  rise   0.001   0.001   0.004  -      (31.510,14.110)   33.030   -       
+u_dft_core/uart_top/CTS_ccl_a_buf_00001/X
+-     sky130_fd_sc_hd__clkbuf_8  rise   0.185   0.186   0.185  0.139  (35.190,14.110)    3.680     30    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg/CLK
+-     sky130_fd_sc_hd__sdfrtp_1  rise   0.005   0.191   0.185  -      (78.890,63.410)   93.000   -       
+---------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ff:hold.late, min clock_path:
+=========================================================
+
+PathID    : 11
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     :  0.101
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.142  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.003   0.003   0.005  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.098   0.101   0.073  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.101   0.073  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ff:hold.late, max clock_path:
+=========================================================
+
+PathID    : 12
+Path type : skew group clk/func_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg/CLK
+Delay     :  0.191
+
+---------------------------------------------------------------------------------------------------------------
+Name  Lib cell                   Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                        (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace --------------------------------------------------------------------------------------------
+clk
+-     -                          rise   -       0.000   0.003  0.142  (0.000,12.590)   -           20    
+u_dft_core/uart_top/CTS_ccl_a_buf_00001/A
+-     sky130_fd_sc_hd__clkbuf_8  rise   0.001   0.001   0.004  -      (31.510,14.110)   33.030   -       
+u_dft_core/uart_top/CTS_ccl_a_buf_00001/X
+-     sky130_fd_sc_hd__clkbuf_8  rise   0.185   0.186   0.185  0.139  (35.190,14.110)    3.680     30    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg/CLK
+-     sky130_fd_sc_hd__sdfrtp_1  rise   0.005   0.191   0.185  -      (78.890,63.410)   93.000   -       
+---------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ss:both.early, min clock_path:
+==========================================================
+
+PathID    : 13
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     :  0.271
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.137  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.004   0.004   0.007  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.267   0.271   0.146  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.271   0.146  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ss:both.early, max clock_path:
+==========================================================
+
+PathID    : 14
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10]/CLK
+Delay     :  0.491
+
+----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ---------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.137  (0.000,12.590)   -           20    
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.004   0.004   0.008  -      (51.290,50.150)   88.850   -       
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.486   0.490   0.327  0.066  (49.450,50.830)    2.520     16    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10]/CLK
+-     sky130_fd_sc_hd__sdfrtp_1   rise   0.002   0.491   0.327  -      (37.490,68.850)   29.980   -       
+----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ss:both.late, min clock_path:
+=========================================================
+
+PathID    : 15
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     :  0.272
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.137  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.004   0.004   0.007  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.267   0.271   0.146  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.272   0.146  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ss:both.late, max clock_path:
+=========================================================
+
+PathID    : 16
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10]/CLK
+Delay     :  0.491
+
+----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ---------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.137  (0.000,12.590)   -           20    
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.004   0.004   0.008  -      (51.290,50.150)   88.850   -       
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.486   0.490   0.327  0.066  (49.450,50.830)    2.520     16    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10]/CLK
+-     sky130_fd_sc_hd__sdfrtp_1   rise   0.002   0.491   0.327  -      (37.490,68.850)   29.980   -       
+----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.early, min clock_path:
+==========================================================
+
+PathID    : 17
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     :  0.149
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.139  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.004   0.004   0.006  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.145   0.149   0.094  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.149   0.094  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.early, max clock_path:
+==========================================================
+
+PathID    : 18
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+Delay     :  0.266
+
+----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ---------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.139  (0.000,12.590)   -           20    
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.003   0.003   0.007  -      (51.290,50.150)   88.850   -       
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.261   0.264   0.208  0.068  (49.450,50.830)    2.520     16    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+-     sky130_fd_sc_hd__sdfrtp_1   rise   0.002   0.266   0.208  -      (36.570,74.290)   36.340   -       
+----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.late, min clock_path:
+=========================================================
+
+PathID    : 19
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     :  0.149
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.139  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.004   0.004   0.006  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.145   0.149   0.094  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.149   0.094  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_tt:both.late, max clock_path:
+=========================================================
+
+PathID    : 20
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+Delay     :  0.266
+
+----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace ---------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.139  (0.000,12.590)   -           20    
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.003   0.003   0.007  -      (51.290,50.150)   88.850   -       
+u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_4  rise   0.261   0.264   0.208  0.068  (49.450,50.830)    2.520     16    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11]/CLK
+-     sky130_fd_sc_hd__sdfrtp_1   rise   0.002   0.266   0.208  -      (36.570,74.290)   36.340   -       
+----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ff:hold.early, min clock_path:
+==========================================================
+
+PathID    : 21
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     :  0.101
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.142  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.003   0.003   0.005  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.098   0.101   0.073  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.101   0.073  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ff:hold.early, max clock_path:
+==========================================================
+
+PathID    : 22
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg/CLK
+Delay     :  0.191
+
+---------------------------------------------------------------------------------------------------------------
+Name  Lib cell                   Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                        (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace --------------------------------------------------------------------------------------------
+clk
+-     -                          rise   -       0.000   0.003  0.142  (0.000,12.590)   -           20    
+u_dft_core/uart_top/CTS_ccl_a_buf_00001/A
+-     sky130_fd_sc_hd__clkbuf_8  rise   0.001   0.001   0.004  -      (31.510,14.110)   33.030   -       
+u_dft_core/uart_top/CTS_ccl_a_buf_00001/X
+-     sky130_fd_sc_hd__clkbuf_8  rise   0.185   0.186   0.185  0.139  (35.190,14.110)    3.680     30    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg/CLK
+-     sky130_fd_sc_hd__sdfrtp_1  rise   0.005   0.191   0.185  -      (78.890,63.410)   93.000   -       
+---------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ff:hold.late, min clock_path:
+=========================================================
+
+PathID    : 23
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+Delay     :  0.101
+
+-----------------------------------------------------------------------------------------------------------------
+Name  Lib cell                    Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                                         (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace ----------------------------------------------------------------------------------------------
+clk
+-     -                           rise   -       0.000   0.003  0.142  (0.000,12.590)    -           20    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/CLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.003   0.003   0.005  -      (113.390,71.910)  172.710   -       
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST/GCLK
+-     sky130_fd_sc_hd__sdlclkp_1  rise   0.098   0.101   0.073  0.008  (111.550,72.590)    2.520      3    
+u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2]/CLK
+-     sky130_fd_sc_hd__sdfxtp_1   rise   0.000   0.101   0.073  -      (110.170,68.850)    5.120   -       
+-----------------------------------------------------------------------------------------------------------------
+
+Timing for timing corner dc_ff:hold.late, max clock_path:
+=========================================================
+
+PathID    : 24
+Path type : skew group clk/scan_mode (path 1 of 1)
+Start     : clk
+End       : u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg/CLK
+Delay     :  0.191
+
+---------------------------------------------------------------------------------------------------------------
+Name  Lib cell                   Event  Incr   Arrival  Slew   Cap    Location         Distance  Fanout  Status
+                                        (ns)   (ns)     (ns)   (pF)                    (um)              
+-- Clockpath trace --------------------------------------------------------------------------------------------
+clk
+-     -                          rise   -       0.000   0.003  0.142  (0.000,12.590)   -           20    
+u_dft_core/uart_top/CTS_ccl_a_buf_00001/A
+-     sky130_fd_sc_hd__clkbuf_8  rise   0.001   0.001   0.004  -      (31.510,14.110)   33.030   -       
+u_dft_core/uart_top/CTS_ccl_a_buf_00001/X
+-     sky130_fd_sc_hd__clkbuf_8  rise   0.185   0.186   0.185  0.139  (35.190,14.110)    3.680     30    
+u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg/CLK
+-     sky130_fd_sc_hd__sdfrtp_1  rise   0.005   0.191   0.185  -      (78.890,63.410)   93.000   -       
+---------------------------------------------------------------------------------------------------------------
+
+

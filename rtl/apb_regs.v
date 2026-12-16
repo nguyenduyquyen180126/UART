@@ -29,6 +29,8 @@ module apb_regs(
     output start_tx,
     output soft_rst,
     output rx_clear,
+    output soft_rst_next,
+    output rx_dis_next,
 
     output [7:0] tx_data,
 
@@ -148,6 +150,10 @@ module apb_regs(
     wire wr_start    = apb_wr_ok & (reg_idx == IDX_CTRL)   & (~ctrl_soft_rst) & tx_done & ctrl_start_tx;
     wire wr_baud_ok  = apb_wr_ok & (reg_idx == IDX_BAUD)   & (~busy) & (~baud_zero);
     wire wr_ier      = apb_wr_ok & (reg_idx == IDX_IER)    & pstrb[0];
+
+    // Look-ahead control outputs so rx_uart can register rts_n without an output OR tree.
+    assign soft_rst_next = do_soft_rst;
+    assign rx_dis_next   = do_soft_rst ? 1'b0 : (wr_cfg ? pwdata[6] : cfg[6]);
 
     always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin

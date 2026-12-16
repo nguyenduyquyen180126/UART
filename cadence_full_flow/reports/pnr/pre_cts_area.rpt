@@ -1,0 +1,24 @@
+    Hinst Name                                                                      Module Name               Inst Count           Total Area
+------------------------------------------------------------------------------------------------------------------------------------------
+tt_um_hust_apb_uart                                                                                                  703             8124.042
+ u_dft_core                                                                         uart_dft_core                    700             8102.771
+  u_dft_core/uart_top                                                               top_uart_CLK_FREQ25000000        697             8077.747
+   u_dft_core/uart_top/dft_icg_RC_CG_DECLONE_HIER_INST                              dft_icg_RC_CG_MOD_13               1               18.768
+   u_dft_core/uart_top/dft_icg_RC_CG_DECLONE_HIER_INST7272                          dft_icg_RC_CG_MOD_18               1               18.768
+   u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST0                                     dft_icg_RC_CG_MOD                  2               22.522
+   u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1                                     dft_icg_RC_CG_MOD_1                2               22.522
+   u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST2                                     dft_icg_RC_CG_MOD_2                1               18.768
+   u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST3                                     dft_icg_RC_CG_MOD_3                1               18.768
+   u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST4                                     dft_icg_RC_CG_MOD_4                1               18.768
+   u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST5                                     dft_icg_RC_CG_MOD_5                1               18.768
+   u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST6                                     dft_icg_RC_CG_MOD_6                1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_rx_uart_bit_cnt_inst_dft_icg_RC_CG_HIER_INST12  dft_icg_RC_CG_MOD_12               1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST10               dft_icg_RC_CG_MOD_10               1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST11               dft_icg_RC_CG_MOD_11               1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST7                dft_icg_RC_CG_MOD_7                1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST8                dft_icg_RC_CG_MOD_8                1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST9                dft_icg_RC_CG_MOD_9                1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_dft_icg_RC_CG_HIER_INST15 dft_icg_RC_CG_MOD_15               1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_tx_uart_controller_dft_icg_RC_CG_HIER_INST17    dft_icg_RC_CG_MOD_17               1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16               dft_icg_RC_CG_MOD_16               1               18.768
+   u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_dft_icg_RC_CG_HIER_INST20    dft_icg_RC_CG_MOD_20               1               18.768

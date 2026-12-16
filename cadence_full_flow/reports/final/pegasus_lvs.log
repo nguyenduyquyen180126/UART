@@ -1,0 +1,92 @@
+Pegasus 24.11-s021 XAiQ65t/w7Fk1C994e92Sg 2026-12-16 20:19:33 18325 edabk
+Copyright 2025 Cadence Design Systems, Inc.
+All rights reserved worldwide.
+
+WARNING: -dp option is obsolete and will be deprecated. Use mp/mt or resource option instead.
+INFO:    Command Line Options: -lvs -top_cell tt_um_hust_apb_uart -gds outputs/final/tt_um_hust_apb_uart.gds -source_top_cell tt_um_hust_apb_uart -source_verilog outputs/final/tt_um_hust_apb_uart_lvs.v -source_cdl /PDK/sky130_fd_sc_hd/cdl/sky130_fd_sc_hd.cdl -run_dir reports/final/pegasus_lvs -dp 4 -log reports/final/pegasus_lvs.log -no_ui_data scripts/pegasus_lvs_extra.pvl
+INFO:    Launch host CPU: Model: AMD EPYC 7402 24-Core Processor, OS: CentOS Linux release 7 (Core), Logical cores: 48, Physical cores: 48, Cache: 512 KB, CPU Speed: 2800 MHz
+         Launch host Memory: MemTotal: 386664 MB,  MemFree: 51694 MB,  SwapTotal: 131063 MB,  SwapFree: 130041 MB,  VmallocTotal: 33554431 MB,  VmallocUsed: 1144 MB
+INFO:    Current path: /home/tanh_k67/uart_cadence_full_flow
+INFO:    Run directory: /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs
+INFO:    Log directory: /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/pegasus-1797427173-edabk-18325
+INFO:    Setting LAYOUT_PATH to /home/tanh_k67/uart_cadence_full_flow/outputs/final/tt_um_hust_apb_uart.gds
+INFO:    Setting LAYOUT_PRIMARY to tt_um_hust_apb_uart
+INFO:    Setting SCHEMATIC_PATH to /PDK/sky130_fd_sc_hd/cdl/sky130_fd_sc_hd.cdl
+INFO:    Setting SCHEMATIC_PATH to outputs/final/tt_um_hust_apb_uart_lvs.v
+INFO:    Setting SCHEMATIC_PRIMARY to tt_um_hust_apb_uart
+INFO:    PVL parsing results:
+WARNING: Cmd-line override: LAYOUT_PATH "outputs/final/tt_um_hust_apb_uart.gds";
+WARNING: Cmd-line override: LAYOUT_PRIMARY "tt_um_hust_apb_uart";
+WARNING: REPORT_SUMMARY -drc is skipped at line 36 in file /PDK/sky130_fd_sc_hd/Sky130_LVS/sky130.lvs.pvl
+WARNING: option -drc is skipped at line 40 in file /PDK/sky130_fd_sc_hd/Sky130_LVS/sky130.lvs.pvl
+WARNING: option -drc is skipped at line 48 in file /PDK/sky130_fd_sc_hd/Sky130_LVS/sky130.lvs.pvl
+WARNING: LVS_RECOGNIZE_GATES at line 972 in file /PDK/sky130_fd_sc_hd/Sky130_LVS/sky130.lvs.pvl is skipped. Pegasus only takes the first LVS_RECOGNIZE_GATES command.
+INFO:    See /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/pegasus-1797427173-edabk-18325/pvl.log for additional details
+INFO:    Worker 1 started on host edabk with 4 threads
+         CPU: Model: AMD EPYC 7402 24-Core Processor, OS: CentOS Linux release 7 (Core), Logical cores: 48, Physical cores: 48, Cache: 512 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 386664 MB,  MemFree: 51503 MB,  SwapTotal: 131063 MB,  SwapFree: 130041 MB,  VmallocTotal: 33554431 MB,  VmallocUsed: 1144 MB
+INFO:    Checking out 1 license(s) of feature: 'Pegasus_LVS' version 24.1
+INFO:    License checkout successful ... 2026-12-16 20:19:35 (0s) (License)
+INFO:    Checking out 1 license(s) of feature: 'Pegasus_16nm' version 24.1
+INFO:    License checkout successful ... 2026-12-16 20:19:35 (0s) (License)
+INFO:    Gdsii input summary
+         File name: /home/tanh_k67/uart_cadence_full_flow/outputs/final/tt_um_hust_apb_uart.gds
+         File size: 1402694
+         Version: 3.0
+         Library name: DesignLib
+         Last modified: 2026-12-16 20:19:32
+         Last accessed: 2026-12-16 20:19:32
+         Database unit in user units: 0.001
+         Database unit in meters: 1e-09
+         Magnification: 1
+INFO:    CHIP EXTENT: 0 240 161000 110340
+INFO:    Extraction report file: /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/tt_um_hust_apb_uart.lvsrpt (Worker 1)
+INFO:    Extracted layout netlist: /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/tt_um_hust_apb_uart.net (Worker 1)
+INFO:    Comparing netlists ... (Worker 1)
+INFO:    Reading schematic network
+INFO:     inputting cdl netlist /PDK/sky130_fd_sc_hd/cdl/sky130_fd_sc_hd.cdl...
+INFO:     finished loading cdl netlist /PDK/sky130_fd_sc_hd/cdl/sky130_fd_sc_hd.cdl (0s) (Worker 1)
+INFO:    Reading layout network (Worker 1)
+INFO:     inputting (fast parser) cdl netlist  tt_um_hust_apb_uart.net...
+INFO:     finished loading cdl netlist tt_um_hust_apb_uart.net (0s)
+INFO:    Netlists preprocessing ... (Worker 1)
+INFO:    Finished netlists preprocessing ...
+INFO:    Comparing cells ... (Worker 1)
+INFO:    Finished comparing cells ... (Worker 1)
+INFO: ################################################################################################
+      #                                                                                              #
+      # Comparison Run Result  : MISMATCH                                                            #
+      # Comparison Run Summary : [ERROR] Parameter Mismatches                                        #
+      #                        : [WARN]  Top Cell Has Extra Pins                                     #
+      #                        : [INFO]  Some Sections Have Been Truncated                           #
+      #                        : [INFO]  Connectivity Matches                                        #
+      #                        : [INFO]  Unconnected Corresponding Top Cell Pin(s) Exists            #
+      # Comparison Report File : tt_um_hust_apb_uart.lvsrpt.cls                                      #
+      #                                                                                              #
+      ################################################################################################
+INFO:    See /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/pegasus-1797427173-edabk-18325/nvn.log for additional details (Worker 1)
+INFO:    Status: Runset Finished as of 2026-12-16 20:20:17   Elapsed: 00:00:44   CPU time[s]: 17
+INFO:    Resource usage by worker at exit:
+                  CPU      Elapsed  Threads    CPU       Peak Total  Peak Active
+         Worker:  time[s]  time[s]  Allocated  usage[%]  Memory[MB]  Memory[MB]
+              1:       17       42          4     10.12         670           44  Peak ExtMem: 561 MB
+         Worker resource usage  summary: Total CPU[s]: 17  Run duration[s]: 42  Max peak memory[MB]: 670
+         Worker CPU utilization summary: 17 of 168 available CPU seconds (10.12%) with 4 average available CPUs
+INFO:    Extraction result: CLEAN (Reporter)
+INFO:    Generating ERC summary in /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/result.sum
+INFO:    #######################################################
+         #                                                     #
+         # Extraction Run Summary : Clean                      #
+         # Extraction Report File : tt_um_hust_apb_uart.lvsrpt #
+         # ERC Results            : Empty                      #
+         # ERC Summary File       : result.sum                 #
+         #                                                     #
+         #######################################################
+         Total CPU Time                    : 17(s)
+         Total Real Time                   : 42(s)
+         Total Original Geometry           : 14614 (124774)
+         Total ERC RuleChecks              : 0
+         Total ERC Results                 : 0 (0)
+INFO:    Checking in all SoftShare licenses.
+
+Pegasus finished normally. 2026-12-16 20:20:18

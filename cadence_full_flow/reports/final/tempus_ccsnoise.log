@@ -1,0 +1,459 @@
+
+Cadence Tempus(TM) Timing Solution.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s089_1, built Fri Mar 7 10:32:07 PST 2025
+Options:	-stylus -batch -cpus 4 -files scripts/run_tempus_ccsnoise.tcl -log reports/final/tempus_ccsnoise.log 
+Date:		Wed Dec 16 20:06:58 2026
+Host:		edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*AMD EPYC 7402 24-Core Processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[20:06:58.444329] Configured Lic search path (23.02-s006): 5280@192.168.32.10
+
+		tpsxl	Tempus Timing Signoff Solution XL	23.1	checkout succeeded
+		16 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+**WARN: (IMPSYT-1507):	The display is invalid and will start in no window mode
+
+
+Change the soft stacksize limit to 0.2%RAM (773 mbytes). Set global soft_stack_size_limit to change the value.
+set_multi_cpu_usage -local_cpu 4
+environment variable TMPDIR is '/tmp/ssv_tmpdir_2310_2b64702a-49bf-41eb-a345-ccdff4940039_Bseevz'.
+#@ Processing -execute option
+@tempus 1> 
+#@ Processing -files option
+Sourcing tcl/tk file 'scripts/run_tempus_ccsnoise.tcl' ...
+@tempus 1> source scripts/run_tempus_ccsnoise.tcl
+#@ Begin verbose source scripts/run_tempus_ccsnoise.tcl (pre)
+@file 1: # =============================================================================
+@file 2: # Tempus 23.14 Step 9b: CCS-Noise SI Crosstalk Glitch & Delta-Delay Signoff
+@file 3: # Usage: tempus -stylus -batch -cpus 4 -files scripts/run_tempus_ccsnoise.tcl -log reports/final/tempus_ccsnoise.log
+@file 4: # =============================================================================
+@file 5:
+@file 6: file mkdir reports/final
+@@file 7: set_multi_cpu_usage -local_cpu 4
+@file 8:
+@@file 9: read_mmmc scripts/mmmc_ccsnoise.tcl
+#@ Begin verbose source scripts/mmmc_ccsnoise.tcl (pre)
+@file 1: # =============================================================================
+@file 2: # Tempus 23.14 MMMC Configuration for CCS-Noise SI Crosstalk & Glitch Analysis
+@file 3: # =============================================================================
+@file 4:
+@file 5: set LIB_DIR "/PDK/sky130_fd_sc_hd/lib"
+@file 6: set QRC_TCH "/PDK/sky130qrc.tch"
+@file 7:
+@file 8: # CCS-noise .lib files provide ccsn_dc/ccsn_pnlh noise tables via -timing directly;
+@file 9: # do NOT pass -si (which triggers legacy .cdb mode unsupported in CMMMC).
+@@file 10: create_library_set -name lib_ss_ccs \
+    -timing   [list "${LIB_DIR}/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib"]
+@file 12:
+@@file 13: create_library_set -name lib_ff_ccs \
+    -timing   [list "${LIB_DIR}/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib"]
+@file 15:
+@@file 16: create_timing_condition -name tc_ss_ccs -library_sets [list lib_ss_ccs]
+@@file 17: create_timing_condition -name tc_ff_ccs -library_sets [list lib_ff_ccs]
+@file 18:
+@@file 19: create_rc_corner -name rc_max -temperature -40 -qrc_tech "${QRC_TCH}"
+@@file 20: create_rc_corner -name rc_min -temperature -40 -qrc_tech "${QRC_TCH}"
+@file 21:
+@@file 22: create_delay_corner -name dc_ss_ccs -timing_condition {tc_ss_ccs} -rc_corner rc_max
+@@file 23: create_delay_corner -name dc_ff_ccs -timing_condition {tc_ff_ccs} -rc_corner rc_min
+@file 24:
+@@file 25: create_constraint_mode -name func_mode -sdc_files [list sdc/tt_um_hust_apb_uart_func.sdc]
+@@file 26: create_constraint_mode -name scan_mode -sdc_files [list sdc/tt_um_hust_apb_uart_scan.sdc]
+@file 27:
+@@file 28: create_analysis_view -name av_ccs_func_ss -constraint_mode func_mode -delay_corner dc_ss_ccs
+@@file 29: create_analysis_view -name av_ccs_func_ff -constraint_mode func_mode -delay_corner dc_ff_ccs
+@@file 30: create_analysis_view -name av_ccs_scan_ss -constraint_mode scan_mode -delay_corner dc_ss_ccs
+@@file 31: create_analysis_view -name av_ccs_scan_ff -constraint_mode scan_mode -delay_corner dc_ff_ccs
+@file 32:
+@@file 33: set_analysis_view \
+    -setup [list av_ccs_func_ss av_ccs_scan_ss] \
+    -hold  [list av_ccs_func_ff av_ccs_scan_ff av_ccs_func_ss]
+Number of views requested 3 are allowed with the current licenses... continuing with set_analysis_view.
+#@ End verbose source scripts/mmmc_ccsnoise.tcl
+Starting library reading in 'Multi-threaded flow' (with '4' threads)
+Reading   timing library /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib.
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_bleeder_1'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__diode_2'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '0.0474013984' to '0.0477918976' for 'output_voltage' '0.320000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fahcon_1'. The absolute threshold used is  0.000010 calculated from max_current 0.096425. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 254138)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '0.0338164' to '0.0340547008' for 'output_voltage' '0.400000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fahcon_1'. The absolute threshold used is  0.000010 calculated from max_current 0.096425. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 254138)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0265245008' to '-0.0190513984' for 'output_voltage' '0.160000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0396962016' to '-0.0190513984' for 'output_voltage' '0.240000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0498256' to '-0.0190513984' for 'output_voltage' '0.320000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0570006016' to '-0.0190513984' for 'output_voltage' '0.400000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.062609504' to '-0.0190513984' for 'output_voltage' '0.480000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '0.560000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '0.640000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '0.720000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '0.800000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '0.880000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '0.960000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '1.040000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '1.120000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '1.200000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '1.280000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '1.360000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '1.440000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+**WARN: (TECHLIB-1435):	The dc_current values are not monotonically decreasing in the range '-0.0643045952' to '-0.0190513984' for 'output_voltage' '1.520000' for dc_current table defined in pin 'B' and cell 'sky130_fd_sc_hd__fah_1'. The absolute threshold used is  0.000011 calculated from max_current 0.105459. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 246758)
+Message <TECHLIB-1435> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Read 428 cells in library sky130_fd_sc_hd__ss_n40C_1v60.
+Reading   timing library /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib.
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_bleeder_1'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__diode_2'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib)
+Message <TECHLIB-302> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Read 428 cells in library sky130_fd_sc_hd__ff_n40C_1v95.
+**WARN: (TECHLIB-1320):	The user-defined attribute 'related_spice_node' is not present in any of the 'ccsn_first_stage' group. This attribute is required for Tempus if SPICE correlation of ROP glitch needs to be performed. The missing attribute does not affect SI delay or glitch analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95_ccsnoise.lib, Line 1)
+**WARN: (TECHLIB-1320):	The user-defined attribute 'related_spice_node' is not present in any of the 'ccsn_first_stage' group. This attribute is required for Tempus if SPICE correlation of ROP glitch needs to be performed. The missing attribute does not affect SI delay or glitch analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_n40C_1v60_ccsnoise.lib, Line 1)
+Library reading multithread flow ended.
+@@file 10: read_netlist outputs/final/tt_um_hust_apb_uart_final.v -top tt_um_hust_apb_uart
+#% Begin Load netlist data ... (date=12/16 20:07:22, mem=1455.8M)
+*** Begin netlist parsing (mem=1880.2M) ***
+Reading verilog netlist 'outputs/final/tt_um_hust_apb_uart_final.v'
+
+*** Memory Usage v#2 (Current mem = 2216.238M, initial mem = 852.402M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=2216.2M) ***
+#% End Load netlist data ... (date=12/16 20:07:23, total cpu=0:00:00.5, real=0:00:00.0, peak res=1601.0M, current mem=1601.0M)
+Set top cell to tt_um_hust_apb_uart.
+Building hierarchical netlist for Cell tt_um_hust_apb_uart ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 878 modules.
+** info: there are 709 stdCell insts.
+** info: there are 708 stdCell insts with at least one signal pin.
+
+*** Memory Usage v#2 (Current mem = 2508.238M, initial mem = 852.402M) ***
+@@file 11: init_design
+Set Default Input Pin Transition as 0.1 ps.
+Extraction setup Started for TopCell tt_um_hust_apb_uart 
+sdc/tt_um_hust_apb_uart_func.sdc
+Summary of Active RC-Corners : 
+ 
+ Analysis View: av_ccs_func_ss
+    RC-Corner Name        : rc_max
+    RC-Corner Index       : 0
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_ccs_scan_ss
+    RC-Corner Name        : rc_max
+    RC-Corner Index       : 0
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_ccs_func_ff
+    RC-Corner Name        : rc_min
+    RC-Corner Index       : 1
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_ccs_scan_ff
+    RC-Corner Name        : rc_min
+    RC-Corner Index       : 1
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+Multithreaded Timing Analysis is initialized with 4 threads
+
+Reading timing constraints file 'sdc/tt_um_hust_apb_uart_func.sdc' ...
+Current (total cpu=0:00:29.9, real=0:00:26.0, peak res=2345.5M, current mem=2345.5M)
+INFO (CTE): Constraints read successfully.
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_max_fanout                                    | 1              | 0              
+set_max_capacitance                               | 1              | 0              
+current_design                                    | 3              | 0              
+get_ports                                         | 6              | 0              
+create_clock                                      | 1              | 0              
+set_driving_cell                                  | 1              | 0              
+get_clocks                                        | 10             | 0              
+set_max_transition                                | 1              | 0              
+set_false_path                                    | 1              | 0              
+set_clock_transition                              | 2              | 0              
+set_case_analysis                                 | 1              | 0              
+set_clock_uncertainty                             | 2              | 0              
+all_inputs                                        | 1              | 0              
+all_outputs                                       | 3              | 0              
+set_output_delay                                  | 2              | 0              
+set_input_delay                                   | 4              | 0              
+set_load                                          | 1              | 0              
+------------------------------------------------------------------------------------
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2379.2M, current mem=2379.2M)
+Current (total cpu=0:00:30.0, real=0:00:26.0, peak res=2379.2M, current mem=2379.2M)
+Reading timing constraints file 'sdc/tt_um_hust_apb_uart_scan.sdc' ...
+Current (total cpu=0:00:30.1, real=0:00:27.0, peak res=2379.3M, current mem=2379.3M)
+INFO (CTE): Constraints read successfully.
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_max_fanout                                    | 1              | 0              
+set_max_capacitance                               | 1              | 0              
+current_design                                    | 3              | 0              
+all_outputs                                       | 1              | 0              
+set_driving_cell                                  | 1              | 0              
+set_output_delay                                  | 2              | 0              
+set_load                                          | 1              | 0              
+set_input_delay                                   | 2              | 0              
+all_inputs                                        | 1              | 0              
+set_clock_uncertainty                             | 2              | 0              
+set_max_transition                                | 1              | 0              
+set_case_analysis                                 | 1              | 0              
+set_clock_transition                              | 2              | 0              
+get_clocks                                        | 8              | 0              
+create_clock                                      | 1              | 0              
+get_ports                                         | 7              | 0              
+------------------------------------------------------------------------------------
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2379.6M, current mem=2379.6M)
+Current (total cpu=0:00:30.2, real=0:00:27.0, peak res=2379.6M, current mem=2379.6M)
+Total number of combinational cells: 317
+Total number of sequential cells: 68
+Total number of tristate cells: 13
+Total number of level shifter cells: 7
+Total number of power gating cells: 0
+Total number of isolation cells: 11
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: sky130_fd_sc_hd__buf_1 sky130_fd_sc_hd__buf_12 sky130_fd_sc_hd__buf_16 sky130_fd_sc_hd__buf_2 sky130_fd_sc_hd__buf_4 sky130_fd_sc_hd__buf_6 sky130_fd_sc_hd__buf_8 sky130_fd_sc_hd__clkbuf_1 sky130_fd_sc_hd__clkbuf_16 sky130_fd_sc_hd__clkbuf_2 sky130_fd_sc_hd__clkbuf_4 sky130_fd_sc_hd__clkbuf_8 sky130_fd_sc_hd__dlymetal6s2s_1 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__probe_p_8
+Total number of usable buffers: 15
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: sky130_fd_sc_hd__bufinv_16 sky130_fd_sc_hd__bufinv_8 sky130_fd_sc_hd__clkinv_1 sky130_fd_sc_hd__clkinv_16 sky130_fd_sc_hd__clkinv_2 sky130_fd_sc_hd__clkinv_4 sky130_fd_sc_hd__clkinv_8 sky130_fd_sc_hd__clkinvlp_2 sky130_fd_sc_hd__clkinvlp_4 sky130_fd_sc_hd__inv_1 sky130_fd_sc_hd__inv_12 sky130_fd_sc_hd__inv_16 sky130_fd_sc_hd__inv_2 sky130_fd_sc_hd__inv_4 sky130_fd_sc_hd__inv_8 sky130_fd_sc_hd__inv_6
+Total number of usable inverters: 16
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: sky130_fd_sc_hd__bufbuf_16 sky130_fd_sc_hd__bufbuf_8 sky130_fd_sc_hd__clkdlybuf4s15_1 sky130_fd_sc_hd__clkdlybuf4s15_2 sky130_fd_sc_hd__clkdlybuf4s18_1 sky130_fd_sc_hd__clkdlybuf4s18_2 sky130_fd_sc_hd__clkdlybuf4s25_1 sky130_fd_sc_hd__clkdlybuf4s25_2 sky130_fd_sc_hd__clkdlybuf4s50_1 sky130_fd_sc_hd__clkdlybuf4s50_2 sky130_fd_sc_hd__dlygate4sd1_1 sky130_fd_sc_hd__dlygate4sd2_1 sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__dlymetal6s4s_1 sky130_fd_sc_hd__dlymetal6s6s_1
+Total number of identified usable delay cells: 15
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+@file 12:
+@@file 13: read_spef outputs/final/tt_um_hust_apb_uart_ss.spef.gz -rc_corner rc_max
+@@file 14: read_spef outputs/final/tt_um_hust_apb_uart_ff.spef.gz -rc_corner rc_min
+
+SPEF files for RC Corner rc_max:
+Top-level spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz'.
+
+SPEF files for RC Corner rc_min:
+Top-level spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz'.
+Start spef parsing (MEM=3110.03).
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 10 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 20 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 30 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 40 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 50 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 60 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 70 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 80 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 90 %
+The SPEF file, 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz', has encountered the error/warning message(s) during its reading.
+**WARN: (SPEF-1152):	Net 'uio_in[7] ( having pins uio_in[7] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[6] ( having pins uio_in[6] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[5] ( having pins uio_in[5] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[4] ( having pins uio_in[4] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[3] ( having pins uio_in[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[2] ( having pins uio_in[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[1] ( having pins uio_in[1] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[0] ( having pins uio_in[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'ena ( having pins ena )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+SPEF file outputs/final/tt_um_hust_apb_uart_ss.spef.gz.
+Number of Resistors     : 4261
+Number of Ground Caps   : 4874
+Number of Coupling Caps : 1468
+
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 10 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 20 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 30 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 40 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 50 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 60 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 70 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 80 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 90 %
+The SPEF file, 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz', has encountered the error/warning message(s) during its reading.
+**WARN: (SPEF-1152):	Net 'uio_in[7] ( having pins uio_in[7] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[6] ( having pins uio_in[6] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[5] ( having pins uio_in[5] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[4] ( having pins uio_in[4] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[3] ( having pins uio_in[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[2] ( having pins uio_in[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[1] ( having pins uio_in[1] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[0] ( having pins uio_in[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'ena ( having pins ena )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+SPEF file outputs/final/tt_um_hust_apb_uart_ff.spef.gz.
+Number of Resistors     : 4261
+Number of Ground Caps   : 4874
+Number of Coupling Caps : 1468
+
+End spef parsing (MEM=3151.03 CPU=0:00:00.3 REAL=0:00:00.0).
+@file 15:
+@@file 16: set_db timing_analysis_type ocv
+@@file 17: set_db timing_analysis_cppr both
+@@file 18: set_db delaycal_enable_si true
+AAE_INFO: switching set_db delaycal_enable_si from false to true ...
+AAE_INFO: The setting is changed from false to true in set_db delaycal_enable_si
+@@file 19: set_db si_delay_separate_on_data true
+@@file 20: set_db si_delay_enable_report true
+@@file 21: set_db si_glitch_enable_report true
+@file 22:
+@@file 23: update_timing -full
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE_INFO: deleting AAE DB in update_timing -full ...
+AAE DB initialization (MEM=2352.238281 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE_INFO: resetNetProps viewIdx 0 
+AAE_INFO: resetNetProps viewIdx 1 
+AAE_INFO: resetNetProps viewIdx 2 
+AAE_INFO: resetNetProps viewIdx 3 
+Starting SI iteration 1 using Infinite Timing Windows
+Start slew iteration 
+#################################################################################
+# Design Name: tt_um_hust_apb_uart
+# Design Mode: 65nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+Start delay calculation (fullDC) (4 T). (MEM=2319.8)
+End delay calculation. (MEM=2357.47 CPU=0:00:00.8 REAL=0:00:00.0)
+sdc/tt_um_hust_apb_uart_func.sdc
+sdc/tt_um_hust_apb_uart_func.sdc
+End delay calculation (fullDC). (MEM=2354.89 CPU=0:00:01.1 REAL=0:00:00.0)
+update aggressor slew in non distributed run
+End Slew iteration 
+Start delay calculation (fullDC) (4 T). (MEM=2354.92)
+Total number of fetched objects 737
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+Total number of fetched objects 737
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+Total number of fetched objects 737
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+Total number of fetched objects 737
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2489.77 CPU=0:00:01.6 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2489.77 CPU=0:00:01.7 REAL=0:00:01.0)
+esiiDumpWaveformsThread is successfull 1 
+Save waveform /tmp/ssv_tmpdir_2310_2b64702a-49bf-41eb-a345-ccdff4940039_Bseevz/.AAE_zw7pgy/.AAE_2310_2b64702a-49bf-41eb-a345-ccdff4940039/waveform.data in separate thread...
+Finish pthread dumping compressed waveforms.
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2515.4M)
+Loading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2516.1M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (4 T). (MEM=2538.61)
+Glitch Analysis: View av_ccs_func_ss -- Total Number of Nets Skipped = 0. 
+Glitch Analysis: View av_ccs_func_ss -- Total Number of Nets Analyzed = 0. 
+Total number of fetched objects 737
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+Glitch Analysis: View av_ccs_scan_ss -- Total Number of Nets Skipped = 0. 
+Glitch Analysis: View av_ccs_scan_ss -- Total Number of Nets Analyzed = 0. 
+Total number of fetched objects 737
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+Glitch Analysis: View av_ccs_func_ff -- Total Number of Nets Skipped = 0. 
+Glitch Analysis: View av_ccs_func_ff -- Total Number of Nets Analyzed = 0. 
+Total number of fetched objects 737
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+Glitch Analysis: View av_ccs_scan_ff -- Total Number of Nets Skipped = 0. 
+Glitch Analysis: View av_ccs_scan_ff -- Total Number of Nets Analyzed = 737. 
+Total number of fetched objects 737
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2546.16 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2529.28 CPU=0:00:00.4 REAL=0:00:00.0)
+Swap out waveforms (MEM=2517.96 CPU=0:00:00.0 REAL=0:00:00.0) 
+Save and delete waveform data /tmp/ssv_tmpdir_2310_2b64702a-49bf-41eb-a345-ccdff4940039_Bseevz/.AAE_zw7pgy/.AAE_2310_2b64702a-49bf-41eb-a345-ccdff4940039/waveform.data ...
+Finish pthread dumping timing data and compressed waveforms.
+@file 24:
+@@file 25: report_analysis_summary -late  > reports/final/tempus_ccs_summary_setup.rpt
+@@file 26: report_analysis_summary -early > reports/final/tempus_ccs_summary_hold.rpt
+@file 27:
+@file 28: # Peak SI Glitch / Noise analysis across CCS-noise corners (all nets + failures only)
+@@file 29: report_noise -out_file reports/final/tempus_si_glitch_all.rpt -sort_by noise -style detailed
+Output report file name prefix is reports/final/tempus_si_glitch_all.rpt 
+Info: Processing report for view av_ccs_func_ss ...
+Info: The output report file is reports/final/tempus_si_glitch_all.rpt_av_ccs_func_ss
+Info: Processing report for view av_ccs_scan_ss ...
+Info: The output report file is reports/final/tempus_si_glitch_all.rpt_av_ccs_scan_ss
+Info: Processing report for view av_ccs_func_ff ...
+Info: The output report file is reports/final/tempus_si_glitch_all.rpt_av_ccs_func_ff
+Info: Processing report for view av_ccs_scan_ff ...
+Info: The output report file is reports/final/tempus_si_glitch_all.rpt_av_ccs_scan_ff
+@@file 30: report_noise -failure -out_file reports/final/tempus_si_glitch_failures.rpt
+Output report file name prefix is reports/final/tempus_si_glitch_failures.rpt 
+Info: Processing report for view av_ccs_func_ss ...
+Info: The output report file is reports/final/tempus_si_glitch_failures.rpt_av_ccs_func_ss
+Info: Processing report for view av_ccs_scan_ss ...
+Info: The output report file is reports/final/tempus_si_glitch_failures.rpt_av_ccs_scan_ss
+Info: Processing report for view av_ccs_func_ff ...
+Info: The output report file is reports/final/tempus_si_glitch_failures.rpt_av_ccs_func_ff
+Info: Processing report for view av_ccs_scan_ff ...
+Info: The output report file is reports/final/tempus_si_glitch_failures.rpt_av_ccs_scan_ff
+@@file 31: report_noise -histogram -out_file reports/final/tempus_si_glitch_hist.rpt
+Output report file name prefix is reports/final/tempus_si_glitch_hist.rpt 
+Info: Processing report for view av_ccs_func_ss ...
+Info: The output report file is reports/final/tempus_si_glitch_hist.rpt_av_ccs_func_ss
+Info: Processing report for view av_ccs_scan_ss ...
+Info: The output report file is reports/final/tempus_si_glitch_hist.rpt_av_ccs_scan_ss
+Info: Processing report for view av_ccs_func_ff ...
+Info: The output report file is reports/final/tempus_si_glitch_hist.rpt_av_ccs_func_ff
+Info: Processing report for view av_ccs_scan_ff ...
+Info: The output report file is reports/final/tempus_si_glitch_hist.rpt_av_ccs_scan_ff
+@file 32:
+@file 33: # SI delta-delay timing paths in CCS-noise mode
+@@file 34: report_timing -max_paths 10 -view av_ccs_func_ss -nets -split_delay > reports/final/tempus_ccs_func_ss_setup.rpt
+@@file 35: report_timing -early -max_paths 10 -view av_ccs_func_ff -nets -split_delay > reports/final/tempus_ccs_func_ff_hold.rpt
+@file 36:
+@file 37: exit
+
+*** Memory Usage v#2 (Current mem = 3691.336M, initial mem = 852.402M) ***
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   SPEF-1152           18  Net '%s' is not fully specified as per i...
+WARNING   TECHLIB-302         24  No function defined for cell '%s'. The c...
+WARNING   TECHLIB-1320         2  The user-defined attribute '%s' is not p...
+WARNING   TECHLIB-1435       105  The dc_current values are not monotonica...
+*** Message Summary: 149 warning(s), 0 error(s)
+
+--- Ending "Tempus Timing Solution" (totcpu=0:00:39.7, real=0:00:35.0, mem=3691.3M) ---

@@ -16,6 +16,8 @@ module rx_uart #(
     input [11:0] div_int,
     input [3:0] div_frac,
     input rx_clear,
+    input soft_rst_next,
+    input rx_dis_next,
     output reg [7:0] rx_data,
     output reg rx_done,
     output rx_busy,
@@ -42,7 +44,6 @@ module rx_uart #(
     // 2-FF synchronizer for external asynchronous RX + mark-rearm guard after reset/disable/break
     reg rx_sync1, rx_sync2;
     reg rx_armed;
-    reg reset_release_pending;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -62,16 +63,23 @@ module rx_uart #(
 
     wire rx_fsm_in = (rx_dis || !rx_armed) ? 1'b1 : rx_sync2;
 
-    // Keep RTS_N high during reset and through the first sampled clock after reset release.
+    // Register rts_n directly (preset 1 on reset/reset-release) with next-state computed pre-flop
+    // so clk->rts_n incurs only 1 flop delay without an output OR cone.
+    wire rx_done_next = soft_rst_i   ? 1'b0 :
+                        ctrl_rx_done ? 1'b1 :
+                        rx_clear     ? 1'b0 :
+                                       rx_done;
+
+    reg rts_n_q;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            reset_release_pending <= 1'b1;
+            rts_n_q <= 1'b1;
         end else begin
-            reset_release_pending <= 1'b0;
+            rts_n_q <= soft_rst_next | rx_done_next | rx_dis_next;
         end
     end
 
-    assign rts_n = ~rst_n | soft_rst_i | reset_release_pending | rx_done | rx_dis;
+    assign rts_n = rts_n_q;
 
     rx_baud_gen u_rx_baud_gen (
         .div_frac  (div_frac),

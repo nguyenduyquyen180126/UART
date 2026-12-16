@@ -77,3 +77,4 @@ fpga/sld*
 /tt_pnr_nonscan_opt/
 /tt_pnr_scan/
 /tt_um_scan_prepnr/
+/sim.status

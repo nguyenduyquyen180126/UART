@@ -1,0 +1,24 @@
+                     *****************************************************
+                     **                                                 **
+                     **                L V S  R E P O R T               **
+                     **                                                 **
+                     *****************************************************
+
+
+Report File Name         : /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/tt_um_hust_apb_uart.lvsrpt
+ERC Summary File         : /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/result.sum
+LVS Comparison Report    : /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_lvs/tt_um_hust_apb_uart.lvsrpt.cls
+Layout Name              : /home/tanh_k67/uart_cadence_full_flow/outputs/final/tt_um_hust_apb_uart.gds ("tt_um_hust_apb_uart")
+User Name                : tanh_k67
+Creation Time            : Wed Dec 16 20:19:40 2026
+Current directory        : /home/tanh_k67/uart_cadence_full_flow
+Pegasus version          : 24.11-s021
+
+
+                     *****************************************************
+                     **                                                 **
+                     **            D E V E X T  R E P O R T             **
+                     **                                                 **
+                     *****************************************************
+
+

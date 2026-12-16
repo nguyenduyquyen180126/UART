@@ -1,0 +1,4 @@
+// Wrapper PVL for Pegasus LVS: includes untouched PDK sky130.lvs.pvl and maps
+// CDL's special_nfet_01v8 (inside sdlclkp cells) to PDK MN(nfet_01v8).
+Include "/PDK/sky130_fd_sc_hd/Sky130_LVS/sky130.lvs.pvl"
+lvs_map_device M(special_nfet_01v8) MN(nfet_01v8) -source

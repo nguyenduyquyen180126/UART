@@ -1,0 +1,152 @@
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s013: Started on Dec 16, 2026 at 19:52:34 +07
+xrun
+	-clean
+	-64bit
+	-sv
+	-top tb_tt_tapeout
+	-access +rwc
+	-timescale 1ns/1ps
+	-xmlibdirname sim/xrun_rtl_tt
+	-l reports/xrun_rtl_tt_tapeout.log
+	rtl/apb_regs.v
+	rtl/apb_uart.v
+	rtl/bit_cnt.v
+	rtl/rx_baud_gen.v
+	rtl/rx_controller.v
+	rtl/rx_uart.v
+	rtl/spi2apb.v
+	rtl/tick_cnt.v
+	rtl/top_uart.v
+	rtl/tt_um_hust_apb_uart.v
+	rtl/tx_baud_gen.v
+	rtl/tx_bit_cnt.v
+	rtl/tx_controller.v
+	rtl/tx_tick_cnt.v
+	rtl/tx_uart.v
+	tb/tb_tt_tapeout.v
+xrun: *N,CLEAN: Removing existing directory sim/xrun_rtl_tt.
+file: rtl/apb_regs.v
+    wire       addr_valid    = ~(|paddr[11:5] | |paddr[1:0] | (&reg_idx));
+                                                |
+xmvlog: *W,DUPBWO (rtl/apb_regs.v,96|48): error prone bit-wise OR ('|') sequence detected [4.1.11(IEEE)].
+	module worklib.apb_regs:v
+		errors: 0, warnings: 1
+file: rtl/apb_uart.v
+	module worklib.apb_uart:v
+		errors: 0, warnings: 0
+file: rtl/bit_cnt.v
+	module worklib.bit_cnt:v
+		errors: 0, warnings: 0
+file: rtl/rx_baud_gen.v
+	module worklib.rx_baud_gen:v
+		errors: 0, warnings: 0
+file: rtl/rx_controller.v
+	module worklib.rx_controller:v
+		errors: 0, warnings: 0
+file: rtl/rx_uart.v
+	module worklib.rx_uart:v
+		errors: 0, warnings: 0
+file: rtl/spi2apb.v
+	module worklib.spi2apb_apb_master:v
+		errors: 0, warnings: 0
+file: rtl/tick_cnt.v
+	module worklib.tick_cnt:v
+		errors: 0, warnings: 0
+file: rtl/top_uart.v
+	module worklib.top_uart:v
+		errors: 0, warnings: 0
+	module worklib.spi2apb:v
+		errors: 0, warnings: 0
+file: rtl/tt_um_hust_apb_uart.v
+	module worklib.uart_dft_core:v
+		errors: 0, warnings: 0
+	module worklib.tt_um_hust_apb_uart:v
+		errors: 0, warnings: 0
+file: rtl/tx_baud_gen.v
+	module worklib.tx_baud_gen:v
+		errors: 0, warnings: 0
+file: rtl/tx_bit_cnt.v
+	module worklib.tx_bit_cnt:v
+		errors: 0, warnings: 0
+file: rtl/tx_controller.v
+	module worklib.tx_controller:v
+		errors: 0, warnings: 0
+file: rtl/tx_tick_cnt.v
+	module worklib.tx_tick_cnt:v
+		errors: 0, warnings: 0
+file: rtl/tx_uart.v
+	module worklib.tx_uart:v
+		errors: 0, warnings: 0
+file: tb/tb_tt_tapeout.v
+	module worklib.tb_tt_tapeout:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_tt_tapeout
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.tick_cnt:v <0x76384ee9>
+			streams:   2, words:   504
+		worklib.bit_cnt:v <0x71efee9f>
+			streams:   3, words:   775
+		worklib.rx_controller:v <0x142d5136>
+			streams:  12, words:  4754
+		worklib.rx_baud_gen:v <0x575c9017>
+			streams:   5, words:  1669
+		worklib.rx_uart:v <0x0441afff>
+			streams:  24, words:  9438
+		worklib.tx_bit_cnt:v <0x20e23e27>
+			streams:   2, words:   504
+		worklib.tx_tick_cnt:v <0x1ce4bce1>
+			streams:   3, words:   733
+		worklib.tx_baud_gen:v <0x15517e60>
+			streams:   5, words:  1669
+		worklib.tx_controller:v <0x6b7b8f6e>
+			streams:   5, words:  3503
+		worklib.tx_uart:v <0x138bb452>
+			streams:  11, words:  3371
+		worklib.apb_regs:v <0x7fce8fc0>
+			streams:  36, words: 13421
+		worklib.apb_uart:v <0x7533c74d>
+			streams:   0, words:     0
+		worklib.spi2apb_apb_master:v <0x5394f68f>
+			streams:  24, words:  9104
+		worklib.uart_dft_core:v <0x4995c9a8>
+			streams:   2, words:   357
+		worklib.tt_um_hust_apb_uart:v <0x5f748013>
+			streams:   2, words:   549
+		worklib.tb_tt_tapeout:v <0x1d74f330>
+			streams:  16, words: 63075
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                17      17
+		Registers:             107     107
+		Scalar wires:          109       -
+		Expanded wires:          8       1
+		Vectored wires:         21       -
+		Always blocks:          24      24
+		Initial blocks:          2       2
+		Cont. assignments:      59     116
+		Pseudo assignments:      6       -
+		Process Clocks:         18       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_tt_tapeout:v
+Loading snapshot worklib.tb_tt_tapeout:v .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+  [PASS] TC1: Defaults, SPI cmd_err, and APB pslverr E1/E2/E4/E5
+  [PASS] TC2: Full 24 UART formats (5/6/7/8 x N/E/O x 1/2 stop) @ 115200 via TT pins
+  [PASS] TC3: Bonus 460800 & 921600 loopback + +/-2.0% RX tolerance @ 115200
+  [PASS] TC4: CTS_N gating, busy protection, IRQ, Parity/Frame/Overrun, soft_rst(rx=0)
+
+============================================================
+TB_TT_TAPEOUT SUMMARY: TC=4 FAIL=0 | CHECKS=728 FAIL=0
+============================================================
+Simulation complete via $finish(1) at time 6487680 NS + 0
+./tb/tb_tt_tapeout.v:366         $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 16, 2026 at 19:52:35 +07  (total: 00:00:01)

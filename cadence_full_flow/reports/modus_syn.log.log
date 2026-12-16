@@ -1,0 +1,518 @@
+
+ 
+Copyright (C) 2002-2023 Cadence Design Systems Inc. All Rights Reserved. 
+Cadence and the Cadence logo are registered trademarks and Modus is a trademark 
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+Type 'help legal_notices' for third party license notices. 
+Version : 23.12-s005_1, built Aug 15 2024 (linux26_64)
+Options : -batch -no_gui -files scripts/run_modus_atpg_syn.tcl -log reports/modus_syn.log
+Date    : Wed, December 16 19:54:13 2026
+Host    : edabk (x86_64 Linux 3.10.0-1160.119.1.el7.x86_64) (24*AMD EPYC 7402 24-Core Processor 512KB)
+OS      : CentOS Linux release 7.9.2009 (Core)
+#@ Processing -files option
+@modus:root:/ 1>  source scripts/run_modus_atpg_syn.tcl
+#@ Begin verbose source scripts/run_modus_atpg_syn.tcl
+@file(scripts/run_modus_atpg_syn.tcl) 6: set_db workdir outputs/syn/modus_work
+@file(scripts/run_modus_atpg_syn.tcl) 7: set WORKDIR [get_db workdir]
+@file(scripts/run_modus_atpg_syn.tcl) 9: set_option stdout summary
+@file(scripts/run_modus_atpg_syn.tcl) 10: set ::env(CDS_LIC_REPORT) yes
+@file(scripts/run_modus_atpg_syn.tcl) 11: source $::env(Install_Dir)/bin/64bit/test_checks.tcl
+#@ Begin verbose source /Cadence/MODUS231/tools.lnx86/tb/bin/64bit/test_checks.tcl
+@file(/Cadence/MODUS231/tools.lnx86/tb/bin/64bit/test_checks.tcl) 4: proc check_log {infile}  {
+
+    global STOP_ON_MSG_SEV
+    global LOGDIR
+
+    set SEPARATOR "-------------------------------------------------------------------------------"
+
+    puts $SEPARATOR
+
+    if { [info exists LOGDIR] } {
+       # Get LOGDIR from global variable - Do Nothing
+    } else {
+       # Default value
+       set LOGDIR [get_db workdir]/testresults/logs
+    }
+
+    if { [info exists STOP_ON_MSG_SEV] } {
+       # Get STOP_ON_MSG_SEV from global variable
+
+       # Verify set to valid value
+        if { $STOP_ON_MSG_SEV eq "ERROR" } {
+           # Continue Valid
+       } elseif { $STOP_ON_MSG_SEV eq "WARNING_SEVERE" } {
+          # Continue Valid
+       } elseif { $STOP_ON_MSG_SEV eq "WARNING" } {
+          # Continue Valid
+       } else {
+          puts "ERROR: Global variable STOP_ON_MSG_SEV set to invalid value $STOP_ON_MSG_SEV. Valid values are WARNING, WARNING_SEVERE, or ERROR."
+          exit -1
+       }
+
+    } else {
+       # Do Nothing if global variable not set
+       puts "WARNING: check_log proc is ignored. STOP_ON_MSG_SEV not set. "
+       return 0
+    }
+
+
+   puts "Checking Log: $infile"
+
+   if [ file exists $LOGDIR/$infile ] {
+      #---------------------------------------------------
+      # tac   - Print file in reverse to allow only looking at last log if appended
+      # sed   - Stop printing when (TDA-009) found. Used to identify start of last log if logs are appended
+      # egrep - Lines conntaining "ERROR (???-???): ?..."
+      #
+      # egrep/grep uses its exit status to indicate presence/absence of a match. If no matches the exit status is 1
+      # Tcl's exec treats any non-zero exist status as an execption.
+      # Therfore a catch is used to store the results in a variable.
+      #
+      # Do not look for "ERROR" at start of line because "-log summary" includes only a summary which includes the number of messages first.
+      # The space detailed characters in the search string are intended to prevent detecting design nodes containing the string.
+      #---------------------------------------------------
+
+      # Always check for Errors (always stop on errors)
+      # matchStatus = 0 if command succeeded = found a match for egrep
+      set matchStatus [catch {exec tac $LOGDIR/$infile | sed -e {/(TDA-009):/q} | egrep {ERROR \([A-Z]+-[0-9]+\): .+}}]
+      if {$matchStatus == 0} {
+         puts "ERROR found. STOP_ON_MSG_SEVERITY exceeded. Processing Terminated."
+         exit -1
+      }
+      #--------------------------------------------------
+      # Check for Warning Severe if set to WARNING_SEVERE or WARNING (otherwise don't stop)
+      if {($STOP_ON_MSG_SEV eq "WARNING_SEVERE") || ($STOP_ON_MSG_SEV eq "WARNING")} {
+         set matchStatus [catch {exec tac $LOGDIR/$infile | sed -e {/(TDA-009):/q} | egrep {WARNING \([A-Z]+-[0-9]+\): \[Severe\] .+}}]
+         if {$matchStatus == 0} {
+            puts "WARNING \[Severe\] found. STOP_ON_MSG_SEVERITY exceeded. Processing Terminated."
+            exit -1
+         }
+      }
+      #---------------------------------------------------
+      # Check for Warning if set to Warning (otherwise don't stop)
+      if {$STOP_ON_MSG_SEV eq "WARNING"} {
+         set matchStatus [catch {exec tac $LOGDIR/$infile | sed -e {/(TDA-009):/q} | egrep {WARNING \([A-Z]+-[0-9]+\): .+}}]
+         if {$matchStatus == 0} {
+            puts "WARNING found. STOP_ON_MSG_SEVERITY exceeded. Processing Terminated."
+            exit -1
+         }
+      }
+      #---------------------------------------------------
+      # STOP_ON_MSG_SEV not exceeded, continue processing
+      puts "STOP_ON_MSG_SEVERITY not exceeded. Processing Continues."
+      puts $SEPARATOR
+      return 0
+
+   } else {
+       puts "ERROR: check_log unable to find specified log at $LOGDIR/$infile"
+       exit -1
+   }
+
+}
+#@ End verbose source /Cadence/MODUS231/tools.lnx86/tb/bin/64bit/test_checks.tcl
+@file(scripts/run_modus_atpg_syn.tcl) 12: set STOP_ON_MSG_SEV ERROR
+@file(scripts/run_modus_atpg_syn.tcl) 13: set LOGDIR $WORKDIR/testresults/logs
+@file(scripts/run_modus_atpg_syn.tcl) 15: file delete -force $WORKDIR/tbdata
+@file(scripts/run_modus_atpg_syn.tcl) 16: file delete -force $WORKDIR/testresults
+@file(scripts/run_modus_atpg_syn.tcl) 17: file mkdir $WORKDIR
+@file(scripts/run_modus_atpg_syn.tcl) 19: build_model \
+    -cell tt_um_hust_apb_uart \
+    -techlib /PDK/sky130_fd_sc_hd/verilog/primitives.v,/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v \
+    -definemacro FUNCTIONAL,UNIT_DELAY=#1 \
+    -designsource outputs/syn/modus_atpg/tt_um_hust_apb_uart.test_netlist.v \
+    -allowmissingmodules no \
+    -messagecounteach 100
+INFO (TUI-772): The command 'build_model' will release the currently acquired resources. [end TUI_772] 
+
+Starting Command: build_model 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+
+            -designtop tt_um_hust_apb_uart
+            -TECHLIB /PDK/sky130_fd_sc_hd/verilog/primitives.v,/PDK/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+            -definemacro FUNCTIONAL,UNIT_DELAY=#1
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_build_model_121626195414-748015000
+            -STDOUT summary
+            -messagecounteach 100
+            -DESIGNSOURCE outputs/syn/modus_atpg/tt_um_hust_apb_uart.test_netlist.v
+          + -allowmissingmodules no
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TEI-195): Build Model - Controller starting:  
+      1 INFO (TEI-196): Build Model - Hierarchical Model Build starting:  
+      1 INFO (TEI-197): Build Model - Hierarchical Model Build completed.  
+      1 INFO (TEI-198): Build Model - Flat Model Build starting:  
+      1 INFO (TEI-199): Build Model - Flat Model Build completed.   
+      1 INFO (TEI-200): Build Model - Controller completed.  
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (TLM-055): Design Summary
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 27: check_log log_build_model
+-------------------------------------------------------------------------------
+Checking Log: log_build_model
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 29: build_testmode \
+    -testmode FULLSCAN \
+    -assignfile outputs/syn/modus_atpg/tt_um_hust_apb_uart.FULLSCAN.pinassign \
+    -modedef FULLSCAN
+Starting Command: build_testmode 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+            -TESTMODE FULLSCAN
+
+            -ASSIGNFILE outputs/syn/modus_atpg/tt_um_hust_apb_uart.FULLSCAN.pinassign
+          * update_assign_file=
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_build_testmode_FULLSCAN_121626195420-677294000
+            -MODEDEF FULLSCAN
+            -STDOUT summary
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (THM-814): Testmode contains 99.70% active logic,  0.30% inactive logic and  0.00% constraint logic.    
+      1 INFO (TTM-357): There are 1 scan chains which are controllable and observable.    
+      1 INFO (TTM-387): A default scanop sequence will be generated.    
+      1 INFO (TTM-391): A default modeinit sequence will be generated.    
+      1 INFO (TTM-800): build_testmode has created mode FULLSCAN.  
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 34: check_log log_build_testmode_FULLSCAN
+-------------------------------------------------------------------------------
+Checking Log: log_build_testmode_FULLSCAN
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 36: report_test_structures \
+    -testmode FULLSCAN \
+    -reportscanchain all
+Starting Command: report_test_structures 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+            -TESTMODE FULLSCAN
+
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_report_test_structures_FULLSCAN_121626195422-716676000
+            -STDOUT summary
+            -reportscanchain all
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (TLM-055): Design Summary
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 40: check_log log_report_test_structures_FULLSCAN
+-------------------------------------------------------------------------------
+Checking Log: log_report_test_structures_FULLSCAN
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 42: verify_test_structures \
+    -messagecount TSV-016=10,TSV-024=10,TSV-315=10,TSV-027=10 \
+    -testmode FULLSCAN
+Starting Command: verify_test_structures 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+            -TESTMODE FULLSCAN
+
+            -messagecount TSV-016=10,TSV-024=10,TSV-315=10,TSV-027=10
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_verify_test_structures_FULLSCAN_121626195424-821332000
+            -STDOUT summary
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (TLM-055): Design Summary
+      1 INFO (TSV-068): The length of the longest scan chain is 158 bit positions, which is 100% of the average scan chain length 158 (based on 158 total scan chain bits and 1 valid scan chains).    
+      1 INFO (TSV-378): Scan chain beginning at 'pin ui_in[6]' and ending at 'pin uo_out[7]' is controllable and observable. The length of the scan chain is 158 bit positions.    
+      1 INFO (TSV-383): There are 19 floating latches.    
+      1 INFO (TSV-567): There are 1 controllable scan chains fed by Scan In (SI) primary inputs.    
+      1 INFO (TSV-568): There are 1 observable scan chains feeding to Scan Out (SO) primary outputs.    
+      1 INFO (TSV-569): There are 0 controllable scan chains fed by on-product Pattern Generator(s).    
+      1 INFO (TSV-570): There are 0 observable scan chains feeding to on-product Multiple-Input Signature Register (MISRs).    
+      1 INFO (TSV-900): verify_test_structures processing has started Wed Dec 16 19:54:24 2026     
+      1 INFO (TSV-908): verify_test_structures processing complete.    
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 46: check_log log_verify_test_structures_FULLSCAN
+-------------------------------------------------------------------------------
+Checking Log: log_verify_test_structures_FULLSCAN
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 48: build_faultmodel -includedynamic no
+INFO (TUI-772): The command 'build_faultmodel' will release the currently acquired resources. [end TUI_772] 
+
+Starting Command: build_faultmodel 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_build_faultmodel_121626195426-692759000
+            -STDOUT summary
+            -includedynamic no
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFM-099): Build Fault Model started.   
+      1 INFO (TFM-102): Creating faultModel file /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/tbdata/faultModel.   
+      1 INFO (TFM-103): Creating faultStatus file /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/tbdata/faultStatus.   
+      1 INFO (TFM-109): Build Fault Model has completed with highest level severity message of INFO.   
+      1 INFO (TFM-704): Maximum Global Test Coverage Statistics: 
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 49: check_log log_build_faultmodel
+-------------------------------------------------------------------------------
+Checking Log: log_build_faultmodel
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 51: create_logic_tests \
+    -experiment syn_atpg \
+    -testmode FULLSCAN
+Starting Command: create_logic_tests 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+            -TESTMODE FULLSCAN
+            -EXPERIMENT syn_atpg
+
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_create_logic_tests_FULLSCAN_syn_atpg_121626195428-686672000
+            -STDOUT summary
+[end TDA_009]
+INFO (TDA-220):   --- Tests ---   Faults     ---- ATCov ----   -- Faults --   - Elapsed Time -  [end TDA_220] 
+INFO (TDA-220):    Sim.    Eff.  Detected    Tmode    Global     Untested                       [end TDA_220] 
+INFO (TDA-220):      1       1       1345    23.49%   23.48%         4380           00:00.42    [end TDA_220] 
+INFO (TDA-220):   --- Tests ---   Faults     ---- ATCov ----   -- Faults --   - Elapsed Time -  [end TDA_220] 
+INFO (TDA-220):    Sim.    Eff.  Detected    Tmode    Global     Untested                       [end TDA_220] 
+INFO (TDA-220):      1       1         59    24.52%   24.51%         4321           00:00.44    [end TDA_220] 
+INFO (TDA-220):      2       2         13    24.75%   24.74%         4308           00:00.44    [end TDA_220] 
+INFO (TDA-220):   --- Tests ---   Faults     ---- ATCov ----   -- Faults --   - Elapsed Time -  [end TDA_220] 
+INFO (TDA-220):    Sim.    Eff.  Detected    Tmode    Global     Untested                       [end TDA_220] 
+INFO (TDA-220):     16      16       3320    82.74%   82.70%          988           00:00.84    [end TDA_220] 
+INFO (TDA-220):     32      32        485    91.21%   91.17%          503           00:00.89    [end TDA_220] 
+INFO (TDA-220):     48      48        182    94.39%   94.34%          321           00:00.91    [end TDA_220] 
+INFO (TDA-220):     64      63         87    95.91%   95.86%          234           00:00.93    [end TDA_220] 
+INFO (TDA-220):     74      73        173    98.93%   98.88%           61           00:00.94    [end TDA_220] 
+INFO (TDA-220):     84      83         10    99.11%   99.06%           51           00:00.94    [end TDA_220] 
+INFO (TDA-220):     87      85          3    99.16%   99.11%           48           00:00.94    [end TDA_220] 
+INFO (TDA-220):     87      85          0    99.49%   99.44%           29           00:00.97    [end TDA_220] 
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+     17 INFO (TDA-220):   --- Tests ---   Faults     ---- ATCov ----   -- Faults --   - Elapsed Time -   
+      1 INFO (TDA-221):     87      85          0    99.16%   99.11%           48           00:00.94     
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      6 INFO (TTC-110): Starting Scan Test generation                                                    
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 55: check_log log_create_logic_tests_FULLSCAN_syn_atpg
+-------------------------------------------------------------------------------
+Checking Log: log_create_logic_tests_FULLSCAN_syn_atpg
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 57: report_fault_statistics -experiment syn_atpg -testmode FULLSCAN
+Starting Command: report_fault_statistics 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+            -TESTMODE FULLSCAN
+            -EXPERIMENT syn_atpg
+
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_report_fault_statistics_FULLSCAN_syn_atpg_121626195430-933303000
+            -STDOUT summary
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFM-701):  Fault Statistics for Testmode:  FULLSCAN Experiment: syn_atpg: 
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 59: write_vectors \
+    -inexperiment syn_atpg \
+    -testmode FULLSCAN \
+    -language verilog \
+    -scanformat serial
+Starting Command: write_vectors 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+            -TESTMODE FULLSCAN
+
+            -INEXPERIMENT syn_atpg
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_write_vectors_FULLSCAN_syn_atpg_121626195432-713434000
+            -STDOUT summary
+          + -language verilog
+          + -scanformat serial
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+      1 INFO (TVE-001): Verilog write vectors started.    
+      1 INFO (TVE-002): Verilog write vectors has completed.    
+      4 INFO (TVE-003): Verilog write vectors output file will be: /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/verilog/cycleMap.FULLSCAN.syn_atpg.    
+      2 INFO (TVE-004): Reading test section 1.1. Test section type equals scan.    
+      2 INFO (TVE-005): Created 320 total cycles, of which 4 are test cycles, 316 are scan cycles, 0 are dynamic timed cycles and 0 are dynamic cycles that are not timed.    
+      2 INFO (TVE-008): Created 158 total measures, of which 0 are PO measures and 158 are SO (Scan Out) measures.   
+      1 INFO (TVE-050):         TEST SEQUENCE COVERAGE ESTIMATE REPORT  
+      3 INFO (TVE-103): There was no specified TEST offset for this clock 'pin clk'.  A default clock offset of 8.000000 ns will be used.    
+      1 INFO (TVE-967): Temporary output files are created in /tmp directory.  
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 65: check_log log_write_vectors_FULLSCAN_syn_atpg
+-------------------------------------------------------------------------------
+Checking Log: log_write_vectors_FULLSCAN_syn_atpg
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 67: commit_tests \
+    -inexperiment syn_atpg \
+    -testmode FULLSCAN
+INFO (TUI-772): The command 'commit_tests' will release the currently acquired resources. [end TUI_772] 
+
+Starting Command: commit_tests 
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 23.12-s005_1, built Aug 15 2024 (linux26_64) [end TDA_014]
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work
+            -TESTMODE FULLSCAN
+
+            -INEXPERIMENT syn_atpg
+            -LOGFILE /home/tanh_k67/uart_cadence_full_flow/outputs/syn/modus_work/testresults/logs/log_commit_tests_FULLSCAN_syn_atpg_121626195435-910560000
+            -STDOUT summary
+[end TDA_009]
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TBD-805): File(s) generated (bytes and name):   
+      1 INFO (TBD-806): Input test vector File(s) (bytes, name):   
+      1 INFO (TBD-807): Experiment syn_atpg odometers prior to commit_tests: 1.1.1.2.1 thru 1.2.1.10.2 (Relative test numbers 1 thru 88).   
+      1 INFO (TBD-809): Master test vector file statistics:     
+      1 INFO (TBD-810): Experiment syn_atpg is saved to the master test vectors odometers: 1.1.1.2.1 to 1.2.1.10.2 (Relative test numbers 1 to 88).   
+      1 INFO (TBD-831): commit_tests completed successfully.   
+      1 INFO (TFW-117): Modus checked out a modus_atpg license.   
+      1 INFO (TFW-119): Modus checked in a modus_atpg license.   
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 71: check_log log_commit_tests_FULLSCAN_syn_atpg
+-------------------------------------------------------------------------------
+Checking Log: log_commit_tests_FULLSCAN_syn_atpg
+STOP_ON_MSG_SEVERITY not exceeded. Processing Continues.
+-------------------------------------------------------------------------------
+@file(scripts/run_modus_atpg_syn.tcl) 73: exit

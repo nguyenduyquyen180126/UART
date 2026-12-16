@@ -34,6 +34,8 @@ module apb_uart #(
     wire       start_tx;
     wire       soft_rst;
     wire       rx_clear;
+    wire       soft_rst_next;
+    wire       rx_dis_next;
     wire [7:0] tx_data;
     wire [7:0] rx_data;
     wire       tx_done;
@@ -74,10 +76,12 @@ module apb_uart #(
         .parity_type (parity_type),
         .tx_dis      (tx_dis),
         .rx_dis      (rx_dis),
-        .start_tx    (start_tx),
-        .soft_rst    (soft_rst),
-        .rx_clear    (rx_clear),
-        .tx_data     (tx_data),
+        .start_tx      (start_tx),
+        .soft_rst      (soft_rst),
+        .rx_clear      (rx_clear),
+        .soft_rst_next (soft_rst_next),
+        .rx_dis_next   (rx_dis_next),
+        .tx_data       (tx_data),
         .rx_data     (rx_data),
         .tx_done     (tx_done),
         .rx_done     (rx_done),
@@ -124,9 +128,11 @@ module apb_uart #(
         .parity_en   (parity_en),
         .rx_dis      (rx_dis),
         .div_int     (div_int),
-        .div_frac    (div_frac),
-        .rx_clear    (rx_clear),
-        .rx_data     (rx_data),
+        .div_frac      (div_frac),
+        .rx_clear      (rx_clear),
+        .soft_rst_next (soft_rst_next),
+        .rx_dis_next   (rx_dis_next),
+        .rx_data       (rx_data),
         .rx_done     (rx_done),
         .rx_busy     (rx_busy),
         .rts_n       (rts_n),

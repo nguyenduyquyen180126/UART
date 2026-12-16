@@ -1,0 +1,29 @@
+# Internal Cadence EDA caches, transient work dirs, and verbose/compiled artifacts
+outputs/**/modus_work/
+outputs/**/modus_atpg/
+outputs/**/model.asrt.*
+outputs/**/*.sdf.X
+reports/final/pegasus_drc/pegasus-*/
+reports/final/pegasus_drc/.keep_layers.cdb
+reports/final/pegasus_drc/.run.reg
+reports/final/pegasus_drc/.drcSummaryReport
+reports/final/pegasus_lvs/pegasus-*/
+reports/final/pegasus_lvs/svdb/
+reports/final/pegasus_lvs/.run.reg
+reports/final/pegasus_lvs/.drcSummaryReport
+reports/final/voltus_ir_vcd/
+reports/final/voltus_ir_vectorless/
+reports/pnr/pre_cts_summary/
+reports/pnr/postroute_pre_optpower_summary/
+*.htm
+*.cmd
+*.cmd1
+*.history
+*.logv
+*.logv1
+*.log1
+*.log~
+
+# Keep key signoff/GLS/LEC/Modus logs referenced by CADENCE_FULL_FLOW_REPORT.md
+# (excluded work/pegasus/voltus directories above remain ignored)
+!*.log

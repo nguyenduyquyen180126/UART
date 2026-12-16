@@ -1,0 +1,3 @@
+# Transient per-test verification runs and raw .out logs (keep summary.csv)
+run_*_chk/
+run_regress_*/*.out
