@@ -28,6 +28,7 @@ module apb_regs(
     // CONTROL OUTPUT
     output start_tx,
     output soft_rst,
+    output rx_clear,
 
     output [7:0] tx_data,
 
@@ -115,8 +116,9 @@ module apb_regs(
         endcase
     end
 
-    wire rd_ok   = apb_rd & addr_valid;
-    wire rd_baud = rd_ok & (reg_idx == IDX_BAUD);
+    wire rd_ok    = apb_rd & addr_valid;
+    wire rd_baud  = rd_ok & (reg_idx == IDX_BAUD);
+    assign rx_clear = rd_ok & (reg_idx == IDX_RXDATA);
     assign prdata = {16'h0000, rd_baud ? baud[15:8] : 8'h00, rd_ok ? prdata_b0 : 8'h00};
 
     // Per-register write protection / error check (E2, E3, E4, E5, E6)

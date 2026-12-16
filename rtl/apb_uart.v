@@ -33,6 +33,7 @@ module apb_uart #(
     wire       rx_dis;
     wire       start_tx;
     wire       soft_rst;
+    wire       rx_clear;
     wire [7:0] tx_data;
     wire [7:0] rx_data;
     wire       tx_done;
@@ -75,6 +76,7 @@ module apb_uart #(
         .rx_dis      (rx_dis),
         .start_tx    (start_tx),
         .soft_rst    (soft_rst),
+        .rx_clear    (rx_clear),
         .tx_data     (tx_data),
         .rx_data     (rx_data),
         .tx_done     (tx_done),
@@ -90,7 +92,6 @@ module apb_uart #(
 
     // Tach bach: presetn la reset cung bat dong bo he thong.
     // soft_rst la reset mem dong bo voi pclk, duoc dua vao cong soft_rst rieng cua engine.
-    wire rx_clear = psel & penable & ~pwrite & (paddr == 12'h004);
 
     tx_uart u_tx_uart (
         .clk          (pclk),
