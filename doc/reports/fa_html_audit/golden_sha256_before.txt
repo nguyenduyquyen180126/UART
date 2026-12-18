@@ -1,0 +1,9 @@
+8f074ffed06a43f4d9dd146eb562ebc17ec4116d3c504168b7e693b155b3394a  /home/vietanh/Downloads/code/UART/UART/nonscan_opt_full_flow/tinytapeout_nonscan_opt/runs/wokwi/final/gds/tt_um_hust_apb_uart.gds
+c62012e6329021587380677a8afc52933084fc204648cdd01b1281734ff1865e  /home/vietanh/Downloads/code/UART/UART/nonscan_opt_full_flow/tinytapeout_nonscan_opt/runs/wokwi/final/nl/tt_um_hust_apb_uart.nl.v
+0eebcdaa98265031e7406e045f2dbcf971f0c0eb888e22d1b7be6813ce91a940  /home/vietanh/Downloads/code/UART/UART/nonscan_opt_full_flow/tinytapeout_nonscan_opt/runs/wokwi/final/metrics.json
+d08c13bf0dbb4541190f2d0bb6afa0fb7dd8a239a89e95b57c76f0f6ff668f5a  /home/vietanh/Downloads/code/UART/UART/nonscan_opt_full_flow/tinytapeout_nonscan_opt/runs/wokwi/resolved.json
+a30bcb21fa7b16e4facd44ffd099993578d3a0a5da4cfd1b176b29aa8b494d78  /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/tinytapeout_scan/runs/wokwi/final/gds/tt_um_hust_apb_uart.gds
+ff732cf2490aedab3e8d880b04da29d664d92f8a1b36ee48593ec934b0b9aab5  /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/tinytapeout_scan/runs/wokwi/final/nl/tt_um_hust_apb_uart.nl.v
+03e87c31e872a94c055f3e165f53fb7fd6f1ff4f4fa57798d7b0471549a28d87  /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/tinytapeout_scan/runs/wokwi/final/metrics.json
+085fdbe2a624457c4d442fc43ee68b3e02a98a2d5be1e7590f44beae112ee06f  /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/tinytapeout_scan/runs/wokwi/resolved.json
+0b5e05db1120b4e26bb6e9040c7f9d7309cc8fd269958061eb3d654a11a3a94c  /home/vietanh/Downloads/code/UART/UART/doc/specs/UART.pptx

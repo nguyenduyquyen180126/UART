@@ -1,0 +1,151 @@
+# =============================================================================
+# Innovus streamOut Layer Map for SKY130 HD (aligned to Pegasus DRC/LVS PVL)
+# - Metal/Pin shapes -> datatype 20 (read by both Pegasus DRC and LVS)
+# - Cuts/Vias        -> datatype 44
+# - Top-level port & PG labels (PIN/LEFPIN/SPNET) -> texttype 5 (met*_label)
+# - Internal signal net names (NET) -> texttype 23 (met*_net, non-port)
+# =============================================================================
+
+# li1 (67)
+li1     NET         67  20
+li1     SPNET       67  20
+li1     PIN         67  20
+li1     LEFPIN      67  20
+li1     FILL        67  20
+li1     FILLOPC     67  20
+li1     VIA         67  20
+li1     VIAFILL     67  20
+li1     VIAFILLOPC  67  20
+li1     LEFOBS      67  10
+NAME    li1/NET     67  23
+NAME    li1/SPNET   67  5
+NAME    li1/PIN     67  5
+NAME    li1/LEFPIN  67  5
+
+# mcon (67/44)
+mcon    VIA         67  44
+mcon    VIAFILL     67  44
+mcon    VIAFILLOPC  67  44
+mcon    FILL        67  44
+mcon    FILLOPC     67  44
+mcon    PIN         67  44
+mcon    LEFPIN      67  44
+
+# met1 (68)
+met1    NET         68  20
+met1    SPNET       68  20
+met1    PIN         68  20
+met1    LEFPIN      68  20
+met1    FILL        68  20
+met1    FILLOPC     68  20
+met1    VIA         68  20
+met1    VIAFILL     68  20
+met1    VIAFILLOPC  68  20
+met1    LEFOBS      68  10
+NAME    met1/NET    68  23
+NAME    met1/SPNET  68  5
+NAME    met1/PIN    68  5
+NAME    met1/LEFPIN 68  5
+
+# via (68/44)
+via     VIA         68  44
+via     VIAFILL     68  44
+via     VIAFILLOPC  68  44
+via     FILL        68  44
+via     FILLOPC     68  44
+via     PIN         68  44
+via     LEFPIN      68  44
+
+# met2 (69)
+met2    NET         69  20
+met2    SPNET       69  20
+met2    PIN         69  20
+met2    LEFPIN      69  20
+met2    FILL        69  20
+met2    FILLOPC     69  20
+met2    VIA         69  20
+met2    VIAFILL     69  20
+met2    VIAFILLOPC  69  20
+met2    LEFOBS      69  10
+NAME    met2/NET    69  23
+NAME    met2/SPNET  69  5
+NAME    met2/PIN    69  5
+NAME    met2/LEFPIN 69  5
+
+# via2 (69/44)
+via2    VIA         69  44
+via2    VIAFILL     69  44
+via2    VIAFILLOPC  69  44
+via2    FILL        69  44
+via2    FILLOPC     69  44
+via2    PIN         69  44
+via2    LEFPIN      69  44
+
+# met3 (70)
+met3    NET         70  20
+met3    SPNET       70  20
+met3    PIN         70  20
+met3    LEFPIN      70  20
+met3    FILL        70  20
+met3    FILLOPC     70  20
+met3    VIA         70  20
+met3    VIAFILL     70  20
+met3    VIAFILLOPC  70  20
+met3    LEFOBS      70  10
+NAME    met3/NET    70  23
+NAME    met3/SPNET  70  5
+NAME    met3/PIN    70  5
+NAME    met3/LEFPIN 70  5
+
+# via3 (70/44)
+via3    VIA         70  44
+via3    VIAFILL     70  44
+via3    VIAFILLOPC  70  44
+via3    FILL        70  44
+via3    FILLOPC     70  44
+via3    PIN         70  44
+via3    LEFPIN      70  44
+
+# met4 (71)
+met4    NET         71  20
+met4    SPNET       71  20
+met4    PIN         71  20
+met4    LEFPIN      71  20
+met4    FILL        71  20
+met4    FILLOPC     71  20
+met4    VIA         71  20
+met4    VIAFILL     71  20
+met4    VIAFILLOPC  71  20
+met4    LEFOBS      71  10
+NAME    met4/NET    71  23
+NAME    met4/SPNET  71  5
+NAME    met4/PIN    71  5
+NAME    met4/LEFPIN 71  5
+
+# via4 (71/44)
+via4    VIA         71  44
+via4    VIAFILL     71  44
+via4    VIAFILLOPC  71  44
+via4    FILL        71  44
+via4    FILLOPC     71  44
+via4    PIN         71  44
+via4    LEFPIN      71  44
+
+# met5 (72)
+met5    NET         72  20
+met5    SPNET       72  20
+met5    PIN         72  20
+met5    LEFPIN      72  20
+met5    FILL        72  20
+met5    FILLOPC     72  20
+met5    VIA         72  20
+met5    VIAFILL     72  20
+met5    VIAFILLOPC  72  20
+met5    LEFOBS      72  10
+NAME    met5/NET    72  23
+NAME    met5/SPNET  72  5
+NAME    met5/PIN    72  5
+NAME    met5/LEFPIN 72  5
+
+# Die Boundary (prBoundary 235/4 in sky130_fd_pr_main.layermap)
+DIEAREA ALL         235 4

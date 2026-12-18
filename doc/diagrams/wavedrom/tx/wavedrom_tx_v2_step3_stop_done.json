@@ -1,0 +1,99 @@
+{
+  "signal": [
+    {
+      "name": "UART TX Bit",
+      "wave": "46...7...2...3...",
+      "data": [
+        "PAR",
+        "STOP1 (16 Ticks)",
+        "STOP2 (16 Ticks)",
+        "IDLE (Mark)",
+        "Next START (0)"
+      ]
+    },
+    {
+      "name": "baud_tick (16x)",
+      "wave": "pp|ppp|ppl...pp|p"
+    },
+    {
+      "name": "tx (Pin)",
+      "wave": "01...........0..."
+    },
+    {},
+    [
+      "tx_controller",
+      {
+        "name": "state [2:0]",
+        "wave": "46...7...2...3...",
+        "data": [
+          "PAR",
+          "STOP1",
+          "STOP2",
+          "IDLE",
+          "START"
+        ]
+      },
+      {
+        "name": "tick_cnt [3:0]",
+        "wave": "4626672772...3323",
+        "data": [
+          "15",
+          "0",
+          "...",
+          "14",
+          "15",
+          "0",
+          "...",
+          "14",
+          "15",
+          "0",
+          "0",
+          "1",
+          "...",
+          "15"
+        ]
+      },
+      {
+        "name": "tick_last",
+        "wave": "10..10..10......1"
+      },
+      {
+        "name": "clr_baud",
+        "wave": "0........1...0..."
+      },
+      {
+        "name": "tx_sel [1:0]",
+        "wave": "46.......2...3...",
+        "data": [
+          "11",
+          "01 (STOP = 1)",
+          "01 (MARK)",
+          "00 (START)"
+        ]
+      },
+      {
+        "name": "tx_done",
+        "wave": "0........1...0..."
+      }
+    ],
+    {},
+    [
+      "Inputs",
+      {
+        "name": "cts_n_sync2",
+        "wave": "0................"
+      },
+      {
+        "name": "start_tx",
+        "wave": "0...........10..."
+      }
+    ]
+  ],
+  "head": {
+    "text": "Step 3 — 2-Stop Bits (STOP1→STOP2→IDLE), tx_done & Back-to-Back Start",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}

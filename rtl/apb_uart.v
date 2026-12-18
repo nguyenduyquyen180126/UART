@@ -33,6 +33,9 @@ module apb_uart #(
     wire       rx_dis;
     wire       start_tx;
     wire       soft_rst;
+    wire       rx_clear;
+    wire       soft_rst_next;
+    wire       rx_dis_next;
     wire [7:0] tx_data;
     wire [7:0] rx_data;
     wire       tx_done;
@@ -73,9 +76,12 @@ module apb_uart #(
         .parity_type (parity_type),
         .tx_dis      (tx_dis),
         .rx_dis      (rx_dis),
-        .start_tx    (start_tx),
-        .soft_rst    (soft_rst),
-        .tx_data     (tx_data),
+        .start_tx      (start_tx),
+        .soft_rst      (soft_rst),
+        .rx_clear      (rx_clear),
+        .soft_rst_next (soft_rst_next),
+        .rx_dis_next   (rx_dis_next),
+        .tx_data       (tx_data),
         .rx_data     (rx_data),
         .tx_done     (tx_done),
         .rx_done     (rx_done),
@@ -90,7 +96,6 @@ module apb_uart #(
 
     // Tach bach: presetn la reset cung bat dong bo he thong.
     // soft_rst la reset mem dong bo voi pclk, duoc dua vao cong soft_rst rieng cua engine.
-    wire rx_clear = psel & penable & ~pwrite & (paddr == 12'h004);
 
     tx_uart u_tx_uart (
         .clk          (pclk),
@@ -123,9 +128,11 @@ module apb_uart #(
         .parity_en   (parity_en),
         .rx_dis      (rx_dis),
         .div_int     (div_int),
-        .div_frac    (div_frac),
-        .rx_clear    (rx_clear),
-        .rx_data     (rx_data),
+        .div_frac      (div_frac),
+        .rx_clear      (rx_clear),
+        .soft_rst_next (soft_rst_next),
+        .rx_dis_next   (rx_dis_next),
+        .rx_data       (rx_data),
         .rx_done     (rx_done),
         .rx_busy     (rx_busy),
         .rts_n       (rts_n),

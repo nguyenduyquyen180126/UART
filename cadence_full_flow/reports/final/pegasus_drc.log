@@ -1,0 +1,495 @@
+Pegasus 24.11-s021 XAiQ65t/w7Fk1C994e92Sg 2026-12-16 20:08:29 5246 edabk
+Copyright 2025 Cadence Design Systems, Inc.
+All rights reserved worldwide.
+
+WARNING: -dp option is obsolete and will be deprecated. Use mp/mt or resource option instead.
+INFO:    Command Line Options: -drc -top_cell tt_um_hust_apb_uart -gds outputs/final/tt_um_hust_apb_uart.gds -run_dir reports/final/pegasus_drc -dp 4 -log reports/final/pegasus_drc.log -no_ui_data /PDK/sky130_fd_sc_hd/Sky130_DRC/sky130_rev_0.0_2.8.drc.pvl
+INFO:    Launch host CPU: Model: AMD EPYC 7402 24-Core Processor, OS: CentOS Linux release 7 (Core), Logical cores: 48, Physical cores: 48, Cache: 512 KB, CPU Speed: 1500 MHz
+         Launch host Memory: MemTotal: 386664 MB,  MemFree: 53250 MB,  SwapTotal: 131063 MB,  SwapFree: 130041 MB,  VmallocTotal: 33554431 MB,  VmallocUsed: 1144 MB
+INFO:    Current path: /home/tanh_k67/uart_cadence_full_flow
+INFO:    Run directory: /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_drc
+INFO:    Log directory: /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_drc/pegasus-1797426509-edabk-5246
+INFO:    Setting LAYOUT_PATH to /home/tanh_k67/uart_cadence_full_flow/outputs/final/tt_um_hust_apb_uart.gds
+INFO:    Setting LAYOUT_PRIMARY to tt_um_hust_apb_uart
+INFO:    PVL parsing results:
+WARNING: Cmd-line override: LAYOUT_PATH "outputs/final/tt_um_hust_apb_uart.gds";
+WARNING: Cmd-line override: LAYOUT_PRIMARY "tt_um_hust_apb_uart";
+INFO:    INFO: Skip default behavior -exclude_false_notch option at line 33 in file /PDK/sky130_fd_sc_hd/Sky130_DRC/Include/dnwell.drc.pvl
+INFO:    See /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_drc/pegasus-1797426509-edabk-5246/pvl.log for additional details
+WARNING: Layout exception severity 'ctrapezoid_degenerate' is not supported
+WARNING: Layout exception severity 'path_circular' is not supported
+WARNING: Layout exception severity 'trapezoid_degenerate' is not supported
+INFO:    Worker 1 started on host edabk with 4 threads
+         CPU: Model: AMD EPYC 7402 24-Core Processor, OS: CentOS Linux release 7 (Core), Logical cores: 48, Physical cores: 48, Cache: 512 KB, CPU Speed: 1500 MHz
+         Memory: MemTotal: 386664 MB,  MemFree: 53118 MB,  SwapTotal: 131063 MB,  SwapFree: 130041 MB,  VmallocTotal: 33554431 MB,  VmallocUsed: 1144 MB
+INFO:    Checking out 1 license(s) of feature: 'Pegasus_DRC' version 24.1
+INFO:    License checkout successful ... 2026-12-16 20:08:32 (0s) (License)
+INFO:    Checking out 1 license(s) of feature: 'Pegasus_16nm' version 24.1
+INFO:    License checkout successful ... 2026-12-16 20:08:33 (0s) (License)
+INFO:    Gdsii input summary
+         File name: /home/tanh_k67/uart_cadence_full_flow/outputs/final/tt_um_hust_apb_uart.gds
+         File size: 1402694
+         Version: 3.0
+         Library name: DesignLib
+         Last modified: 2026-12-16 20:08:27
+         Last accessed: 2026-12-16 20:08:27
+         Database unit in user units: 0.001
+         Database unit in meters: 1e-09
+         Magnification: 1
+WARNING: inside_cell: name *_tech_CD_top does not exist in the input layout database. (Worker 1)
+INFO:    CHIP EXTENT: -5 -5 161000 110340
+WARNING: inside_cell: name *_tech_CD_top does not exist in the input layout database. (Worker 1)
+INFO:    Rule nwell.sameNet completed with no violations, 1/434
+INFO:    Rule m5.fill.1 completed with no violations, 2/434
+INFO:    Rule m4.fill.2 completed with no violations, 3/434
+INFO:    Rule m4.fill.1 completed with no violations, 4/434
+INFO:    Rule m3.fill.2 completed with no violations, 5/434
+INFO:    Rule m2.fill.1 completed with no violations, 6/434
+INFO:    Rule m1.fill.1 completed with no violations, 7/434
+INFO:    Rule poly.fill.1 completed with no violations, 8/434
+INFO:    Rule diff.fill.2 completed with no violations, 9/434
+INFO:    Rule m5.block.2 completed with no violations, 10/434
+INFO:    Rule m4.block.2 completed with no violations, 11/434
+INFO:    Rule m2.block.2 completed with no violations, 12/434
+INFO:    Rule m1.block.2 completed with no violations, 13/434
+INFO:    Rule li.3a completed with no violations, 14/434
+INFO:    Rule li.1c completed with no violations, 15/434
+INFO:    Rule li.6b completed with no violations, 16/434
+INFO:    Rule vpp.5 completed with no violations, 17/434
+INFO:    Rule m3.res completed with no violations, 18/434
+INFO:    Rule li.1a completed with no violations, 19/434
+INFO:    Rule rpm.11 completed with no violations, 20/434
+INFO:    Rule m3.block.2 completed with no violations, 21/434
+INFO:    Rule hvdifftap.20 completed with no violations, 22/434
+INFO:    Rule hvntm.6b completed with no violations, 23/434
+INFO:    Rule x.3a.hvntm completed with no violations, 24/434
+INFO:    Rule nwell.2a.lv_uhv completed with no violations, 25/434
+INFO:    Rule x.19 completed with no violations, 26/434
+INFO:    Rule hvtr.2 completed with no violations, 27/434
+INFO:    Rule rpm.7 completed with no violations, 28/434
+INFO:    Rule x.23c.met5 completed with no violations, 29/434
+INFO:    Rule rpm.3 completed with no violations, 30/434
+INFO:    Rule depmos.5 completed with no violations, 31/434
+INFO:    Rule poly.15 completed with no violations, 32/434
+INFO:    Rule capm.9b completed with no violations, 33/434
+INFO:    Rule depmos.6 completed with no violations, 34/434
+INFO:    Rule poly.3 completed with no violations, 35/434
+INFO:    Rule depmos.1 completed with no violations, 36/434
+INFO:    Rule rpm.5 completed with no violations, 37/434
+INFO:    Rule vpp.1b completed with no violations, 38/434
+INFO:    Rule denmos.13 completed with no violations, 39/434
+INFO:    Rule difftap.1a completed with no violations, 40/434
+INFO:    Rule hvnwell.8.uvh completed with no violations, 41/434
+INFO:    Rule tunm.6a completed with no violations, 42/434
+INFO:    Rule tunm.3 completed with no violations, 43/434
+INFO:    Rule tunm.1 completed with no violations, 44/434
+INFO:    Rule hvdifftap.17 completed with no violations, 45/434
+INFO:    Rule tunm.2 completed with no violations, 46/434
+INFO:    Rule difftap.10b completed with no violations, 47/434
+INFO:    Rule difftap.8c completed with no violations, 48/434
+INFO:    Rule difftap.5b completed with no violations, 49/434
+INFO:    Rule lvtn.3b completed with no violations, 50/434
+INFO:    Rule lvtn.3a completed with no violations, 51/434
+INFO:    Rule uhvi.4 completed with no violations, 52/434
+INFO:    Rule licon.21 completed with no violations, 53/434
+INFO:    Rule pwres.5 completed with no violations, 54/434
+INFO:    Rule ncm.4 completed with no violations, 55/434
+INFO:    Rule x.3a.tunm completed with no violations, 56/434
+INFO:    Rule ncm.8 completed with no violations, 57/434
+INFO:    Rule lvtn.13 completed with no violations, 58/434
+INFO:    Rule poly.2a completed with no violations, 59/434
+INFO:    Rule lvtn.4b completed with no violations, 60/434
+INFO:    Rule m3.fill.1 completed with no violations, 61/434
+INFO:    Rule lvtn.14 completed with no violations, 62/434
+INFO:    Rule x.23c.met4 completed with no violations, 63/434
+INFO:    Rule hvnwell.8.hv_vhv completed with no violations, 64/434
+INFO:    Rule poly.9b completed with no violations, 65/434
+INFO:    Rule photo.2 completed with no violations, 66/434
+INFO:    Rule x.3a.met5 completed with no violations, 67/434
+INFO:    Rule x.moduleCut completed with no violations, 68/434
+INFO:    Rule x.23c.met2 completed with no violations, 69/434
+INFO:    Rule hvntm.1 completed with no violations, 70/434
+INFO:    Rule tunm.4 completed with no violations, 71/434
+INFO:    Rule hvdifftap.14a completed with no violations, 72/434
+INFO:    Rule x.10.poly completed with no violations, 73/434
+INFO:    Rule x.2.via4 completed with no violations, 74/434
+INFO:    Rule via4.2 completed with no violations, 75/434
+INFO:    Rule vpp.1 completed with no violations, 76/434
+INFO:    Rule li.3c completed with no violations, 77/434
+INFO:    Rule x.8 completed with no violations, 78/434
+INFO:    Rule m5.1 completed with no violations, 79/434
+INFO:    Rule dnwell.2 completed with no violations, 80/434
+INFO:    Rule x.23c.li1 completed with no violations, 81/434
+INFO:    Rule ncm.5 completed with no violations, 82/434
+INFO:    Rule capm.1a completed with no violations, 83/434
+INFO:    Rule dnwell.4 completed with no violations, 84/434
+INFO:    Rule capm.3c completed with no violations, 85/434
+INFO:    Rule dnwell.7 completed with no violations, 86/434
+INFO:    Rule m2.block.1 completed with no violations, 87/434
+INFO:    Rule licon.core completed with no violations, 88/434
+INFO:    Rule vpp.9 completed with no violations, 89/434
+INFO:    Rule vhvi.3 completed with no violations, 90/434
+INFO:    Rule m4.res completed with no violations, 91/434
+INFO:    Rule x.23c.poly completed with no violations, 92/434
+INFO:    Rule li.block.1 completed with no violations, 93/434
+INFO:    Rule li.7.esd completed with no violations, 94/434
+INFO:    Rule difftap.2c completed with no violations, 95/434
+INFO:    Rule diff.fill.1 completed with no violations, 96/434
+INFO:    Rule x.5.m3 completed with no violations, 97/434
+INFO:    Rule vpp.13 completed with no violations, 98/434
+INFO:    Rule dnwell.3 completed with no violations, 99/434
+INFO:    Rule x.5.m2 completed with no violations, 100/434
+INFO:    Rule poly.4b completed with no violations, 101/434
+INFO:    Rule poly.5b completed with no violations, 102/434
+INFO:    Rule dnwell.3b completed with no violations, 103/434
+INFO:    Rule denmos.6 completed with no violations, 104/434
+INFO:    Rule x.23c.met3 completed with no violations, 105/434
+INFO:    Rule lvtn.10 completed with no violations, 106/434
+INFO:    Rule poly.9a completed with no violations, 107/434
+INFO:    Rule x.3a.ncm completed with no violations, 108/434
+INFO:    Rule dnwell.3a completed with no violations, 109/434
+INFO:    Rule li.fill.1 completed with no violations, 110/434
+INFO:    Rule pad.3 completed with no violations, 111/434
+INFO:    Rule hvdifftap.19 completed with no violations, 112/434
+INFO:    Rule hvtr.3 completed with no violations, 113/434
+INFO:    Rule nwell.2a.lv_vhv completed with no violations, 114/434
+INFO:    Rule m4.block.1 completed with no violations, 115/434
+INFO:    Rule x.23c.met1 completed with no violations, 116/434
+INFO:    Rule m2.fill.2 completed with no violations, 117/434
+INFO:    Rule capm.2b completed with no violations, 118/434
+INFO:    Rule rpm.2 completed with no violations, 119/434
+INFO:    Rule licon.3 completed with no violations, 120/434
+INFO:    Rule vpp.8 completed with no violations, 121/434
+INFO:    Rule poly.fill.2 completed with no violations, 122/434
+INFO:    Rule ncm.6 completed with no violations, 123/434
+INFO:    Rule dnwell.5 completed with no violations, 124/434
+INFO:    Rule difftap.8b completed with no violations, 125/434
+INFO:    Rule x.10.diff completed with no violations, 126/434
+INFO:    Rule lvtn.12 completed with no violations, 127/434
+INFO:    Rule hvnwell.8.hv_uhv completed with no violations, 128/434
+INFO:    Rule ncm.2a completed with no violations, 129/434
+INFO:    Rule poly.1b completed with no violations, 130/434
+INFO:    Rule hvntm.9 completed with no violations, 131/434
+INFO:    Rule depmos.11 completed with no violations, 132/434
+INFO:    Rule dnwell.3c completed with no violations, 133/434
+INFO:    Rule hvnwell.8.vhv completed with no violations, 134/434
+INFO:    Rule ncm.7 completed with no violations, 135/434
+INFO:    Rule x.3a.hvtr completed with no violations, 136/434
+INFO:    Rule licon.2a completed with no violations, 137/434
+INFO:    Rule depmos.4 completed with no violations, 138/434
+INFO:    Rule x.prohibited.fuse completed with no violations, 139/434
+INFO:    Rule x.prohibited.target completed with no violations, 140/434
+INFO:    Rule x.5.diff completed with no violations, 141/434
+INFO:    Rule via1.1b completed with no violations, 142/434
+INFO:    Rule vhvi.5 completed with no violations, 143/434
+INFO:    Rule x.prBndry completed with no violations, 144/434
+INFO:    Rule lvtn.2 completed with no violations, 145/434
+INFO:    Rule hvdifftap.18 completed with no violations, 146/434
+INFO:    Rule x.pwell completed with no violations, 147/434
+INFO:    Rule hvdifftap.15a completed with no violations, 148/434
+INFO:    Rule x.3a.capacitor completed with no violations, 149/434
+INFO:    Rule hvnwell.9 completed with no violations, 150/434
+INFO:    Rule capm.3a completed with no violations, 151/434
+INFO:    Rule dnwell.3d completed with no violations, 152/434
+INFO:    Rule tunm.8 completed with no violations, 153/434
+INFO:    Rule hvi.1 completed with no violations, 154/434
+INFO:    Rule nwell.2a.lv_hv completed with no violations, 155/434
+INFO:    Rule nwell.5 completed with no violations, 156/434
+INFO:    Rule x.3a.nsm completed with no violations, 157/434
+INFO:    Rule tunm.5 completed with no violations, 158/434
+INFO:    Rule nwell.6 completed with no violations, 159/434
+INFO:    Rule denmos.4 completed with no violations, 160/434
+INFO:    Rule rpm.4 completed with no violations, 161/434
+INFO:    Rule x.5.m5 completed with no violations, 162/434
+INFO:    Rule denmos.1 completed with no violations, 163/434
+INFO:    Rule hvtr.1 completed with no violations, 164/434
+INFO:    Rule rpm.9 completed with no violations, 165/434
+INFO:    Rule poly.3c completed with no violations, 166/434
+INFO:    Rule lvtn.1a completed with no violations, 167/434
+INFO:    Rule m1.block.1 completed with no violations, 168/434
+INFO:    Rule poly.3b completed with no violations, 169/434
+INFO:    Rule tunm.7 completed with no violations, 170/434
+INFO:    Rule hvnwell.8.hv completed with no violations, 171/434
+INFO:    Rule ncm.1 completed with no violations, 172/434
+INFO:    Rule vhvi.7 completed with no violations, 173/434
+INFO:    Rule x.3a.pad completed with no violations, 174/434
+INFO:    Rule m5.4 completed with no violations, 175/434
+INFO:    Rule via1.3 completed with no violations, 176/434
+INFO:    Rule hvdifftap.21 completed with no violations, 177/434
+INFO:    Rule hvdifftap.22 completed with no violations, 178/434
+INFO:    Rule via1.4b completed with no violations, 179/434
+INFO:    Rule m2.4b completed with no violations, 180/434
+INFO:    Rule hvi.4 completed with no violations, 181/434
+INFO:    Rule hvdifftap.25 completed with no violations, 182/434
+INFO:    Rule poly.2b completed with no violations, 183/434
+INFO:    Rule depmos.2 completed with no violations, 184/434
+INFO:    Rule via2.3 completed with no violations, 185/434
+INFO:    Rule m5.3 completed with no violations, 186/434
+INFO:    Rule uhvi.1 completed with no violations, 187/434
+INFO:    Rule hvpoly.14 completed with no violations, 188/434
+INFO:    Rule via3.1a completed with no violations, 189/434
+INFO:    Rule licon.15b completed with no violations, 190/434
+INFO:    Rule li.res completed with no violations, 191/434
+INFO:    Rule x.3a.dnwell completed with no violations, 192/434
+INFO:    Rule via3.3 completed with no violations, 193/434
+INFO:    Rule nsm.1 completed with no violations, 194/434
+INFO:    Rule via2.4a completed with no violations, 195/434
+INFO:    Rule hvntm.10 completed with no violations, 196/434
+INFO:    Rule nsm.2 completed with no violations, 197/434
+INFO:    Rule via4.1 completed with no violations, 198/434
+INFO:    Rule via2.1d completed with no violations, 199/434
+INFO:    Rule via4.3 completed with no violations, 200/434
+INFO:    Rule hvntm.4 completed with no violations, 201/434
+INFO:    Rule via4.4 completed with no violations, 202/434
+INFO:    Rule m5.2 completed with no violations, 203/434
+INFO:    Rule pad.2 completed with no violations, 204/434
+INFO:    Rule mcon.core completed with no violations, 205/434
+INFO:    Rule li.7 completed with no violations, 206/434
+INFO:    Rule capm.3b completed with no violations, 207/434
+INFO:    Rule denmos.10 completed with no violations, 208/434
+INFO:    Rule capm.5 completed with no violations, 209/434
+INFO:    Rule hvi.2a completed with no violations, 210/434
+INFO:    Rule denmos.7 completed with no violations, 211/434
+INFO:    Rule hvnwell.8.vhv_uhv completed with no violations, 212/434
+INFO:    Rule hvdifftap.14 completed with no violations, 213/434
+INFO:    Rule denmos.11 completed with no violations, 214/434
+INFO:    Rule hvdifftap.23 completed with no violations, 215/434
+INFO:    Rule m1.fill.2 completed with no violations, 216/434
+INFO:    Rule hvpoly.13 completed with no violations, 217/434
+INFO:    Rule hvdifftap.16 completed with no violations, 218/434
+INFO:    Rule hvntm.3 completed with no violations, 219/434
+INFO:    Rule hvntm.2 completed with no violations, 220/434
+INFO:    Rule hvntm.5 completed with no violations, 221/434
+INFO:    Rule hvntm.6a completed with no violations, 222/434
+INFO:    Rule denmos.2 completed with no violations, 223/434
+INFO:    Rule denmos.3 completed with no violations, 224/434
+INFO:    Rule m1.4a completed with no violations, 225/434
+INFO:    Rule depmos.7 completed with no violations, 226/434
+INFO:    Rule denmos.5 completed with no violations, 227/434
+INFO:    Rule denmos.8 completed with no violations, 228/434
+INFO:    Rule denmos.12 completed with no violations, 229/434
+INFO:    Rule depmos.3 completed with no violations, 230/434
+INFO:    Rule depmos.10 completed with no violations, 231/434
+INFO:    Rule depmos.12 completed with no violations, 232/434
+INFO:    Rule capm.1b completed with no violations, 233/434
+INFO:    Rule vhvi.uhvi completed with no violations, 234/434
+INFO:    Rule m5.fill.2 completed with no violations, 235/434
+INFO:    Rule photo.3 completed with no violations, 236/434
+INFO:    Rule hvdifftap.15b completed with no violations, 237/434
+INFO:    Rule vhvi.1 completed with no violations, 238/434
+INFO:    Rule m3.block.1 completed with no violations, 239/434
+INFO:    Rule rpm.8 completed with no violations, 240/434
+INFO:    Rule vhvi.2 completed with no violations, 241/434
+INFO:    Rule vhvi.6 completed with no violations, 242/434
+INFO:    Rule x.5.poly completed with no violations, 243/434
+INFO:    Rule x.5.m4 completed with no violations, 244/434
+INFO:    Rule hvi.nwell completed with no violations, 245/434
+INFO:    Rule uhvi.2 completed with no violations, 246/434
+INFO:    Rule difftap.res completed with no violations, 247/434
+INFO:    Rule uhvi.3 completed with no violations, 248/434
+INFO:    Rule pwres.3 completed with no violations, 249/434
+INFO:    Rule x.3a.inductor completed with no violations, 250/434
+INFO:    Rule pwres.6 completed with no violations, 251/434
+INFO:    Rule pwres.7a completed with no violations, 252/434
+INFO:    Rule pwres.7b completed with no violations, 253/434
+INFO:    Rule li.block.2 completed with no violations, 254/434
+INFO:    Rule pwres.8 completed with no violations, 255/434
+INFO:    Rule capm.2a completed with no violations, 256/434
+INFO:    Rule capm.4 completed with no violations, 257/434
+INFO:    Rule licon.14a completed with no violations, 258/434
+INFO:    Rule m2.res completed with no violations, 259/434
+INFO:    Rule depmos.8 completed with no violations, 260/434
+INFO:    Rule capm.6 completed with no violations, 261/434
+INFO:    Rule capm.8a completed with no violations, 262/434
+INFO:    Rule x.5.pad completed with no violations, 263/434
+INFO:    Rule capm.7 completed with no violations, 264/434
+INFO:    Rule capm.8b completed with no violations, 265/434
+INFO:    Rule capm.8c completed with no violations, 266/434
+INFO:    Rule capm.9a completed with no violations, 267/434
+INFO:    Rule difftap.1b completed with no violations, 268/434
+INFO:    Rule vpp.14 completed with no violations, 269/434
+INFO:    Rule via4.cover.1 completed with no violations, 270/434
+INFO:    Rule poly.3a completed with no violations, 271/434
+INFO:    Rule via4.cover.2 completed with no violations, 272/434
+INFO:    Rule m1.res completed with no violations, 273/434
+INFO:    Rule rpm.6 completed with no violations, 274/434
+INFO:    Rule m5.res completed with no violations, 275/434
+INFO:    Rule ncm.3 completed with no violations, 276/434
+INFO:    Rule lvtn.9 completed with no violations, 277/434
+INFO:    Rule m5.block.1 completed with no violations, 278/434
+INFO:    Rule licon.1b completed with no violations, 279/434
+INFO:    Rule licon.1c completed with no violations, 280/434
+INFO:    Rule licon.1a completed with no violations, 281/434
+INFO:    Rule licon.2b completed with no violations, 282/434
+INFO:    Rule licon.2c completed with no violations, 283/434
+INFO:    Rule licon.2d completed with no violations, 284/434
+INFO:    Rule nwell.1 completed with no violations, 285/434
+INFO:    Rule hvtp.1 completed with no violations, 286/434
+INFO:    Rule hvtp.2 completed with no violations, 287/434
+INFO:    Rule difftap.3 completed with no violations, 288/434
+INFO:    Rule poly.1a completed with no violations, 289/434
+INFO:    Rule poly.2 completed with no violations, 290/434
+INFO:    Rule npc.1 completed with no violations, 291/434
+INFO:    Rule psd.1 completed with no violations, 292/434
+INFO:    Rule psd.2 completed with no violations, 293/434
+INFO:    Rule psd.5b completed with no violations, 294/434
+INFO:    Rule licon.2 completed with no violations, 295/434
+INFO:    Rule licon.8 completed with no violations, 296/434
+INFO:    Rule licon.15 completed with no violations, 297/434
+INFO:    Rule m1.5 completed with no violations, 298/434
+INFO:    Rule varac.1 completed with no violations, 299/434
+INFO:    Rule varac.2 completed with no violations, 300/434
+INFO:    Rule varac.8 completed with no violations, 301/434
+INFO:    Rule varac.3 completed with no violations, 302/434
+INFO:    Rule varac.7 completed with no violations, 303/434
+INFO:    Rule varac.5 completed with no violations, 304/434
+INFO:    Rule difftap.8a completed with no violations, 305/434
+INFO:    Rule poly.7 completed with no violations, 306/434
+INFO:    Rule difftap.9 completed with no violations, 307/434
+INFO:    Rule li.1b completed with no violations, 308/434
+INFO:    Rule li.3b completed with no violations, 309/434
+INFO:    Rule licon.5a completed with no violations, 310/434
+INFO:    Rule difftap.6 completed with no violations, 311/434
+INFO:    Rule licon.5b completed with no violations, 312/434
+INFO:    Rule difftap.5a completed with no violations, 313/434
+INFO:    Rule difftap.4 completed with no violations, 314/434
+INFO:    Rule difftap.10a completed with no violations, 315/434
+INFO:    Rule poly.5a completed with no violations, 316/434
+INFO:    Rule mcon.2 completed with no violations, 317/434
+INFO:    Rule difftap.1 completed with no violations, 318/434
+INFO:    Rule psd.5a completed with no violations, 319/434
+INFO:    Rule psd.7 completed with no violations, 320/434
+INFO:    Rule licon.11 completed with no violations, 321/434
+INFO:    Rule difftap.2 completed with no violations, 322/434
+INFO:    Rule difftap.11 completed with no violations, 323/434
+INFO:    Rule m1.1 completed with no violations, 324/434
+INFO:    Rule m1.2 completed with no violations, 325/434
+INFO:    Rule poly.4a completed with no violations, 326/434
+INFO:    Rule licon.14 completed with no violations, 327/434
+INFO:    Rule hvtp.3 completed with no violations, 328/434
+INFO:    Rule m1.3b completed with no violations, 329/434
+INFO:    Rule m1.3a completed with no violations, 330/434
+INFO:    Rule m1.4 completed with no violations, 331/434
+INFO:    Rule m2.5 completed with no violations, 332/434
+INFO:    Rule licon.13 completed with no violations, 333/434
+INFO:    Rule via1.2 completed with no violations, 334/434
+INFO:    Rule difftap.2b completed with no violations, 335/434
+INFO:    Rule via1.4a completed with no violations, 336/434
+INFO:    Rule poly.8 completed with no violations, 337/434
+INFO:    Rule npc.4 completed with no violations, 338/434
+INFO:    Rule hvtp.4 completed with no violations, 339/434
+INFO:    Rule licon.11a completed with no violations, 340/434
+INFO:    Rule m2.1 completed with no violations, 341/434
+INFO:    Rule m2.2 completed with no violations, 342/434
+INFO:    Rule m2.4a completed with no violations, 343/434
+INFO:    Rule m2.3b completed with no violations, 344/434
+INFO:    Rule m2.3a completed with no violations, 345/434
+INFO:    Rule via2.2 completed with no violations, 346/434
+INFO:    Rule via2.4 completed with no violations, 347/434
+INFO:    Rule x.1b completed with no violations, 348/434
+INFO:    Rule m3.1 completed with no violations, 349/434
+INFO:    Rule m3.2 completed with no violations, 350/434
+INFO:    Rule m3.4 completed with no violations, 351/434
+INFO:    Rule m3.3d completed with no violations, 352/434
+INFO:    Rule m3.3c completed with no violations, 353/434
+INFO:    Rule via3.2 completed with no violations, 354/434
+INFO:    Rule m4.1 completed with no violations, 355/434
+INFO:    Rule via3.4 completed with no violations, 356/434
+INFO:    Rule m4.2 completed with no violations, 357/434
+INFO:    Rule m4.5b completed with no violations, 358/434
+INFO:    Rule m4.5a completed with no violations, 359/434
+INFO:    Rule x.3a.hvtp completed with no violations, 360/434
+INFO:    Rule x.3a.met4 completed with no violations, 361/434
+INFO:    Rule x.3a.met2 completed with no violations, 362/434
+INFO:    Rule x.3a.met1 completed with no violations, 363/434
+INFO:    Rule x.3.li1 completed with no violations, 364/434
+INFO:    Rule x.3a.psdm completed with no violations, 365/434
+INFO:    Rule x.3a.npc completed with no violations, 366/434
+INFO:    Rule x.3a.nsdm completed with no violations, 367/434
+INFO:    Rule x.3a.nwell completed with no violations, 368/434
+INFO:    Rule x.2.via3 completed with no violations, 369/434
+INFO:    Rule x.3.diff completed with no violations, 370/434
+INFO:    Rule x.2.via2 completed with no violations, 371/434
+INFO:    Rule x.2.via1 completed with no violations, 372/434
+INFO:    Rule x.3a.met3 completed with no violations, 373/434
+INFO:    Rule x.3.poly completed with no violations, 374/434
+INFO:    Rule x.2.mcon completed with no violations, 375/434
+INFO:    Rule x.2.licon completed with no violations, 376/434
+INFO:    Rule via1.5b completed with no violations, 377/434
+INFO:    Rule nwell.2a.lv completed with no violations, 378/434
+INFO:    Rule m1.pd.1 completed with no violations, 379/434
+INFO:    Rule hvtp.6 completed with no violations, 380/434
+INFO:    Rule m1.7 completed with no violations, 381/434
+INFO:    Rule poly.10 completed with no violations, 382/434
+INFO:    Rule poly.11 completed with no violations, 383/434
+INFO:    Rule m2.7 completed with no violations, 384/434
+WARNING: 1 polygon result(s) segmented in DRC RuleCheck met2_oxide (Worker 1)
+WARNING: RuleCheck met2_oxide output to GDSII results with maximum polygon vertex count 7985 (more than 4096) (Worker 1)
+INFO:    Rule licon.20 completed with no violations, 385/434
+INFO:    Rule hvtp.5 completed with no violations, 386/434
+INFO:    Rule li.6a completed with no violations, 387/434
+INFO:    Rule licon.1 completed with no violations, 388/434
+INFO:    Rule licon.17 completed with no violations, 389/434
+INFO:    Rule licon.18 completed with no violations, 390/434
+INFO:    Rule licon.4a completed with no violations, 391/434
+INFO:    Rule licon.4b completed with no violations, 392/434
+INFO:    Rule li.5 completed with 2 violations, 393/434
+INFO:    Rule licon.5c completed with no violations, 394/434
+INFO:    Rule licon.6 completed with no violations, 395/434
+INFO:    Rule licon.7 completed with no violations, 396/434
+INFO:    Rule licon.9 completed with no violations, 397/434
+INFO:    Rule m2.6 completed with no violations, 398/434
+INFO:    Rule m1.6 completed with no violations, 399/434
+INFO:    Rule m3.6 completed with no violations, 400/434
+INFO:    Rule difftap.7 completed with no violations, 401/434
+INFO:    Rule m4.3 completed with no violations, 402/434
+INFO:    Rule m4.4a completed with no violations, 403/434
+INFO:    Rule mcon.1 completed with no violations, 404/434
+INFO:    Rule mcon.cover.1 completed with no violations, 405/434
+INFO:    Rule mcon.cover.2 completed with no violations, 406/434
+INFO:    Rule m2.pd.1 completed with 1 violation, 407/434
+INFO:    Rule m3.pd.1 completed with 1 violation, 408/434
+INFO:    Rule m4.pd.1 completed with 1 violation, 409/434
+INFO:    Rule npc.2 completed with 1 violation, 410/434
+INFO:    Rule poly.12 completed with no violations, 411/434
+INFO:    Rule psd.10a completed with no violations, 412/434
+INFO:    Rule psd.10b completed with no violations, 413/434
+INFO:    Rule psd.11 completed with no violations, 414/434
+INFO:    Rule psd.8 completed with no violations, 415/434
+INFO:    Rule psd.9 completed with no violations, 416/434
+INFO:    Rule via1.1a completed with no violations, 417/434
+INFO:    Rule licon.8a completed with 1 violation, 418/434
+INFO:    Rule nwell.ntap completed with no violations, 419/434
+INFO:    Rule via1.5a completed with no violations, 420/434
+INFO:    Rule via1.cover.2 completed with no violations, 421/434
+INFO:    Rule via1.cover.1 completed with no violations, 422/434
+INFO:    Rule via2.1a completed with no violations, 423/434
+INFO:    Rule via2.5 completed with no violations, 424/434, remaining rules: nwell.4 via2.cover.1 via2.cover.2 via3.1 via3.5 via3.cover.1 via3.cover.2 x.5.li x.5.m1 x.5.nwell
+INFO:    Rule via2.cover.2 completed with no violations, 425/434, remaining rules: nwell.4 via2.cover.1 via3.1 via3.5 via3.cover.1 via3.cover.2 x.5.li x.5.m1 x.5.nwell
+INFO:    Rule via2.cover.1 completed with no violations, 426/434, remaining rules: nwell.4 via3.1 via3.5 via3.cover.1 via3.cover.2 x.5.li x.5.m1 x.5.nwell
+INFO:    Rule via3.1 completed with no violations, 427/434, remaining rules: nwell.4 via3.5 via3.cover.1 via3.cover.2 x.5.li x.5.m1 x.5.nwell
+INFO:    Rule via3.5 completed with no violations, 428/434, remaining rules: nwell.4 via3.cover.1 via3.cover.2 x.5.li x.5.m1 x.5.nwell
+INFO:    Rule via3.cover.1 completed with no violations, 429/434, remaining rules: nwell.4 via3.cover.2 x.5.li x.5.m1 x.5.nwell
+INFO:    Rule via3.cover.2 completed with no violations, 430/434, remaining rules: nwell.4 x.5.li x.5.m1 x.5.nwell
+INFO:    Rule nwell.4 completed with no violations, 431/434, remaining rules: x.5.li x.5.m1 x.5.nwell
+INFO:    Rule x.5.li completed with no violations, 432/434, remaining rules: x.5.m1 x.5.nwell
+INFO:    Rule x.5.nwell completed with no violations, 433/434, remaining rules: x.5.m1
+INFO:    Rule x.5.m1 completed with no violations, 434/434
+INFO:    Status: Runset Finished as of 2026-12-16 20:09:04   Elapsed: 00:00:35   CPU time[s]: 20
+INFO:    Resource usage by worker at exit:
+                  CPU      Elapsed  Threads    CPU       Peak Total  Peak Active
+         Worker:  time[s]  time[s]  Allocated  usage[%]  Memory[MB]  Memory[MB]
+              1:       20       31          4     16.13         670           52
+         Worker resource usage  summary: Total CPU[s]: 20  Run duration[s]: 31  Max peak memory[MB]: 670
+         Worker CPU utilization summary: 20 of 124 available CPU seconds (16.13%) with 4 average available CPUs
+INFO:    Generating summary in /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_drc/mycell.sum
+INFO:    All selected rules completed
+         Total CPU Time                    : 20(s)
+         Total Real Time                   : 31(s)
+         Total Original Geometry           : 14618 (124984)
+         Total DRC RuleChecks              : 434
+         Total DRC Results                 : 7 (139)
+         ASCII report database is /home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_drc/./mycell.drc_errors.ascii
+INFO:    Checking in all SoftShare licenses.
+
+Pegasus finished normally. 2026-12-16 20:09:05

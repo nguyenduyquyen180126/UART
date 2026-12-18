@@ -1,0 +1,103 @@
+{
+  "signal": [
+    {
+      "name": "Scenario",
+      "wave": "8...|8......|8.....",
+      "data": [
+        "A: tx_dis Guard",
+        "B1: Bypass CTS & 8-N-1 (No-Par, 1-Stop)",
+        "B2: soft_rst Abort"
+      ]
+    },
+    {},
+    [
+      "Inputs",
+      {
+        "name": "start_tx",
+        "wave": "01.0|10.....|......"
+      },
+      {
+        "name": "tx_dis",
+        "wave": "1..0|.......|......"
+      },
+      {
+        "name": "soft_rst",
+        "wave": "0...|.......|.10..."
+      },
+      {
+        "name": "cts_n (Pin)",
+        "wave": "0...|.......|......"
+      },
+      {
+        "name": "cts_n_sync2",
+        "wave": "0...|.......|..1.0."
+      }
+    ],
+    {},
+    [
+      "tx_controller",
+      {
+        "name": "state [2:0]",
+        "wave": "2...|235.6.2|5.2...",
+        "data": [
+          "IDLE",
+          "IDLE",
+          "STR",
+          "DATA",
+          "STOP1",
+          "IDLE",
+          "DATA",
+          "IDLE (Aborted)"
+        ]
+      },
+      {
+        "name": "clr_baud",
+        "wave": "1...|.0....1|0.1..."
+      },
+      {
+        "name": "clr_bit",
+        "wave": "1...|..0.1..|0.1..."
+      },
+      {
+        "name": "bit_last",
+        "wave": "0...|...10..|......"
+      },
+      {
+        "name": "tx_done",
+        "wave": "1...|.0....1|0.1..."
+      }
+    ],
+    {},
+    [
+      "TX",
+      {
+        "name": "tx_sel [1:0]",
+        "wave": "2...|235.6.2|5.2...",
+        "data": [
+          "01 (MARK)",
+          "01",
+          "00",
+          "10",
+          "01",
+          "01",
+          "10",
+          "01 (MARK)"
+        ]
+      },
+      {
+        "name": "tx (Pin)",
+        "wave": "1...|.05.1..|0.1...",
+        "data": [
+          "D0..D7"
+        ]
+      }
+    ]
+  ],
+  "head": {
+    "text": "Step 4 — Edge Cases: tx_dis Guard (A), Bypass WAIT_CTS & 8-N-1 Shortcut (B1), soft_rst Abort (B2)",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}

@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 80
+
+[engines]
+abc bmc3
+
+[script]
+read -formal spi2apb_v1.v spi2apb_v2.v miter.sv
+prep -top spi2apb_miter
+
+[files]
+/home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/g6_sta_lec/spi_miter/spi2apb_v1.v
+/home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/g6_sta_lec/spi_miter/spi2apb_v2.v
+/home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/g6_sta_lec/spi_miter/miter.sv

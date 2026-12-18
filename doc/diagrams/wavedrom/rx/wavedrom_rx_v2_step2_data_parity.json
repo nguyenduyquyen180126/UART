@@ -1,0 +1,109 @@
+{
+  "signal": [
+    {
+      "name": "UART Bit",
+      "wave": "35.5.5.2.5.5.4.6.",
+      "data": [
+        "STR",
+        "D0 (1)",
+        "D1 (0)",
+        "D2 (1)",
+        "... (D3..D5)",
+        "D6 (0)",
+        "D7 (1)",
+        "P (0)",
+        "STOP1"
+      ]
+    },
+    {
+      "name": "rx_fsm_in",
+      "wave": "01.0.1..|0.1.0.1."
+    },
+    {},
+    [
+      "Controller",
+      {
+        "name": "state [2:0]",
+        "wave": "35...........4.6.",
+        "data": [
+          "CTR",
+          "DATA",
+          "PARITY",
+          "STOP1"
+        ]
+      },
+      {
+        "name": "bit_clr",
+        "wave": "10...........1..."
+      },
+      {
+        "name": "bit_last",
+        "wave": "0..........1.0..."
+      },
+      {
+        "name": "sample_data",
+        "wave": "0.101010|.1010..."
+      },
+      {
+        "name": "sample_parity",
+        "wave": "0.............10."
+      }
+    ],
+    {},
+    [
+      "Datapath V2",
+      {
+        "name": "bit_cnt [2:0]",
+        "wave": "25.5.5.2.5.5.2...",
+        "data": [
+          "0",
+          "0",
+          "1",
+          "2",
+          "...",
+          "6",
+          "7",
+          "0"
+        ]
+      },
+      {
+        "name": "rx_shift [7:0]",
+        "wave": "x5.5.5.2.5.5.5...",
+        "data": [
+          "[7:5]=0",
+          "b0=1",
+          "b[1:0]=01",
+          "...",
+          "8'h25",
+          "8'h25",
+          "8'hA5"
+        ]
+      },
+      {
+        "name": "rx_par_acc",
+        "wave": "x4.4.4.2.4.4.4.4.",
+        "data": [
+          "0",
+          "1",
+          "1",
+          "...",
+          "1",
+          "1",
+          "0",
+          "0 (OK)"
+        ]
+      },
+      {
+        "name": "parity_error",
+        "wave": "x0.1....|....0..."
+      }
+    ]
+  ],
+  "head": {
+    "text": "Step 2 — Direct Bit-Indexed Capture & Serial Parity (8-E-2, Data = 0xA5, Even P = 0)",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}

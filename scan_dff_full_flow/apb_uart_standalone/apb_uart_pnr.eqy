@@ -1,0 +1,144 @@
+[gold]
+read_verilog -formal /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/apb_regs.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/apb_uart.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/bit_cnt.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/rx_baud_gen.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/rx_controller.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/rx_uart.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/tick_cnt.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/tx_baud_gen.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/tx_bit_cnt.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/tx_controller.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/tx_tick_cnt.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/rtl/tx_uart.v
+prep -top apb_uart -flatten
+splitnets
+iopadmap -bits -outpad $_BUF_ A:Y o:tx_done_status o:rx_done_status o:parity_err_status
+
+[gate]
+read_verilog -formal -sv /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/g6_sta_lec/formal_pdk.v /home/vietanh/Downloads/code/UART/UART/scan_dff_full_flow/apb_uart_standalone/runs/v2_scan_pnr/final/nl/apb_uart.nl.v
+hierarchy -check -top apb_uart
+prep -top apb_uart -flatten
+splitnets
+iopadmap -bits -outpad $_BUF_ A:Y o:tx_done_status o:rx_done_status o:parity_err_status
+
+[match apb_uart]
+nodefault
+gold-match data_bits[0]
+gold-match data_bits[1]
+gold-match div_frac[0]
+gold-match div_frac[1]
+gold-match div_frac[2]
+gold-match div_frac[3]
+gold-match div_int[0]
+gold-match div_int[10]
+gold-match div_int[11]
+gold-match div_int[1]
+gold-match div_int[2]
+gold-match div_int[3]
+gold-match div_int[4]
+gold-match div_int[5]
+gold-match div_int[6]
+gold-match div_int[7]
+gold-match div_int[8]
+gold-match div_int[9]
+gold-match frame_err
+gold-match parity_en
+gold-match parity_type
+gold-match rx_data[0]
+gold-match rx_data[1]
+gold-match rx_data[2]
+gold-match rx_data[3]
+gold-match rx_data[4]
+gold-match rx_data[5]
+gold-match rx_data[6]
+gold-match rx_data[7]
+gold-match rx_dis
+gold-match rx_overrun
+gold-match soft_rst
+gold-match start_tx
+gold-match stop_bits
+gold-match tx_data[0]
+gold-match tx_data[1]
+gold-match tx_data[2]
+gold-match tx_data[3]
+gold-match tx_data[4]
+gold-match tx_data[5]
+gold-match tx_data[6]
+gold-match tx_data[7]
+gold-match tx_dis
+gold-match u_apb_regs.ier[0]
+gold-match u_apb_regs.ier[1]
+gold-match u_apb_regs.ier[2]
+gold-match u_rx_uart.bit_cnt[0]
+gold-match u_rx_uart.bit_cnt[1]
+gold-match u_rx_uart.bit_cnt[2]
+gold-match u_rx_uart.reset_release_pending
+gold-match u_rx_uart.rx_armed
+gold-match u_rx_uart.rx_controller_inst.frame_error_latched
+gold-match u_rx_uart.rx_controller_inst.state[0]
+gold-match u_rx_uart.rx_controller_inst.state[1]
+gold-match u_rx_uart.rx_controller_inst.state[2]
+gold-match u_rx_uart.rx_controller_inst.tick_cnt[0]
+gold-match u_rx_uart.rx_controller_inst.tick_cnt[1]
+gold-match u_rx_uart.rx_controller_inst.tick_cnt[2]
+gold-match u_rx_uart.rx_controller_inst.tick_cnt[3]
+gold-match u_rx_uart.rx_par_acc
+gold-match u_rx_uart.rx_shift[0]
+gold-match u_rx_uart.rx_shift[1]
+gold-match u_rx_uart.rx_shift[2]
+gold-match u_rx_uart.rx_shift[3]
+gold-match u_rx_uart.rx_shift[4]
+gold-match u_rx_uart.rx_shift[5]
+gold-match u_rx_uart.rx_shift[6]
+gold-match u_rx_uart.rx_shift[7]
+gold-match u_rx_uart.rx_sync1
+gold-match u_rx_uart.rx_sync2
+gold-match u_rx_uart.u_rx_baud_gen.acc_q[0]
+gold-match u_rx_uart.u_rx_baud_gen.acc_q[1]
+gold-match u_rx_uart.u_rx_baud_gen.acc_q[2]
+gold-match u_rx_uart.u_rx_baud_gen.acc_q[3]
+gold-match u_rx_uart.u_rx_baud_gen.carry_q
+gold-match u_rx_uart.u_rx_baud_gen.cnt[0]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[10]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[11]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[1]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[2]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[3]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[4]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[5]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[6]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[7]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[8]
+gold-match u_rx_uart.u_rx_baud_gen.cnt[9]
+gold-match u_tx_uart.bit_cnt[0]
+gold-match u_tx_uart.bit_cnt[1]
+gold-match u_tx_uart.bit_cnt[2]
+gold-match u_tx_uart.controller.cts_n
+gold-match u_tx_uart.controller.state[0]
+gold-match u_tx_uart.controller.state[1]
+gold-match u_tx_uart.controller.state[2]
+gold-match u_tx_uart.cts_n_sync1
+gold-match u_tx_uart.tick_cnt_ins.cnt[0]
+gold-match u_tx_uart.tick_cnt_ins.cnt[1]
+gold-match u_tx_uart.tick_cnt_ins.cnt[2]
+gold-match u_tx_uart.tick_cnt_ins.cnt[3]
+gold-match u_tx_uart.u_baud_gen.acc_q[0]
+gold-match u_tx_uart.u_baud_gen.acc_q[1]
+gold-match u_tx_uart.u_baud_gen.acc_q[2]
+gold-match u_tx_uart.u_baud_gen.acc_q[3]
+gold-match u_tx_uart.u_baud_gen.carry_q
+gold-match u_tx_uart.u_baud_gen.cnt[0]
+gold-match u_tx_uart.u_baud_gen.cnt[10]
+gold-match u_tx_uart.u_baud_gen.cnt[11]
+gold-match u_tx_uart.u_baud_gen.cnt[1]
+gold-match u_tx_uart.u_baud_gen.cnt[2]
+gold-match u_tx_uart.u_baud_gen.cnt[3]
+gold-match u_tx_uart.u_baud_gen.cnt[4]
+gold-match u_tx_uart.u_baud_gen.cnt[5]
+gold-match u_tx_uart.u_baud_gen.cnt[6]
+gold-match u_tx_uart.u_baud_gen.cnt[7]
+gold-match u_tx_uart.u_baud_gen.cnt[8]
+gold-match u_tx_uart.u_baud_gen.cnt[9]
+
+[script]
+async2sync
+
+[strategy simple]
+use sat
+depth 10
+
+[strategy pdr]
+apply *
+use sby
+engine abc pdr
+timeout 180

@@ -1,0 +1,546 @@
+
+Cadence Tempus(TM) Timing Solution.
+Copyright 2024 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v23.14-s089_1, built Fri Mar 7 10:32:07 PST 2025
+Options:	-stylus -batch -cpus 4 -files scripts/run_tempus_si.tcl -log reports/final/tempus_si.log 
+Date:		Wed Dec 16 20:06:20 2026
+Host:		edabk (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (24cores*48cpus*AMD EPYC 7402 24-Core Processor 512KB)
+OS:		CentOS Linux 7 (Core)
+
+License:
+		[20:06:20.444241] Configured Lic search path (23.02-s006): 5280@192.168.32.10
+
+		tpsxl	Tempus Timing Signoff Solution XL	23.1	checkout succeeded
+		16 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+**WARN: (IMPSYT-1507):	The display is invalid and will start in no window mode
+
+
+Change the soft stacksize limit to 0.2%RAM (773 mbytes). Set global soft_stack_size_limit to change the value.
+set_multi_cpu_usage -local_cpu 4
+environment variable TMPDIR is '/tmp/ssv_tmpdir_1641_42666209-1647-41fb-9c65-89b9b89f6664_aV8rAD'.
+#@ Processing -execute option
+@tempus 1> 
+#@ Processing -files option
+Sourcing tcl/tk file 'scripts/run_tempus_si.tcl' ...
+@tempus 1> source scripts/run_tempus_si.tcl
+#@ Begin verbose source scripts/run_tempus_si.tcl (pre)
+@file 1: # =============================================================================
+@file 2: # Tempus 23.14 Step 9a: Independent 3-Corner Signoff STA + SI (func & scan)
+@file 3: # Usage: tempus -stylus -batch -cpus 4 -files scripts/run_tempus_si.tcl -log reports/final/tempus_si.log
+@file 4: # =============================================================================
+@file 5:
+@file 6: file mkdir reports/final
+@@file 7: set_multi_cpu_usage -local_cpu 4
+@file 8:
+@@file 9: read_mmmc scripts/mmmc.tcl
+#@ Begin verbose source scripts/mmmc.tcl (pre)
+@file 1: # =============================================================================
+@file 2: # Innovus 21.19 Multi-Mode Multi-Corner (MMMC) Configuration for SKY130 HD
+@file 3: # 3 Corners (SS 100C 1.60V, TT 25C 1.80V, FF -40C 1.95V) x 2 Modes (func, scan)
+@file 4: # =============================================================================
+@file 5:
+@file 6: set LIB_DIR "/PDK/sky130_fd_sc_hd/lib"
+@file 7: set QRC_TCH "/PDK/sky130qrc.tch"
+@file 8:
+@file 9: # Library sets
+@@file 10: create_library_set -name lib_ss -timing [list "${LIB_DIR}/sky130_fd_sc_hd__ss_100C_1v60.lib"]
+@@file 11: create_library_set -name lib_tt -timing [list "${LIB_DIR}/sky130_fd_sc_hd__tt_025C_1v80.lib"]
+@@file 12: create_library_set -name lib_ff -timing [list "${LIB_DIR}/sky130_fd_sc_hd__ff_n40C_1v95.lib"]
+@file 13:
+@file 14: # Operating / timing conditions
+@@file 15: create_timing_condition -name tc_ss -library_sets [list lib_ss]
+@@file 16: create_timing_condition -name tc_tt -library_sets [list lib_tt]
+@@file 17: create_timing_condition -name tc_ff -library_sets [list lib_ff]
+@file 18:
+@file 19: # RC Corners using SKY130 QRC techfile
+@@file 20: create_rc_corner -name rc_max \
+    -temperature 100 \
+    -pre_route_res 1 \
+    -post_route_res 1 \
+    -pre_route_cap 1 \
+    -post_route_cap 1 \
+    -post_route_cross_cap 1 \
+    -pre_route_clock_res 0 \
+    -pre_route_clock_cap 0 \
+    -qrc_tech "${QRC_TCH}"
+@file 30:
+@@file 31: create_rc_corner -name rc_nom \
+    -temperature 25 \
+    -pre_route_res 1 \
+    -post_route_res 1 \
+    -pre_route_cap 1 \
+    -post_route_cap 1 \
+    -post_route_cross_cap 1 \
+    -pre_route_clock_res 0 \
+    -pre_route_clock_cap 0 \
+    -qrc_tech "${QRC_TCH}"
+@file 41:
+@@file 42: create_rc_corner -name rc_min \
+    -temperature -40 \
+    -pre_route_res 1 \
+    -post_route_res 1 \
+    -pre_route_cap 1 \
+    -post_route_cap 1 \
+    -post_route_cross_cap 1 \
+    -pre_route_clock_res 0 \
+    -pre_route_clock_cap 0 \
+    -qrc_tech "${QRC_TCH}"
+@file 52:
+@file 53: # Delay Corners
+@@file 54: create_delay_corner -name dc_ss -timing_condition {tc_ss} -rc_corner rc_max
+@@file 55: create_delay_corner -name dc_tt -timing_condition {tc_tt} -rc_corner rc_nom
+@@file 56: create_delay_corner -name dc_ff -timing_condition {tc_ff} -rc_corner rc_min
+@file 57:
+@file 58: # Constraint Modes
+@@file 59: create_constraint_mode -name func_mode -sdc_files [list sdc/tt_um_hust_apb_uart_func.sdc]
+@@file 60: create_constraint_mode -name scan_mode -sdc_files [list sdc/tt_um_hust_apb_uart_scan.sdc]
+@file 61:
+@file 62: # Analysis Views
+@@file 63: create_analysis_view -name av_func_ss -constraint_mode func_mode -delay_corner dc_ss
+@@file 64: create_analysis_view -name av_func_tt -constraint_mode func_mode -delay_corner dc_tt
+@@file 65: create_analysis_view -name av_func_ff -constraint_mode func_mode -delay_corner dc_ff
+@@file 66: create_analysis_view -name av_scan_ss -constraint_mode scan_mode -delay_corner dc_ss
+@@file 67: create_analysis_view -name av_scan_ff -constraint_mode scan_mode -delay_corner dc_ff
+@file 68:
+@@file 69: set_analysis_view \
+    -setup [list av_func_ss av_scan_ss av_func_tt] \
+    -hold  [list av_func_ff av_scan_ff av_func_ss av_func_tt]
+Number of views requested 4 are allowed with the current licenses... continuing with set_analysis_view.
+#@ End verbose source scripts/mmmc.tcl
+Starting library reading in 'Multi-threaded flow' (with '4' threads)
+Reading   timing library /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib.
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_bleeder_1'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__diode_2'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib)
+Read 428 cells in library sky130_fd_sc_hd__ss_100C_1v60.
+Reading   timing library /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib.
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_dc' used in group 'dc_current' on line 581 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The dc_current group 'ccsn_dc' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for dc_current group 'ccsn_dc' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 581)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_ovrf' used in group 'vector' on line 633 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_ovrf' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_ovrf' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 633)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_ovrf' used in group 'vector' on line 639 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_ovrf' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_ovrf' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 639)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_ovrf' used in group 'vector' on line 619 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_ovrf' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_ovrf' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 619)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_ovrf' used in group 'vector' on line 625 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_ovrf' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_ovrf' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 625)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 698 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 698)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 705 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 705)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 712 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 712)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 719 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 719)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 726 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 726)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 733 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 733)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 740 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 740)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 647 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 647)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 654 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 654)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 661 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 661)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 668 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 668)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 675 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 675)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 682 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 682)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_pnlh' used in group 'vector' on line 689 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The vector group 'ccsn_pnlh' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for vector group 'ccsn_pnlh' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 689)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 580. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1175):	Template name 'ccsn_dc' used in group 'dc_current' on line 751 is not defined in the library. To fix this issue, define the missing template in the library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1256):	The dc_current group 'ccsn_dc' is being ignored due to errors in this group. This group will be excluded for any further library checks. Refer to the previous messages issued for dc_current group 'ccsn_dc' to find the details of the issues in this group. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 751)
+Message <TECHLIB-1175> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Message <TECHLIB-1256> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 750. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 993. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 1163. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 1406. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 1576. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 1819. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 1989. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 2232. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 2402. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 3041. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 3211. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 3454. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 3624. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 3867. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 4037. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 4280. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 4450. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_first_stage' on line 4693. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**ERROR: (TECHLIB-1173):	The 'dc_current' attribute has not been defined for group 'ccsn_last_stage' on line 4863. This may lead to undesirable analysis results. To fix this issue, define the missing attribute in library. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+Message <TECHLIB-1173> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_6'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_4'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_3'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_decapkapwr_12'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__lpflow_bleeder_1'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__diode_2'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'sky130_fd_sc_hd__decap_8'. The cell will only be used for analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+Message <TECHLIB-302> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+Read 428 cells in library sky130_fd_sc_hd__ff_n40C_1v95.
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'CLK_N', with  related_pin 'CLK_N' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'CLK_N', with  related_pin 'CLK_N' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_1' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'CLK_N', with  related_pin 'CLK_N' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'CLK_N', with  related_pin 'CLK_N' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbn_2' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbn_2' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'CLK', with  related_pin 'CLK' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'CLK', with  related_pin 'CLK' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'RESET_B', with  related_pin 'RESET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfbbp_1' and for pin 'SET_B', with  related_pin 'SET_B' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfbbp_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfrbp_1' and for pin 'CLK', with  related_pin 'CLK' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ff_n40C_1v95' is not defined in the cell 'sky130_fd_sc_hd__dfrbp_1' in library 'sky130_fd_sc_hd__ss_100C_1v60'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+**WARN: (TECHLIB-1442):	The timing arc defined for cell 'sky130_fd_sc_hd__dfrbp_1' and for pin 'CLK', with  related_pin 'CLK' and  timing_type 'min_pulse_width'  in library 'sky130_fd_sc_hd__ss_100C_1v60' is not defined in the cell 'sky130_fd_sc_hd__dfrbp_1' in library 'sky130_fd_sc_hd__ff_n40C_1v95'. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib)
+Message <TECHLIB-1442> has exceeded the message display limit of '20'. Use 'set_message -no_limit -id list_of_msgIDs' to reset the message limit.
+**WARN: (TECHLIB-1320):	The user-defined attribute 'related_spice_node' is not present in any of the 'ccsn_first_stage' group. This attribute is required for Tempus if SPICE correlation of ROP glitch needs to be performed. The missing attribute does not affect SI delay or glitch analysis. (File /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib, Line 1)
+Library reading multithread flow ended.
+@@file 10: read_netlist outputs/final/tt_um_hust_apb_uart_final.v -top tt_um_hust_apb_uart
+#% Begin Load netlist data ... (date=12/16 20:06:44, mem=1453.4M)
+*** Begin netlist parsing (mem=1972.4M) ***
+Reading verilog netlist 'outputs/final/tt_um_hust_apb_uart_final.v'
+
+*** Memory Usage v#2 (Current mem = 2308.363M, initial mem = 852.402M) ***
+*** End netlist parsing (cpu=0:00:00.1, real=0:00:00.0, mem=2308.4M) ***
+#% End Load netlist data ... (date=12/16 20:06:45, total cpu=0:00:00.5, real=0:00:01.0, peak res=1598.2M, current mem=1598.2M)
+Set top cell to tt_um_hust_apb_uart.
+Building hierarchical netlist for Cell tt_um_hust_apb_uart ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 878 modules.
+** info: there are 709 stdCell insts.
+** info: there are 708 stdCell insts with at least one signal pin.
+
+*** Memory Usage v#2 (Current mem = 2584.363M, initial mem = 852.402M) ***
+@@file 11: init_design
+Set Default Input Pin Transition as 0.1 ps.
+Extraction setup Started for TopCell tt_um_hust_apb_uart 
+sdc/tt_um_hust_apb_uart_func.sdc
+Summary of Active RC-Corners : 
+ 
+ Analysis View: av_func_ss
+    RC-Corner Name        : rc_max
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 100 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_scan_ss
+    RC-Corner Name        : rc_max
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 100 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_func_tt
+    RC-Corner Name        : rc_nom
+    RC-Corner Index       : 1
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_func_ff
+    RC-Corner Name        : rc_min
+    RC-Corner Index       : 2
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+ 
+ Analysis View: av_scan_ff
+    RC-Corner Name        : rc_min
+    RC-Corner Index       : 2
+    RC-Corner Temperature : -40 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PostRoute Res Factor        : 1
+    RC-Corner PostRoute Cap Factor        : 1
+    RC-Corner PostRoute XCap Factor       : 1
+    RC-Corner Technology file: '/PDK/sky130qrc.tch'
+Starting library reading in 'Multi-threaded flow' (with '4' threads)
+Reading   timing library /PDK/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib.
+Read 428 cells in library sky130_fd_sc_hd__tt_025C_1v80.
+Library reading multithread flow ended.
+Multithreaded Timing Analysis is initialized with 4 threads
+
+Reading timing constraints file 'sdc/tt_um_hust_apb_uart_func.sdc' ...
+Current (total cpu=0:00:30.5, real=0:00:27.0, peak res=2352.4M, current mem=2352.4M)
+INFO (CTE): Constraints read successfully.
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_max_fanout                                    | 1              | 0              
+set_max_capacitance                               | 1              | 0              
+current_design                                    | 3              | 0              
+get_ports                                         | 6              | 0              
+create_clock                                      | 1              | 0              
+set_driving_cell                                  | 1              | 0              
+get_clocks                                        | 10             | 0              
+set_max_transition                                | 1              | 0              
+set_false_path                                    | 1              | 0              
+set_clock_transition                              | 2              | 0              
+set_case_analysis                                 | 1              | 0              
+set_clock_uncertainty                             | 2              | 0              
+all_inputs                                        | 1              | 0              
+all_outputs                                       | 3              | 0              
+set_output_delay                                  | 2              | 0              
+set_input_delay                                   | 4              | 0              
+set_load                                          | 1              | 0              
+------------------------------------------------------------------------------------
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:01.0, peak res=2386.2M, current mem=2386.2M)
+Current (total cpu=0:00:30.7, real=0:00:28.0, peak res=2386.2M, current mem=2386.2M)
+Reading timing constraints file 'sdc/tt_um_hust_apb_uart_scan.sdc' ...
+Current (total cpu=0:00:30.8, real=0:00:28.0, peak res=2386.3M, current mem=2386.3M)
+INFO (CTE): Constraints read successfully.
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_max_fanout                                    | 1              | 0              
+set_max_capacitance                               | 1              | 0              
+current_design                                    | 3              | 0              
+all_outputs                                       | 1              | 0              
+set_driving_cell                                  | 1              | 0              
+set_output_delay                                  | 2              | 0              
+set_load                                          | 1              | 0              
+set_input_delay                                   | 2              | 0              
+all_inputs                                        | 1              | 0              
+set_clock_uncertainty                             | 2              | 0              
+set_max_transition                                | 1              | 0              
+set_case_analysis                                 | 1              | 0              
+set_clock_transition                              | 2              | 0              
+get_clocks                                        | 8              | 0              
+create_clock                                      | 1              | 0              
+get_ports                                         | 7              | 0              
+------------------------------------------------------------------------------------
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2386.6M, current mem=2386.6M)
+Current (total cpu=0:00:31.0, real=0:00:28.0, peak res=2386.6M, current mem=2386.6M)
+Total number of combinational cells: 317
+Total number of sequential cells: 68
+Total number of tristate cells: 13
+Total number of level shifter cells: 7
+Total number of power gating cells: 0
+Total number of isolation cells: 11
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: sky130_fd_sc_hd__buf_1 sky130_fd_sc_hd__buf_12 sky130_fd_sc_hd__buf_16 sky130_fd_sc_hd__buf_2 sky130_fd_sc_hd__buf_4 sky130_fd_sc_hd__buf_6 sky130_fd_sc_hd__buf_8 sky130_fd_sc_hd__clkbuf_1 sky130_fd_sc_hd__clkbuf_16 sky130_fd_sc_hd__clkbuf_2 sky130_fd_sc_hd__clkbuf_4 sky130_fd_sc_hd__clkbuf_8 sky130_fd_sc_hd__dlymetal6s2s_1 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__probe_p_8
+Total number of usable buffers: 15
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: sky130_fd_sc_hd__bufinv_16 sky130_fd_sc_hd__bufinv_8 sky130_fd_sc_hd__clkinv_1 sky130_fd_sc_hd__clkinv_16 sky130_fd_sc_hd__clkinv_2 sky130_fd_sc_hd__clkinv_4 sky130_fd_sc_hd__clkinv_8 sky130_fd_sc_hd__clkinvlp_2 sky130_fd_sc_hd__clkinvlp_4 sky130_fd_sc_hd__inv_1 sky130_fd_sc_hd__inv_12 sky130_fd_sc_hd__inv_16 sky130_fd_sc_hd__inv_2 sky130_fd_sc_hd__inv_4 sky130_fd_sc_hd__inv_8 sky130_fd_sc_hd__inv_6
+Total number of usable inverters: 16
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: sky130_fd_sc_hd__bufbuf_16 sky130_fd_sc_hd__bufbuf_8 sky130_fd_sc_hd__clkdlybuf4s15_1 sky130_fd_sc_hd__clkdlybuf4s15_2 sky130_fd_sc_hd__clkdlybuf4s18_1 sky130_fd_sc_hd__clkdlybuf4s18_2 sky130_fd_sc_hd__clkdlybuf4s25_1 sky130_fd_sc_hd__clkdlybuf4s25_2 sky130_fd_sc_hd__clkdlybuf4s50_1 sky130_fd_sc_hd__clkdlybuf4s50_2 sky130_fd_sc_hd__dlygate4sd1_1 sky130_fd_sc_hd__dlygate4sd2_1 sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__dlymetal6s4s_1 sky130_fd_sc_hd__dlymetal6s6s_1
+Total number of identified usable delay cells: 15
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+@file 12:
+@@file 13: read_spef outputs/final/tt_um_hust_apb_uart_ss.spef.gz -rc_corner rc_max
+@@file 14: read_spef outputs/final/tt_um_hust_apb_uart_tt.spef.gz -rc_corner rc_nom
+@@file 15: read_spef outputs/final/tt_um_hust_apb_uart_ff.spef.gz -rc_corner rc_min
+
+SPEF files for RC Corner rc_max:
+Top-level spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz'.
+
+SPEF files for RC Corner rc_nom:
+Top-level spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz'.
+
+SPEF files for RC Corner rc_min:
+Top-level spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz'.
+Start spef parsing (MEM=3110.14).
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 10 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 20 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 30 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 40 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 50 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 60 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 70 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 80 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz' reading completed:: 90 %
+The SPEF file, 'outputs/final/tt_um_hust_apb_uart_ss.spef.gz', has encountered the error/warning message(s) during its reading.
+**WARN: (SPEF-1152):	Net 'uio_in[7] ( having pins uio_in[7] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[6] ( having pins uio_in[6] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[5] ( having pins uio_in[5] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[4] ( having pins uio_in[4] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[3] ( having pins uio_in[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[2] ( having pins uio_in[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[1] ( having pins uio_in[1] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[0] ( having pins uio_in[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'ena ( having pins ena )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+SPEF file outputs/final/tt_um_hust_apb_uart_ss.spef.gz.
+Number of Resistors     : 4261
+Number of Ground Caps   : 4874
+Number of Coupling Caps : 1468
+
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 10 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 20 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 30 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 40 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 50 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 60 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 70 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 80 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz' reading completed:: 90 %
+The SPEF file, 'outputs/final/tt_um_hust_apb_uart_tt.spef.gz', has encountered the error/warning message(s) during its reading.
+**WARN: (SPEF-1152):	Net 'uio_in[7] ( having pins uio_in[7] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[6] ( having pins uio_in[6] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[5] ( having pins uio_in[5] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[4] ( having pins uio_in[4] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[3] ( having pins uio_in[3] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[2] ( having pins uio_in[2] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[1] ( having pins uio_in[1] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[0] ( having pins uio_in[0] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'ena ( having pins ena )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+SPEF file outputs/final/tt_um_hust_apb_uart_tt.spef.gz.
+Number of Resistors     : 4261
+Number of Ground Caps   : 4874
+Number of Coupling Caps : 1468
+
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 10 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 20 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 30 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 40 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 50 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 60 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 70 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 80 %
+Spef file 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz' reading completed:: 90 %
+The SPEF file, 'outputs/final/tt_um_hust_apb_uart_ff.spef.gz', has encountered the error/warning message(s) during its reading.
+**WARN: (SPEF-1152):	Net 'uio_in[7] ( having pins uio_in[7] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (SPEF-1152):	Net 'uio_in[6] ( having pins uio_in[6] )' is not fully specified as per its connectivity in design netlist. Missing ports have been added to the net using low RC values. The timing accuracy is not reliable for such nets.
+**WARN: (EMS-27):	Message (SPEF-1152) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+SPEF file outputs/final/tt_um_hust_apb_uart_ff.spef.gz.
+Number of Resistors     : 4261
+Number of Ground Caps   : 4874
+Number of Coupling Caps : 1468
+
+End spef parsing (MEM=3151.14 CPU=0:00:00.4 REAL=0:00:00.0).
+@file 16:
+@@file 17: set_db timing_analysis_type ocv
+@@file 18: set_db timing_analysis_cppr both
+@@file 19: set_db delaycal_enable_si true
+AAE_INFO: switching set_db delaycal_enable_si from false to true ...
+AAE_INFO: The setting is changed from false to true in set_db delaycal_enable_si
+@file 20:
+@@file 21: update_timing -full
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE_INFO: deleting AAE DB in update_timing -full ...
+AAE DB initialization (MEM=2359.625000 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE_INFO: resetNetProps viewIdx 0 
+AAE_INFO: resetNetProps viewIdx 1 
+AAE_INFO: resetNetProps viewIdx 2 
+AAE_INFO: resetNetProps viewIdx 3 
+AAE_INFO: resetNetProps viewIdx 4 
+Starting SI iteration 1 using Infinite Timing Windows
+Start slew iteration 
+#################################################################################
+# Design Name: tt_um_hust_apb_uart
+# Design Mode: 65nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+Start delay calculation (fullDC) (4 T). (MEM=2332.61)
+End delay calculation. (MEM=2352.66 CPU=0:00:00.6 REAL=0:00:00.0)
+sdc/tt_um_hust_apb_uart_func.sdc
+sdc/tt_um_hust_apb_uart_func.sdc
+End delay calculation (fullDC). (MEM=2348.91 CPU=0:00:01.0 REAL=0:00:01.0)
+update aggressor slew in non distributed run
+End Slew iteration 
+Start delay calculation (fullDC) (4 T). (MEM=2348.92)
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 768,  98.2 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2500.3 CPU=0:00:01.7 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2500.3 CPU=0:00:01.7 REAL=0:00:00.0)
+esiiDumpWaveformsThread is successfull 1 
+Save waveform /tmp/ssv_tmpdir_1641_42666209-1647-41fb-9c65-89b9b89f6664_aV8rAD/.AAE_jig3cS/.AAE_1641_42666209-1647-41fb-9c65-89b9b89f6664/waveform.data in separate thread...
+Finish pthread dumping compressed waveforms.
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2521.2M)
+Loading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2522.4M)
+Starting SI iteration 2
+Start delay calculation (fullDC) (4 T). (MEM=2538.18)
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+AAE_INFO-618: Total number of nets in the design is 768,  2.7 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2546.11 CPU=0:00:00.2 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2538.24 CPU=0:00:00.5 REAL=0:00:00.0)
+Swap out waveforms (MEM=2528.26 CPU=0:00:00.0 REAL=0:00:00.0) 
+Save and delete waveform data /tmp/ssv_tmpdir_1641_42666209-1647-41fb-9c65-89b9b89f6664_aV8rAD/.AAE_jig3cS/.AAE_1641_42666209-1647-41fb-9c65-89b9b89f6664/waveform.data ...
+Finish pthread dumping timing data and compressed waveforms.
+@file 22:
+@@file 23: report_analysis_summary -late  > reports/final/tempus_sta_summary_setup.rpt
+@@file 24: report_analysis_summary -early > reports/final/tempus_sta_summary_hold.rpt
+@@file 25: report_constraint -all_violators > reports/final/tempus_sta_violators.rpt
+@file 26:
+@@file 27: report_timing -max_paths 10 -view av_func_ss -nets -split_delay > reports/final/tempus_sta_func_ss_setup.rpt
+@@file 28: report_timing -max_paths 10 -view av_scan_ss -nets -split_delay > reports/final/tempus_sta_scan_ss_setup.rpt
+@@file 29: report_timing -max_paths 10 -view av_func_tt -nets -split_delay > reports/final/tempus_sta_func_tt_setup.rpt
+@file 30:
+@@file 31: report_timing -early -max_paths 10 -view av_func_ff -nets -split_delay > reports/final/tempus_sta_func_ff_hold.rpt
+@@file 32: report_timing -early -max_paths 10 -view av_scan_ff -nets -split_delay > reports/final/tempus_sta_scan_ff_hold.rpt
+@@file 33: report_timing -early -max_paths 10 -view av_func_ss -nets -split_delay > reports/final/tempus_sta_func_ss_hold.rpt
+@file 34:
+@file 35: exit
+
+*** Memory Usage v#2 (Current mem = 3946.465M, initial mem = 852.402M) ***
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   SPEF-1152           27  Net '%s' is not fully specified as per i...
+WARNING   TECHLIB-302         36  No function defined for cell '%s'. The c...
+ERROR     TECHLIB-1173      2529  The '%s' attribute has not been defined ...
+ERROR     TECHLIB-1175     52956  Template name '%s' used in group '%s' on...
+ERROR     TECHLIB-1256     52956  The %s is being ignored due to errors in...
+WARNING   TECHLIB-1320         1  The user-defined attribute '%s' is not p...
+WARNING   TECHLIB-1442       339  The timing arc defined for cell '%s' and...
+*** Message Summary: 403 warning(s), 108441 error(s)
+
+--- Ending "Tempus Timing Solution" (totcpu=0:00:39.5, real=0:00:34.0, mem=3946.5M) ---

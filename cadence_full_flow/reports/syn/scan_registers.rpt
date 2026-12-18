@@ -1,0 +1,197 @@
+Reporting registers that pass DFT rules
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[10] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[11] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[12] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[13] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[14] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[15] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[6] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[7] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[8] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_baud_reg[9] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_cfg_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_cfg_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_cfg_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_cfg_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_cfg_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_cfg_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_cfg_reg[6] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_ier_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_ier_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_ier_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_soft_rst_reg_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_start_reg_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_tx_data_reg_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_tx_data_reg_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_tx_data_reg_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_tx_data_reg_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_tx_data_reg_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_tx_data_reg_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_tx_data_reg_reg[6] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_apb_regs_tx_data_reg_reg[7] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_bit_cnt_inst_bit_cnt_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_bit_cnt_inst_bit_cnt_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_bit_cnt_inst_bit_cnt_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_frame_err_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_overrun_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_parity_err_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rts_n_q_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_armed_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_controller_inst_frame_error_latched_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_controller_inst_state_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_controller_inst_state_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_controller_inst_state_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_data_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_data_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_data_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_data_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_data_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_data_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_data_reg[6] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_data_reg[7] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_done_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_par_acc_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_shift_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_shift_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_shift_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_shift_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_shift_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_shift_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_shift_reg[6] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_shift_reg[7] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_sync1_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_rx_sync2_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_tick_cnt_inst_tick_cnt_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_tick_cnt_inst_tick_cnt_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_tick_cnt_inst_tick_cnt_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_tick_cnt_inst_tick_cnt_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_acc_q_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_acc_q_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_acc_q_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_acc_q_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_carry_q_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[10] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[11] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[6] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[7] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[8] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_cnt_reg[9] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_controller_state_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_controller_state_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_controller_state_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_cts_n_sync1_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_cts_n_sync2_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_tick_cnt_ins_cnt_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_tick_cnt_ins_cnt_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_tick_cnt_ins_cnt_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_tick_cnt_ins_cnt_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_acc_q_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_acc_q_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_acc_q_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_acc_q_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_carry_q_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[10] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[11] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[6] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[7] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[8] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_cnt_reg[9] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_bit_cnt_cnt_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_addr_reg_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_addr_reg_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_addr_reg_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_addr_reg_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_apb_state_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_apb_state_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_bit_cnt_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_bit_cnt_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_bit_cnt_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_bit_cnt_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_bit_cnt_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_bit_cnt_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_clk_pipe_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_clk_pipe_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_clk_pipe_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_cmd_err_reg_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_cs_n_pipe_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_cs_n_pipe_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_cs_n_pipe_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[10] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[11] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[12] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[13] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[14] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[15] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[2] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[3] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[4] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[5] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[6] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[7] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[8] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_data_sr_reg[9] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_miso_out_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_mosi_pipe_reg[0] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_mosi_pipe_reg[1] 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_pslverr_reg_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+  u_dft_core/uart_top/u_spi_apb_rw_reg_reg 	PASS; Test clock: clk/rise; Mapped for DFT; 
+Reporting registers that fail DFT rules
+Reporting registers that are preserved or marked dont-scan
+Reporting registers that are marked Abstract Segment Dont Scan
+Reporting registers that are part of shift register segments
+Reporting registers that are identified as lockup elements
+Reporting registers that are level-sensitive elements
+Reporting misc. non-scan registers
+  u_dft_core/uart_top/dft_icg_RC_CG_DECLONE_HIER_INST/RC_CGIC_INST 
+  u_dft_core/uart_top/dft_icg_RC_CG_DECLONE_HIER_INST7272/RC_CGIC_INST 
+  u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST0/RC_CGIC_INST 
+  u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST1/RC_CGIC_INST 
+  u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST2/RC_CGIC_INST 
+  u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST3/RC_CGIC_INST 
+  u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST4/RC_CGIC_INST 
+  u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST5/RC_CGIC_INST 
+  u_dft_core/uart_top/dft_icg_RC_CG_HIER_INST6/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_bit_cnt_inst_dft_icg_RC_CG_HIER_INST12/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST10/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST11/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST7/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST8/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_dft_icg_RC_CG_HIER_INST9/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_rx_uart_u_rx_baud_gen_dft_icg_RC_CG_HIER_INST15/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_controller_dft_icg_RC_CG_HIER_INST17/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_dft_icg_RC_CG_HIER_INST16/RC_CGIC_INST 
+  u_dft_core/uart_top/u_apb_uart_u_tx_uart_u_baud_gen_dft_icg_RC_CG_HIER_INST20/RC_CGIC_INST 
+Reporting registers that pass dft rule checks and are not a part of scan chains
+Summary: 
+Total registers that pass DFT rules: 158
+Total registers that fail DFT rules: 0
+Total registers that are marked preserved or dont-scan: 0
+Total registers that are marked Abstract Segment dont-scan: 0
+Total registers that are part of shift register segments: 0
+Total registers that are lockup elements: 0
+Total registers that are level-sensitive: 0
+Total registers that are misc. non-scan: 19
+Total registers that pass dft rule checks and are not a part of scan chains: 0
+

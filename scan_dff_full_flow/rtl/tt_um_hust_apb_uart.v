@@ -1,0 +1,69 @@
+`timescale 1ns/1ps
+// Tiny Tapeout 1x1 wrapper for the SPI-to-APB UART design (Full-Scan DFT Edition).
+`default_nettype none
+
+module tt_um_hust_apb_uart (
+    input  wire [7:0] ui_in,
+    output wire [7:0] uo_out,
+    input  wire [7:0] uio_in,
+    output wire [7:0] uio_out,
+    output wire [7:0] uio_oe,
+    input  wire       ena,
+    input  wire       clk,
+    input  wire       rst_n
+);
+    wire spi_miso;
+    wire tx;
+    wire rts_n;
+    wire irq;
+    wire tx_done_status;
+    wire rx_done_status;
+    wire parity_err_status;
+
+    // Reserved DFT pins per doc/specs/za.html:
+    //   ui_in[5] = scan_en, ui_in[6] = scan_in, ui_in[7] = test_mode, uo_out[7] = scan_out.
+    // In pre-synthesis RTL, test_mode=0 keeps uo_out[7]=0 cleanly; during DFT synthesis & P&R,
+    // all 158 FFs are replaced by Sky130 Scan-DFFs gated by (test_mode & scan_en) and stitched
+    // in physical TSP order to uo_out[7] (gated by test_mode).
+    wire scan_en_pin  = ui_in[5];
+    wire scan_in_pin  = ui_in[6];
+    wire test_mode    = ui_in[7];
+    wire scan_out_rtl = test_mode & scan_en_pin & scan_in_pin;
+
+    top_uart #(
+        .CLK_FREQ(25_000_000)
+    ) uart_top (
+        .pclk             (clk),
+        .presetn          (rst_n),
+        .spi_cs_n         (ui_in[2]),
+        .spi_sclk         (ui_in[3]),
+        .spi_mosi         (ui_in[4]),
+        .spi_miso         (spi_miso),
+        .cts_n            (ui_in[1]),
+        .rx               (ui_in[0]),
+        .tx               (tx),
+        .rts_n            (rts_n),
+        .irq              (irq),
+        .tx_done_status   (tx_done_status),
+        .rx_done_status   (rx_done_status),
+        .parity_err_status(parity_err_status)
+    );
+
+    assign uo_out = {
+        scan_out_rtl,       // [7] DFT scan_out (0 whenever test_mode == 0)
+        irq,                // [6]
+        parity_err_status,  // [5]
+        rx_done_status,     // [4]
+        tx_done_status,     // [3]
+        spi_miso,           // [2]
+        rts_n,              // [1]
+        tx                  // [0]
+    };
+    assign uio_out = 8'b0;
+    assign uio_oe  = 8'b0;
+
+    // uio_in and ena are intentionally unused in this design.
+    wire _unused = &{ena, uio_in, 1'b0};
+endmodule
+
+`default_nettype wire

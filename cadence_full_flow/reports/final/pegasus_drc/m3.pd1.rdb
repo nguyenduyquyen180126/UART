@@ -1,0 +1,12 @@
+tt_um_hust_apb_uart 1000
+m3.pd.1:L262867
+1 1 1 Dec 16 20:09:03 2026
+density {'file_name': '/home/tanh_k67/uart_cadence_full_flow/reports/final/pegasus_drc/m3.pd1.rdb', 'is_window_density_check': True, 'set_boundary_constraint': 'truncate', 'set_window_height': 700000, 'set_window_width': 700000, 'layer_names': ['fill_area', 'met3_oxide']}
+p 1 4
+DV 0.416027
+DA 17766.1
+DA met3_oxide 7391.17
+-5 -5
+-5 110340
+161000 110340
+161000 -5
