@@ -1,0 +1,27 @@
+Startpoint: _1342_ (rising edge-triggered flip-flop clocked by pclk)
+Endpoint: rts_n (output port clocked by pclk)
+Path Group: pclk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock pclk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.0000    0.0000 ^ _1342_/CLK (sky130_fd_sc_hd__sdfstp_1)
+   0.7652    0.7652 ^ _1342_/Q (sky130_fd_sc_hd__sdfstp_1)
+   0.0000    0.7652 ^ rts_n (out)
+             0.7652   data arrival time
+
+  40.0000   40.0000   clock pclk (rise edge)
+   0.0000   40.0000   clock network delay (propagated)
+  -0.2500   39.7500   clock uncertainty
+   0.0000   39.7500   clock reconvergence pessimism
+  -8.0000   31.7500   output external delay
+            31.7500   data required time
+-------------------------------------------------------------
+            31.7500   data required time
+            -0.7652   data arrival time
+-------------------------------------------------------------
+            30.9848   slack (MET)
+
+

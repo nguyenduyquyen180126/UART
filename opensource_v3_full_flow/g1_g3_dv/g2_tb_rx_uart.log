@@ -1,0 +1,478 @@
+VCD info: dumpfile wave.vcd opened for output.
+
+======================================================================
+   DV TESTBENCH: APB-UART RX SPECIFICATION 1.1 VERIFICATION SUITE   
+======================================================================
+[INFO] System released from reset (rst_n = 1) at time 100000 ns
+[MODE] RUNNING COMPREHENSIVE FULL SPEC REGRESSION SUITE
+
+======================================================================
+>>> TEST GROUP 1: STANDARD FRAME CONFIGURATIONS (8N1, 8E1, 8O1, 8N2...)
+======================================================================
+----------------------------------------------------------------------
+[TC #1] 8N1: Receive 0xA5 @ 9600 baud (Time: 1250100000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xa5, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #2] 8N1: Receive 0x5A @ 9600 baud (Time: 2395977000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x5a, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #3] 8E1: Receive 0x3C with Even Parity (Time: 3854357000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x3c, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #4] 8E1: Receive 0xFF with Even Parity (Time: 5104403000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xff, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #5] 8O1: Receive 0x77 with Odd Parity (Time: 6562797000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x77, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #6] 8O1: Receive 0x00 with Odd Parity (Time: 7812843000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #7] 8N2: Receive 0xC3 with 2 Stop Bits (Time: 9271237000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xc3, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #8] 8E2: Receive 0x55 @ 19200 Baud (Time: 10104617000 ns | Baud: 19200)
+  >>> [PASS] All checks matched: rx_data=0x55, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 2: DATA LENGTHS & ZERO-MASKING (5, 6, 7 BITS)
+======================================================================
+----------------------------------------------------------------------
+[TC #9] 7N1: Zero-masking bit 7 (Send 0xFF -> Exp 0x7F) (Time: 11302583000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x7f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #10] 6E1: Zero-masking bits 7:6 (Send 0xFF -> Exp 0x3F) (Time: 12552643000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x3f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #11] 5O1: Zero-masking bits 7:5 (Send 0xFF -> Exp 0x1F) (Time: 13698537000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x1f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 3: ERROR INJECTION (PARITY & FRAMING ERRORS)
+======================================================================
+----------------------------------------------------------------------
+[TC #12] 8E1: Injected Even Parity Error (Time: 15156917000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xa5, done=1, rts_n=1, par_err=1, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #13] 8O1: Injected Odd Parity Error (Time: 16615297000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x5a, done=1, rts_n=1, par_err=1, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #14] 8N1: Injected Framing Error (Stop bit = 0) (Time: 17969510000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x42, done=1, rts_n=1, par_err=0, frm_err=1, ovr=0
+----------------------------------------------------------------------
+[TC #15] 8N2: Framing Error on Stop Bit 1 (Time: 19427897000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x11, done=1, rts_n=1, par_err=0, frm_err=1, ovr=0
+----------------------------------------------------------------------
+[TC #16] 8N2: Framing Error on Stop Bit 2 (Time: 20677943000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x22, done=1, rts_n=1, par_err=0, frm_err=1, ovr=0
+----------------------------------------------------------------------
+[TC #17] 8E1: Combined Parity Error & Framing Error (Time: 22136337000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xee, done=1, rts_n=1, par_err=1, frm_err=1, ovr=0
+----------------------------------------------------------------------
+[TC #18] Recovery: Valid frame received cleanly after errors (Time: 23386383000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x69, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 4: OVERRUN PROTECTION (BUFFER RETENTION)
+======================================================================
+----------------------------------------------------------------------
+[TC #19] Overrun Step 1: 1st frame 0x12 received, rx_done=1 (Time: 24740610000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x12, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #20] Overrun Step 2: 2nd frame dropped, overrun=1, data kept 0x12 (Time: 25886443000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x12, done=1, rts_n=1, par_err=0, frm_err=0, ovr=1
+  >>> [PASS] Software read cleared rx_done, overrun, and deasserted rts_n.
+----------------------------------------------------------------------
+[TC #21] Overrun Step 3: Normal reception restored with 0x56 (Time: 27032337000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x56, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 5: HARDWARE FLOW CONTROL (rts_n) & rx_dis
+======================================================================
+  >>> [PASS] rts_n asserted (1) when rx_dis = 1
+----------------------------------------------------------------------
+[TC #22] rx_dis=1: Frame 0xAA ignored, no rx_done, no rx_busy (Time: 29532383000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x56, done=0, rts_n=1, par_err=0, frm_err=0, ovr=0
+  >>> [PASS] rts_n returned to 0 when rx_dis = 0
+----------------------------------------------------------------------
+[TC #23] rx_dis=0: Normal reception restored for 0xBB (Time: 30990717000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xbb, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 6: START BIT GLITCH / NOISE REJECTION
+======================================================================
+----------------------------------------------------------------------
+[TC #24] Glitch Rejection: 60ns noise pulse suppressed, no frame (Time: 32345010000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xbb, done=0, rts_n=0, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #25] Post-Glitch: Valid frame 0xD4 received successfully (Time: 33490843000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xd4, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 7: BAUD RATE TOLERANCE (+/- 2.0% DEVIATION)
+======================================================================
+----------------------------------------------------------------------
+[TC #26] Baud Tolerance: +2.0% Fast Transmitter (8E1) (Time: 34926769000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x89, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #27] Baud Tolerance: -2.0% Slow Transmitter (8E1) (Time: 36200208000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0x98, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #28] Baud Tolerance: +2.0% Fast Transmitter (8O2, 2 Stop) (Time: 37738254000 ns | Baud: 9600)
+  >>> [PASS] All checks matched: rx_data=0xfe, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 8: MULTI-BAUD RATE COVERAGE (2400, 4800, 19200)
+======================================================================
+----------------------------------------------------------------------
+[TC #29] Multi-Baud: 19200 Baud (8N1, 0x55) (Time: 38467470000 ns | Baud: 19200)
+  >>> [PASS] All checks matched: rx_data=0x55, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #30] Multi-Baud: 4800 Baud (8N1, 0xAA) (Time: 41019610000 ns | Baud: 4800)
+  >>> [PASS] All checks matched: rx_data=0xaa, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 9: HIGH-SPEED BAUDRATES (115200 BẮT BUỘC & 230400–921600)
+======================================================================
+
+--- [BAUD 115,200] D = 27 + 2/16 = 27.125 (Error = +0.006%) ---
+----------------------------------------------------------------------
+[TC #31] 115200 Baud: 8N1 standard receive (0xA5) (Time: 41332157000 ns | Baud: 115200)
+  >>> [PASS] All checks matched: rx_data=0xa5, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #32] 115200 Baud: 8E1 Even Parity receive (0x5A) (Time: 41453737000 ns | Baud: 115200)
+  >>> [PASS] All checks matched: rx_data=0x5a, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #33] 115200 Baud: Parity Error Detection (parity_err=1) (Time: 41557956000 ns | Baud: 115200)
+  >>> [PASS] All checks matched: rx_data=0x5a, done=1, rts_n=1, par_err=1, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #34] 115200 Baud: +2.0% Baud Tolerance verification (Time: 41660304000 ns | Baud: 115200)
+  >>> [PASS] All checks matched: rx_data=0x3c, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+--- [BAUD 230,400] D = 13 + 9/16 = 13.5625 (Error = +0.006%) ---
+----------------------------------------------------------------------
+[TC #35] 230400 Baud: 8N1 standard receive (0x33) (Time: 41721113000 ns | Baud: 230400)
+  >>> [PASS] All checks matched: rx_data=0x33, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #36] 230400 Baud: 8O1 Odd Parity receive (0xCC) (Time: 41781934000 ns | Baud: 230400)
+  >>> [PASS] All checks matched: rx_data=0xcc, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+--- [BAUD 460,800] D = 6 + 13/16 = 6.8125 (Error = -0.452%) ---
+----------------------------------------------------------------------
+[TC #37] 460800 Baud: 8N1 standard receive (0x7E) (Time: 41812372000 ns | Baud: 460800)
+  >>> [PASS] All checks matched: rx_data=0x7e, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+--- [BAUD 921,600] D = 3 + 6/16 = 3.375 (Error = +0.469%) ---
+----------------------------------------------------------------------
+[TC #38] 921600 Baud (Max Spec): 8N1 receive (0x69) (Time: 41827611000 ns | Baud: 921600)
+  >>> [PASS] All checks matched: rx_data=0x69, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #39] 921600 Baud (Max Spec): 8E2 2 Stop Bits (0x96) (Time: 41843941000 ns | Baud: 921600)
+  >>> [PASS] All checks matched: rx_data=0x96, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #40] 921600 Baud: -2.0% Baud Tolerance verification (Time: 41858357000 ns | Baud: 921600)
+  >>> [PASS] All checks matched: rx_data=0x96, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+>>> TEST GROUP 10: ALL 24 UART FORMATS AND DATA BOUNDARY PATTERNS
+======================================================================
+----------------------------------------------------------------------
+[TC #41] 24-format matrix: no parity boundary pattern (Time: 42015740000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #42] 24-format matrix: no parity boundary pattern (Time: 42154678000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x1f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #43] 24-format matrix: no parity boundary pattern (Time: 42293618000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #44] 24-format matrix: no parity boundary pattern (Time: 42432558000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #45] 24-format matrix: no parity boundary pattern (Time: 42623581000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #46] 24-format matrix: no parity boundary pattern (Time: 42779879000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x1f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #47] 24-format matrix: no parity boundary pattern (Time: 42936179000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #48] 24-format matrix: no parity boundary pattern (Time: 43092479000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #49] 24-format matrix: even parity boundary pattern (Time: 43283501000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #50] 24-format matrix: even parity boundary pattern (Time: 43439799000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x1f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #51] 24-format matrix: even parity boundary pattern (Time: 43596099000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #52] 24-format matrix: even parity boundary pattern (Time: 43752399000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #53] 24-format matrix: even parity boundary pattern (Time: 43960782000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #54] 24-format matrix: even parity boundary pattern (Time: 44134440000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x1f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #55] 24-format matrix: even parity boundary pattern (Time: 44308100000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #56] 24-format matrix: even parity boundary pattern (Time: 44481760000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #57] 24-format matrix: odd parity boundary pattern (Time: 44672781000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #58] 24-format matrix: odd parity boundary pattern (Time: 44829079000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x1f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #59] 24-format matrix: odd parity boundary pattern (Time: 44985379000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #60] 24-format matrix: odd parity boundary pattern (Time: 45141679000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #61] 24-format matrix: odd parity boundary pattern (Time: 45350062000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #62] 24-format matrix: odd parity boundary pattern (Time: 45523720000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x1f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #63] 24-format matrix: odd parity boundary pattern (Time: 45697380000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #64] 24-format matrix: odd parity boundary pattern (Time: 45871040000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #65] 24-format matrix: no parity boundary pattern (Time: 46062061000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #66] 24-format matrix: no parity boundary pattern (Time: 46218359000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x3f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #67] 24-format matrix: no parity boundary pattern (Time: 46374659000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #68] 24-format matrix: no parity boundary pattern (Time: 46530959000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #69] 24-format matrix: no parity boundary pattern (Time: 46739342000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #70] 24-format matrix: no parity boundary pattern (Time: 46913000000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x3f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #71] 24-format matrix: no parity boundary pattern (Time: 47086660000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #72] 24-format matrix: no parity boundary pattern (Time: 47260320000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #73] 24-format matrix: even parity boundary pattern (Time: 47468702000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #74] 24-format matrix: even parity boundary pattern (Time: 47642360000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x3f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #75] 24-format matrix: even parity boundary pattern (Time: 47816020000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #76] 24-format matrix: even parity boundary pattern (Time: 47989680000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #77] 24-format matrix: even parity boundary pattern (Time: 48215423000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #78] 24-format matrix: even parity boundary pattern (Time: 48406441000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x3f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #79] 24-format matrix: even parity boundary pattern (Time: 48597461000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #80] 24-format matrix: even parity boundary pattern (Time: 48788481000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #81] 24-format matrix: odd parity boundary pattern (Time: 48996862000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #82] 24-format matrix: odd parity boundary pattern (Time: 49170520000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x3f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #83] 24-format matrix: odd parity boundary pattern (Time: 49344180000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #84] 24-format matrix: odd parity boundary pattern (Time: 49517840000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #85] 24-format matrix: odd parity boundary pattern (Time: 49743583000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #86] 24-format matrix: odd parity boundary pattern (Time: 49934601000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x3f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #87] 24-format matrix: odd parity boundary pattern (Time: 50125621000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #88] 24-format matrix: odd parity boundary pattern (Time: 50316641000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #89] 24-format matrix: no parity boundary pattern (Time: 50525022000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #90] 24-format matrix: no parity boundary pattern (Time: 50698680000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x7f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #91] 24-format matrix: no parity boundary pattern (Time: 50872340000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #92] 24-format matrix: no parity boundary pattern (Time: 51046000000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #93] 24-format matrix: no parity boundary pattern (Time: 51271743000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #94] 24-format matrix: no parity boundary pattern (Time: 51462761000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x7f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #95] 24-format matrix: no parity boundary pattern (Time: 51653781000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #96] 24-format matrix: no parity boundary pattern (Time: 51844801000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #97] 24-format matrix: even parity boundary pattern (Time: 52070543000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #98] 24-format matrix: even parity boundary pattern (Time: 52261561000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x7f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #99] 24-format matrix: even parity boundary pattern (Time: 52452581000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #100] 24-format matrix: even parity boundary pattern (Time: 52643601000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #101] 24-format matrix: even parity boundary pattern (Time: 52886704000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #102] 24-format matrix: even parity boundary pattern (Time: 53095082000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x7f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #103] 24-format matrix: even parity boundary pattern (Time: 53303462000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #104] 24-format matrix: even parity boundary pattern (Time: 53511842000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #105] 24-format matrix: odd parity boundary pattern (Time: 53737583000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #106] 24-format matrix: odd parity boundary pattern (Time: 53928601000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x7f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #107] 24-format matrix: odd parity boundary pattern (Time: 54119621000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #108] 24-format matrix: odd parity boundary pattern (Time: 54310641000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #109] 24-format matrix: odd parity boundary pattern (Time: 54553744000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #110] 24-format matrix: odd parity boundary pattern (Time: 54762122000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x7f, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #111] 24-format matrix: odd parity boundary pattern (Time: 54970502000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #112] 24-format matrix: odd parity boundary pattern (Time: 55178882000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #113] 24-format matrix: no parity boundary pattern (Time: 55404623000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #114] 24-format matrix: no parity boundary pattern (Time: 55595641000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0xff, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #115] 24-format matrix: no parity boundary pattern (Time: 55786661000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #116] 24-format matrix: no parity boundary pattern (Time: 55977681000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x80, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #117] 24-format matrix: no parity boundary pattern (Time: 56220784000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #118] 24-format matrix: no parity boundary pattern (Time: 56429162000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0xff, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #119] 24-format matrix: no parity boundary pattern (Time: 56637542000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #120] 24-format matrix: no parity boundary pattern (Time: 56845922000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x80, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #121] 24-format matrix: even parity boundary pattern (Time: 57089024000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #122] 24-format matrix: even parity boundary pattern (Time: 57297402000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0xff, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #123] 24-format matrix: even parity boundary pattern (Time: 57505782000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #124] 24-format matrix: even parity boundary pattern (Time: 57714162000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x80, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #125] 24-format matrix: even parity boundary pattern (Time: 57974626000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #126] 24-format matrix: even parity boundary pattern (Time: 58200363000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0xff, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #127] 24-format matrix: even parity boundary pattern (Time: 58426103000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #128] 24-format matrix: even parity boundary pattern (Time: 58651843000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x80, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #129] 24-format matrix: odd parity boundary pattern (Time: 58894944000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #130] 24-format matrix: odd parity boundary pattern (Time: 59103322000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0xff, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #131] 24-format matrix: odd parity boundary pattern (Time: 59311702000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #132] 24-format matrix: odd parity boundary pattern (Time: 59520082000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x80, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #133] 24-format matrix: odd parity boundary pattern (Time: 59780546000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x00, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #134] 24-format matrix: odd parity boundary pattern (Time: 60006283000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0xff, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #135] 24-format matrix: odd parity boundary pattern (Time: 60232023000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x01, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+----------------------------------------------------------------------
+[TC #136] 24-format matrix: odd parity boundary pattern (Time: 60457763000 ns | Baud: 57600)
+  >>> [PASS] All checks matched: rx_data=0x80, done=1, rts_n=1, par_err=0, frm_err=0, ovr=0
+
+======================================================================
+                     FINAL VERIFICATION SUMMARY                       
+======================================================================
+  TOTAL TESTCASES RUN : 136
+  PASSED TESTCASES    : 139
+  FAILED TESTCASES    : 0
+======================================================================
+  *** VERDICT: 100% PASS! RTL FULLY MEETS SPECIFICATION 1.1! ***
+======================================================================
+
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tb/tb_rx_uart.v:773: $finish called at 60561975556 (1ps)

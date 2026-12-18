@@ -1,0 +1,12 @@
+stage,step_dir,area_um2,util_pct,cells,setup_ws,hold_ws
+1. Floorplan (Post-Synth),13-openroad-floorplan,8222.89,0.498559,712,23.043674287644805,-0.12884094156241024
+2. Tap & Endcap,19-openroad-tapendcapinsertion,8504.41,0.515627,937,23.043674287644805,-0.12884094156241024
+3. Global Place,28-openroad-globalplacement,8504.41,0.515627,937,23.043674287644805,-0.12884094156241024
+4. 2-opt TSP Scan Stitch,29-odb-stitchscanchain,8504.41,0.515627,937,23.043674287644805,-0.12884094156241024
+5. Pre-CTS Design Repair,33-openroad-repairdesignpostgpl,9193.82,0.557427,1077,23.2814,-1.16728
+6. Detailed Placement,35-openroad-detailedplacement,9193.82,0.557427,1077,23.2814,-1.16728
+7. CTS (openroad-cts),36-openroad-cts,9605.46,0.582385,1142,23.2814,-1.16728
+8. Post-CTS Timing Opt,38-openroad-resizertimingpostcts,9665.52,0.586026,1148,23.1684,-0.785732
+9. Post-GRT Design Repair,42-openroad-repairdesignpostgrt,9965.81,0.604233,1199,23.1652,0.235827
+10. Post-GRT Timing Opt,45-openroad-resizertimingpostgrt,9968.31,0.604385,1200,23.1652,0.235827
+11. Final Signoff STA (RCX 9 PVT),58-openroad-stapostpnr,9968.31,0.604385,1200,22.42453397554556,0.12588824783376054

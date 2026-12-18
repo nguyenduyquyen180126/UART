@@ -1,0 +1,1684 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69 (git sha1 9f75ca1f9834a39a863915b5dae0c7b1e33533bc, Release, Clang /nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+
+-- Running command `
+  read_verilog /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_uart.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/top_uart.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tt_um_hust_apb_uart.v;
+  synth -top tt_um_hust_apb_uart -flatten;
+  check -assert;
+  dfflibmap -liberty /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use sky130_fd_sc_hd__dfrbp* -dont_use sky130_fd_sc_hd__dfsbp* -dont_use sky130_fd_sc_hd__dfxbp* -dont_use sky130_fd_sc_hd__edfxbp*;
+  abc -liberty /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use *lpflow*;
+  hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO;
+  splitnets;
+  opt_clean -purge;
+  insbuf -buf sky130_fd_sc_hd__buf_1 A X;
+  stat -liberty /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib;
+  write_verilog -noattr -noexpr -nohex -nodec -defparam /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g4_synth_gls/tt_um_pre_scan_sky130.v
+' --
+
+1. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v' to AST representation.
+Generating RTLIL representation for module `\apb_regs'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_uart.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_uart.v' to AST representation.
+Generating RTLIL representation for module `\apb_uart'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v' to AST representation.
+Generating RTLIL representation for module `\bit_cnt'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v' to AST representation.
+Generating RTLIL representation for module `\rx_baud_gen'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v' to AST representation.
+Generating RTLIL representation for module `\rx_controller'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v' to AST representation.
+Generating RTLIL representation for module `\rx_uart'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v' to AST representation.
+Generating RTLIL representation for module `\tick_cnt'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v' to AST representation.
+Generating RTLIL representation for module `\tx_baud_gen'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v' to AST representation.
+Generating RTLIL representation for module `\tx_bit_cnt'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v' to AST representation.
+Generating RTLIL representation for module `\tx_controller'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v' to AST representation.
+Generating RTLIL representation for module `\tx_tick_cnt'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v' to AST representation.
+Generating RTLIL representation for module `\tx_uart'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v' to AST representation.
+Generating RTLIL representation for module `\spi2apb_apb_master'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/top_uart.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/top_uart.v' to AST representation.
+Generating RTLIL representation for module `\top_uart'.
+Generating RTLIL representation for module `\spi2apb'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tt_um_hust_apb_uart.v
+Parsing Verilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tt_um_hust_apb_uart.v' to AST representation.
+Generating RTLIL representation for module `\tt_um_hust_apb_uart'.
+Successfully finished Verilog frontend.
+
+16. Executing SYNTH pass.
+
+16.1. Executing HIERARCHY pass (managing design hierarchy).
+
+16.1.1. Analyzing design hierarchy..
+Top module:  \tt_um_hust_apb_uart
+Used module:     \top_uart
+Used module:         \apb_uart
+Used module:             \rx_uart
+Used module:                 \tick_cnt
+Used module:                 \bit_cnt
+Used module:                 \rx_controller
+Used module:                 \rx_baud_gen
+Used module:             \tx_uart
+Used module:                 \tx_bit_cnt
+Used module:                 \tx_tick_cnt
+Used module:                 \tx_baud_gen
+Used module:                 \tx_controller
+Used module:             \apb_regs
+Used module:         \spi2apb_apb_master
+Parameter \CLK_FREQ = 50000000
+
+16.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\apb_uart'.
+Parameter \CLK_FREQ = 50000000
+Generating RTLIL representation for module `$paramod\apb_uart\CLK_FREQ=s32'00000010111110101111000010000000'.
+Parameter \CLK_FREQ = 25000000
+
+16.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\top_uart'.
+Parameter \CLK_FREQ = 25000000
+Generating RTLIL representation for module `$paramod\top_uart\CLK_FREQ=s32'00000001011111010111100001000000'.
+
+16.1.4. Analyzing design hierarchy..
+Top module:  \tt_um_hust_apb_uart
+Used module:     $paramod\top_uart\CLK_FREQ=s32'00000001011111010111100001000000
+Used module:         \apb_uart
+Used module:             \rx_uart
+Used module:                 \tick_cnt
+Used module:                 \bit_cnt
+Used module:                 \rx_controller
+Used module:                 \rx_baud_gen
+Used module:             \tx_uart
+Used module:                 \tx_bit_cnt
+Used module:                 \tx_tick_cnt
+Used module:                 \tx_baud_gen
+Used module:                 \tx_controller
+Used module:             \apb_regs
+Used module:         \spi2apb_apb_master
+Parameter \CLK_FREQ = 25000000
+
+16.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\apb_uart'.
+Parameter \CLK_FREQ = 25000000
+Generating RTLIL representation for module `$paramod\apb_uart\CLK_FREQ=s32'00000001011111010111100001000000'.
+
+16.1.6. Analyzing design hierarchy..
+Top module:  \tt_um_hust_apb_uart
+Used module:     $paramod\top_uart\CLK_FREQ=s32'00000001011111010111100001000000
+Used module:         $paramod\apb_uart\CLK_FREQ=s32'00000001011111010111100001000000
+Used module:             \rx_uart
+Used module:                 \tick_cnt
+Used module:                 \bit_cnt
+Used module:                 \rx_controller
+Used module:                 \rx_baud_gen
+Used module:             \tx_uart
+Used module:                 \tx_bit_cnt
+Used module:                 \tx_tick_cnt
+Used module:                 \tx_baud_gen
+Used module:                 \tx_controller
+Used module:             \apb_regs
+Used module:         \spi2apb_apb_master
+
+16.1.7. Analyzing design hierarchy..
+Top module:  \tt_um_hust_apb_uart
+Used module:     $paramod\top_uart\CLK_FREQ=s32'00000001011111010111100001000000
+Used module:         $paramod\apb_uart\CLK_FREQ=s32'00000001011111010111100001000000
+Used module:             \rx_uart
+Used module:                 \tick_cnt
+Used module:                 \bit_cnt
+Used module:                 \rx_controller
+Used module:                 \rx_baud_gen
+Used module:             \tx_uart
+Used module:                 \tx_bit_cnt
+Used module:                 \tx_tick_cnt
+Used module:                 \tx_baud_gen
+Used module:                 \tx_controller
+Used module:             \apb_regs
+Used module:         \spi2apb_apb_master
+Removing unused module `$paramod\apb_uart\CLK_FREQ=s32'00000010111110101111000010000000'.
+Removing unused module `\spi2apb'.
+Removing unused module `\top_uart'.
+Removing unused module `\apb_uart'.
+Removed 4 unused modules.
+
+16.2. Executing PROC pass (convert processes to netlists).
+
+16.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+16.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:128$294 in module spi2apb_apb_master.
+Marked 3 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275 in module spi2apb_apb_master.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:33$242 in module spi2apb_apb_master.
+Removed 1 dead cases from process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:110$241 in module tx_uart.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:110$241 in module tx_uart.
+Marked 2 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:38$228 in module tx_uart.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:17$223 in module tx_tick_cnt.
+Marked 8 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:45$190 in module tx_controller.
+Marked 2 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:35$188 in module tx_controller.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:12$186 in module tx_bit_cnt.
+Marked 2 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:25$183 in module tx_baud_gen.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:11$177 in module tick_cnt.
+Marked 4 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173 in module rx_uart.
+Marked 2 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:139$154 in module rx_uart.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:74$149 in module rx_uart.
+Marked 2 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:48$137 in module rx_uart.
+Marked 7 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:70$129 in module rx_controller.
+Marked 2 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:54$125 in module rx_controller.
+Marked 2 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:21$91 in module rx_baud_gen.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:16$85 in module bit_cnt.
+Marked 2 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82 in module apb_regs.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:128$38 in module apb_regs.
+Marked 1 switch rules as full_case in process $proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:109$30 in module apb_regs.
+Removed a total of 1 dead cases.
+
+16.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 14 redundant assignments.
+Promoted 8 assignments to connections.
+
+16.2.4. Executing PROC_INIT pass (extract init attributes).
+
+16.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \presetn in `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:128$294'.
+Found async reset \presetn in `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:33$242'.
+Found async reset \rst_n in `\tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:38$228'.
+Found async reset \rst_n in `\tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:35$188'.
+Found async reset \rst_n in `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+Found async reset \rst_n in `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:74$149'.
+Found async reset \rst_n in `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:48$137'.
+Found async reset \rst_n in `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:54$125'.
+Found async reset \presetn in `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+
+16.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~67 debug messages>
+
+16.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:128$294'.
+     1/2: $0\apb_state[1:0]
+     2/2: $0\miso_out[0:0]
+Creating decoders for process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+     1/6: $0\pslverr_reg[0:0]
+     2/6: $0\cmd_err_reg[0:0]
+     3/6: $0\addr_reg[3:0]
+     4/6: $0\rw_reg[0:0]
+     5/6: $0\data_sr[15:0]
+     6/6: $0\bit_cnt[5:0]
+Creating decoders for process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:33$242'.
+     1/3: $0\mosi_pipe[1:0]
+     2/3: $0\cs_n_pipe[2:0]
+     3/3: $0\clk_pipe[2:0]
+Creating decoders for process `\tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:110$241'.
+     1/1: $1\tx[0:0]
+Creating decoders for process `\tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:38$228'.
+     1/2: $0\cts_n_sync2[0:0]
+     2/2: $0\cts_n_sync1[0:0]
+Creating decoders for process `\tx_tick_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:17$223'.
+     1/1: $0\cnt[3:0]
+Creating decoders for process `\tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:45$190'.
+     1/8: $8\next_state[2:0]
+     2/8: $7\next_state[2:0]
+     3/8: $6\next_state[2:0]
+     4/8: $5\next_state[2:0]
+     5/8: $4\next_state[2:0]
+     6/8: $3\next_state[2:0]
+     7/8: $2\next_state[2:0]
+     8/8: $1\next_state[2:0]
+Creating decoders for process `\tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:35$188'.
+     1/1: $0\state[2:0]
+Creating decoders for process `\tx_bit_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:12$186'.
+     1/1: $0\cnt[2:0]
+Creating decoders for process `\tx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:25$183'.
+     1/3: $0\carry_q[0:0]
+     2/3: $0\acc_q[3:0]
+     3/3: $0\cnt[11:0]
+Creating decoders for process `\tick_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:11$177'.
+     1/1: $0\tick_cnt[3:0]
+Creating decoders for process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+     1/5: $0\overrun[0:0]
+     2/5: $0\frame_err[0:0]
+     3/5: $0\parity_err[0:0]
+     4/5: $0\rx_done[0:0]
+     5/5: $0\rx_data[7:0]
+Creating decoders for process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:139$154'.
+     1/6: $2$lookahead\rx_shift$153[7:0]$161
+     2/6: $2$bitselwrite$pos$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$135[2:0]$160
+     3/6: $1$lookahead\rx_shift$153[7:0]$158 [7:5]
+     4/6: $1$lookahead\rx_shift$153[7:0]$158 [4:0]
+     5/6: $1$bitselwrite$pos$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$135[2:0]$157
+     6/6: $0\rx_par_acc[0:0]
+Creating decoders for process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:74$149'.
+     1/1: $0\rts_n_q[0:0]
+Creating decoders for process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:48$137'.
+     1/3: $0\rx_sync2[0:0]
+     2/3: $0\rx_sync1[0:0]
+     3/3: $0\rx_armed[0:0]
+Creating decoders for process `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:70$129'.
+     1/7: $7\next_state[2:0]
+     2/7: $6\next_state[2:0]
+     3/7: $5\next_state[2:0]
+     4/7: $4\next_state[2:0]
+     5/7: $3\next_state[2:0]
+     6/7: $2\next_state[2:0]
+     7/7: $1\next_state[2:0]
+Creating decoders for process `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:64$127'.
+     1/1: $0\frame_error_latched[0:0]
+Creating decoders for process `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:54$125'.
+     1/1: $0\state[2:0]
+Creating decoders for process `\rx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:21$91'.
+     1/3: $0\carry_q[0:0]
+     2/3: $0\acc_q[3:0]
+     3/3: $0\cnt[11:0]
+Creating decoders for process `\bit_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:16$85'.
+     1/1: $0\bit_cnt[2:0]
+Creating decoders for process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+     1/7: $0\baud[15:0] [15:8]
+     2/7: $0\baud[15:0] [7:0]
+     3/7: $0\soft_rst_reg[0:0]
+     4/7: $0\ier[2:0]
+     5/7: $0\start_reg[0:0]
+     6/7: $0\cfg[6:0]
+     7/7: $0\tx_data_reg[7:0]
+Creating decoders for process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:128$38'.
+     1/1: $1\wr_reg_err[0:0]
+Creating decoders for process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:109$30'.
+     1/1: $1\prdata_b0[7:0]
+
+16.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\tx_uart.\tx' from process `\tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:110$241'.
+No latch inferred for signal `\tx_controller.\next_state' from process `\tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:45$190'.
+No latch inferred for signal `\rx_controller.\next_state' from process `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:70$129'.
+No latch inferred for signal `\apb_regs.\wr_reg_err' from process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:128$38'.
+No latch inferred for signal `\apb_regs.\prdata_b0' from process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:109$30'.
+
+16.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\spi2apb_apb_master.\miso_out' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:128$294'.
+  created $adff cell `$procdff$710' with positive edge clock and positive level reset.
+Creating register for signal `\spi2apb_apb_master.\apb_state' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:128$294'.
+  created $adff cell `$procdff$715' with positive edge clock and positive level reset.
+Creating register for signal `\spi2apb_apb_master.\bit_cnt' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+  created $dff cell `$procdff$716' with positive edge clock.
+Creating register for signal `\spi2apb_apb_master.\data_sr' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+  created $dff cell `$procdff$717' with positive edge clock.
+Creating register for signal `\spi2apb_apb_master.\rw_reg' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+  created $dff cell `$procdff$718' with positive edge clock.
+Creating register for signal `\spi2apb_apb_master.\addr_reg' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+  created $dff cell `$procdff$719' with positive edge clock.
+Creating register for signal `\spi2apb_apb_master.\cmd_err_reg' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+  created $dff cell `$procdff$720' with positive edge clock.
+Creating register for signal `\spi2apb_apb_master.\pslverr_reg' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+  created $dff cell `$procdff$721' with positive edge clock.
+Creating register for signal `\spi2apb_apb_master.\clk_pipe' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:33$242'.
+  created $adff cell `$procdff$726' with positive edge clock and positive level reset.
+Creating register for signal `\spi2apb_apb_master.\cs_n_pipe' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:33$242'.
+  created $adff cell `$procdff$731' with positive edge clock and positive level reset.
+Creating register for signal `\spi2apb_apb_master.\mosi_pipe' using process `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:33$242'.
+  created $adff cell `$procdff$736' with positive edge clock and positive level reset.
+Creating register for signal `\tx_uart.\cts_n_sync1' using process `\tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:38$228'.
+  created $adff cell `$procdff$741' with positive edge clock and positive level reset.
+Creating register for signal `\tx_uart.\cts_n_sync2' using process `\tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:38$228'.
+  created $adff cell `$procdff$746' with positive edge clock and positive level reset.
+Creating register for signal `\tx_tick_cnt.\cnt' using process `\tx_tick_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:17$223'.
+  created $dff cell `$procdff$747' with positive edge clock.
+Creating register for signal `\tx_controller.\state' using process `\tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:35$188'.
+  created $adff cell `$procdff$752' with positive edge clock and positive level reset.
+Creating register for signal `\tx_bit_cnt.\cnt' using process `\tx_bit_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:12$186'.
+  created $dff cell `$procdff$753' with positive edge clock.
+Creating register for signal `\tx_baud_gen.\cnt' using process `\tx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:25$183'.
+  created $dff cell `$procdff$754' with positive edge clock.
+Creating register for signal `\tx_baud_gen.\acc_q' using process `\tx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:25$183'.
+  created $dff cell `$procdff$755' with positive edge clock.
+Creating register for signal `\tx_baud_gen.\carry_q' using process `\tx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:25$183'.
+  created $dff cell `$procdff$756' with positive edge clock.
+Creating register for signal `\tick_cnt.\tick_cnt' using process `\tick_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:11$177'.
+  created $dff cell `$procdff$757' with positive edge clock.
+Creating register for signal `\rx_uart.\rx_data' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+  created $adff cell `$procdff$762' with positive edge clock and positive level reset.
+Creating register for signal `\rx_uart.\rx_done' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+  created $adff cell `$procdff$767' with positive edge clock and positive level reset.
+Creating register for signal `\rx_uart.\parity_err' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+  created $adff cell `$procdff$772' with positive edge clock and positive level reset.
+Creating register for signal `\rx_uart.\frame_err' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+  created $adff cell `$procdff$777' with positive edge clock and positive level reset.
+Creating register for signal `\rx_uart.\overrun' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+  created $adff cell `$procdff$782' with positive edge clock and positive level reset.
+Creating register for signal `\rx_uart.\rx_shift' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:139$154'.
+  created $dff cell `$procdff$783' with positive edge clock.
+Creating register for signal `\rx_uart.\rx_par_acc' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:139$154'.
+  created $dff cell `$procdff$784' with positive edge clock.
+Creating register for signal `\rx_uart.$bitselwrite$pos$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$135' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:139$154'.
+  created $dff cell `$procdff$785' with positive edge clock.
+Creating register for signal `\rx_uart.$lookahead\rx_shift$153' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:139$154'.
+  created $dff cell `$procdff$786' with positive edge clock.
+Creating register for signal `\rx_uart.\rts_n_q' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:74$149'.
+  created $adff cell `$procdff$791' with positive edge clock and positive level reset.
+Creating register for signal `\rx_uart.\rx_sync1' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:48$137'.
+  created $adff cell `$procdff$796' with positive edge clock and positive level reset.
+Creating register for signal `\rx_uart.\rx_sync2' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:48$137'.
+  created $adff cell `$procdff$801' with positive edge clock and positive level reset.
+Creating register for signal `\rx_uart.\rx_armed' using process `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:48$137'.
+  created $adff cell `$procdff$806' with positive edge clock and positive level reset.
+Creating register for signal `\rx_controller.\frame_error_latched' using process `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:64$127'.
+  created $dff cell `$procdff$807' with positive edge clock.
+Creating register for signal `\rx_controller.\state' using process `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:54$125'.
+  created $adff cell `$procdff$812' with positive edge clock and positive level reset.
+Creating register for signal `\rx_baud_gen.\cnt' using process `\rx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:21$91'.
+  created $dff cell `$procdff$813' with positive edge clock.
+Creating register for signal `\rx_baud_gen.\acc_q' using process `\rx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:21$91'.
+  created $dff cell `$procdff$814' with positive edge clock.
+Creating register for signal `\rx_baud_gen.\carry_q' using process `\rx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:21$91'.
+  created $dff cell `$procdff$815' with positive edge clock.
+Creating register for signal `\bit_cnt.\bit_cnt' using process `\bit_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:16$85'.
+  created $dff cell `$procdff$816' with positive edge clock.
+Creating register for signal `\apb_regs.\tx_data_reg' using process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+  created $adff cell `$procdff$821' with positive edge clock and positive level reset.
+Creating register for signal `\apb_regs.\cfg' using process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+  created $adff cell `$procdff$826' with positive edge clock and positive level reset.
+Creating register for signal `\apb_regs.\start_reg' using process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+  created $adff cell `$procdff$831' with positive edge clock and positive level reset.
+Creating register for signal `\apb_regs.\soft_rst_reg' using process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+  created $adff cell `$procdff$836' with positive edge clock and positive level reset.
+Creating register for signal `\apb_regs.\baud' using process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+  created $adff cell `$procdff$841' with positive edge clock and positive level reset.
+Creating register for signal `\apb_regs.\ier' using process `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+  created $adff cell `$procdff$846' with positive edge clock and positive level reset.
+
+16.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+16.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 8 empty switches in `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:128$294'.
+Removing empty process `spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:128$294'.
+Found and cleaned up 9 empty switches in `\spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+Removing empty process `spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:95$275'.
+Removing empty process `spi2apb_apb_master.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:33$242'.
+Found and cleaned up 1 empty switch in `\tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:110$241'.
+Removing empty process `tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:110$241'.
+Found and cleaned up 1 empty switch in `\tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:38$228'.
+Removing empty process `tx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v:38$228'.
+Found and cleaned up 2 empty switches in `\tx_tick_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:17$223'.
+Removing empty process `tx_tick_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:17$223'.
+Found and cleaned up 8 empty switches in `\tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:45$190'.
+Removing empty process `tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:45$190'.
+Found and cleaned up 1 empty switch in `\tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:35$188'.
+Removing empty process `tx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:35$188'.
+Found and cleaned up 2 empty switches in `\tx_bit_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:12$186'.
+Removing empty process `tx_bit_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:12$186'.
+Found and cleaned up 2 empty switches in `\tx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:25$183'.
+Removing empty process `tx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:25$183'.
+Found and cleaned up 2 empty switches in `\tick_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:11$177'.
+Removing empty process `tick_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:11$177'.
+Found and cleaned up 4 empty switches in `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+Removing empty process `rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:156$173'.
+Found and cleaned up 3 empty switches in `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:139$154'.
+Removing empty process `rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:139$154'.
+Removing empty process `rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:74$149'.
+Found and cleaned up 2 empty switches in `\rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:48$137'.
+Removing empty process `rx_uart.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:48$137'.
+Found and cleaned up 7 empty switches in `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:70$129'.
+Removing empty process `rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:70$129'.
+Found and cleaned up 1 empty switch in `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:64$127'.
+Removing empty process `rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:64$127'.
+Found and cleaned up 1 empty switch in `\rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:54$125'.
+Removing empty process `rx_controller.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:54$125'.
+Found and cleaned up 2 empty switches in `\rx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:21$91'.
+Removing empty process `rx_baud_gen.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:21$91'.
+Found and cleaned up 2 empty switches in `\bit_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:16$85'.
+Removing empty process `bit_cnt.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:16$85'.
+Found and cleaned up 7 empty switches in `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+Removing empty process `apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:158$82'.
+Found and cleaned up 1 empty switch in `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:128$38'.
+Removing empty process `apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:128$38'.
+Found and cleaned up 1 empty switch in `\apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:109$30'.
+Removing empty process `apb_regs.$proc$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:109$30'.
+Cleaned up 67 empty switches.
+
+16.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\top_uart\CLK_FREQ=s32'00000001011111010111100001000000.
+Optimizing module $paramod\apb_uart\CLK_FREQ=s32'00000001011111010111100001000000.
+Optimizing module spi2apb_apb_master.
+<suppressed ~15 debug messages>
+Optimizing module tx_uart.
+<suppressed ~5 debug messages>
+Optimizing module tx_tick_cnt.
+Optimizing module tx_controller.
+<suppressed ~8 debug messages>
+Optimizing module tx_bit_cnt.
+Optimizing module tx_baud_gen.
+Optimizing module tick_cnt.
+Optimizing module rx_uart.
+<suppressed ~18 debug messages>
+Optimizing module rx_controller.
+<suppressed ~7 debug messages>
+Optimizing module rx_baud_gen.
+Optimizing module bit_cnt.
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~1 debug messages>
+Optimizing module apb_regs.
+<suppressed ~16 debug messages>
+
+16.3. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\top_uart\CLK_FREQ=s32'00000001011111010111100001000000...
+Checking module $paramod\apb_uart\CLK_FREQ=s32'00000001011111010111100001000000...
+Checking module spi2apb_apb_master...
+Checking module tx_uart...
+Checking module tx_tick_cnt...
+Checking module tx_controller...
+Checking module tx_bit_cnt...
+Checking module tx_baud_gen...
+Checking module tick_cnt...
+Checking module rx_uart...
+Checking module rx_controller...
+Checking module rx_baud_gen...
+Checking module bit_cnt...
+Checking module tt_um_hust_apb_uart...
+Checking module apb_regs...
+Found and reported 0 problems.
+
+16.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\top_uart\CLK_FREQ=s32'00000001011111010111100001000000.
+Deleting now unused module $paramod\apb_uart\CLK_FREQ=s32'00000001011111010111100001000000.
+Deleting now unused module spi2apb_apb_master.
+Deleting now unused module tx_uart.
+Deleting now unused module tx_tick_cnt.
+Deleting now unused module tx_controller.
+Deleting now unused module tx_bit_cnt.
+Deleting now unused module tx_baud_gen.
+Deleting now unused module tick_cnt.
+Deleting now unused module rx_uart.
+Deleting now unused module rx_controller.
+Deleting now unused module rx_baud_gen.
+Deleting now unused module bit_cnt.
+Deleting now unused module apb_regs.
+<suppressed ~14 debug messages>
+
+16.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~6 debug messages>
+
+16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 54 unused cells and 352 unused wires.
+<suppressed ~64 debug messages>
+
+16.7. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_hust_apb_uart...
+Found and reported 0 problems.
+
+16.8. Executing OPT pass (performing simple optimizations).
+
+16.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 463 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 409 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 407 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+<suppressed ~168 debug messages>
+Removed a total of 56 cells.
+
+16.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procmux$548.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$624.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$613.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$603.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$594.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$586.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$579.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$449.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$437.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$426.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$416.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$407.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$399.
+    dead port 2/2 on $mux $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$392.
+Removed 14 multiplexer ports.
+<suppressed ~196 debug messages>
+
+16.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+    New ctrl vector for $pmux cell $flatten\uart_top.\u_spi_apb.$procmux$309: { $flatten\uart_top.\u_spi_apb.$procmux$311_CMP $flatten\uart_top.\u_spi_apb.$procmux$314_CMP }
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 1 changes.
+
+16.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 393 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 391 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+16.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 0 unused cells and 71 unused wires.
+<suppressed ~1 debug messages>
+
+16.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+16.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~181 debug messages>
+
+16.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 0 changes.
+
+16.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 391 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+16.9. Executing FSM pass (extract and optimize FSM).
+
+16.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking tt_um_hust_apb_uart.uart_top.u_spi_apb.apb_state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking tt_um_hust_apb_uart.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking tt_um_hust_apb_uart.uart_top.u_apb_uart.u_tx_uart.controller.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+16.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+16.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+16.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+16.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+16.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+16.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+16.10. Executing OPT pass (performing simple optimizations).
+
+16.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 391 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~181 debug messages>
+
+16.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 0 changes.
+
+16.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 391 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\uart_top.\u_spi_apb.$procdff$721 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_spi_apb.$procmux$329_Y, Q = \uart_top.u_spi_apb.pslverr_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$861 ($sdff) from module tt_um_hust_apb_uart (D = \uart_top.u_spi_apb.pslverr, Q = \uart_top.u_spi_apb.pslverr_reg).
+Adding SRST signal on $flatten\uart_top.\u_spi_apb.$procdff$720 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_spi_apb.$procmux$338_Y, Q = \uart_top.u_spi_apb.cmd_err_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$863 ($sdff) from module tt_um_hust_apb_uart (D = 1'1, Q = \uart_top.u_spi_apb.cmd_err_reg).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procdff$841 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_apb_regs.$0\baud[15:0] [7:0], Q = \uart_top.u_apb_uart.u_apb_regs.baud [7:0]).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procdff$841 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_apb_regs.$0\baud[15:0] [15:8], Q = \uart_top.u_apb_uart.u_apb_regs.baud [15:8]).
+Adding EN signal on $flatten\uart_top.\u_spi_apb.$procdff$719 ($dff) from module tt_um_hust_apb_uart (D = { \uart_top.u_spi_apb.data_sr [2:0] \uart_top.u_spi_apb.mosi_pipe [1] }, Q = \uart_top.u_spi_apb.addr_reg).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procdff$826 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_apb_regs.$0\cfg[6:0], Q = \uart_top.u_apb_uart.u_apb_regs.cfg).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procdff$846 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_apb_regs.$0\ier[2:0], Q = \uart_top.u_apb_uart.u_apb_regs.ier).
+Adding EN signal on $flatten\uart_top.\u_spi_apb.$procdff$718 ($dff) from module tt_um_hust_apb_uart (D = \uart_top.u_spi_apb.data_sr [6], Q = \uart_top.u_spi_apb.rw_reg).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procdff$821 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_apb_regs.$0\tx_data_reg[7:0], Q = \uart_top.u_apb_uart.u_apb_regs.tx_data_reg).
+Adding EN signal on $flatten\uart_top.\u_spi_apb.$procdff$717 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_spi_apb.$0\data_sr[15:0], Q = \uart_top.u_spi_apb.data_sr).
+Adding SRST signal on $flatten\uart_top.\u_spi_apb.$procdff$716 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_spi_apb.$procmux$367_Y, Q = \uart_top.u_spi_apb.bit_cnt, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$903 ($sdff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_spi_apb.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:112$289_Y, Q = \uart_top.u_spi_apb.bit_cnt).
+Adding EN signal on $flatten\uart_top.\u_spi_apb.$procdff$715 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_spi_apb.$0\apb_state[1:0], Q = \uart_top.u_spi_apb.apb_state).
+Adding SRST signal on $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_bit_cnt.$procdff$753 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_bit_cnt.$procmux$463_Y, Q = \uart_top.u_apb_uart.u_tx_uart.u_bit_cnt.cnt, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$908 ($sdff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_bit_cnt.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:16$187_Y, Q = \uart_top.u_apb_uart.u_tx_uart.u_bit_cnt.cnt).
+Adding SRST signal on $flatten\uart_top.\u_apb_uart.\u_tx_uart.\tick_cnt_ins.$procdff$747 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_tx_uart.\tick_cnt_ins.$procmux$383_Y, Q = \uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$910 ($sdff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_tx_uart.\tick_cnt_ins.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:21$224_Y, Q = \uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$procdff$755 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$0\acc_q[3:0], Q = \uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q).
+Adding SRST signal on $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$procdff$756 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$procmux$469_Y, Q = \uart_top.u_apb_uart.u_tx_uart.u_baud_gen.carry_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$915 ($sdff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:32$184_Y [4], Q = \uart_top.u_apb_uart.u_tx_uart.u_baud_gen.carry_q).
+Adding EN signal on $flatten\uart_top.\u_spi_apb.$procdff$710 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_spi_apb.$0\miso_out[0:0], Q = \uart_top.u_spi_apb.miso_out).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procdff$752 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$0\state[2:0], Q = \uart_top.u_apb_uart.u_tx_uart.controller.state).
+Adding SRST signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.\tick_cnt_inst.$procdff$757 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\tick_cnt_inst.$procmux$486_Y, Q = \uart_top.u_apb_uart.u_rx_uart.tick_cnt_inst.tick_cnt, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$937 ($sdff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\tick_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:15$178_Y, Q = \uart_top.u_apb_uart.u_rx_uart.tick_cnt_inst.tick_cnt).
+Adding SRST signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.\bit_cnt_inst.$procdff$816 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\bit_cnt_inst.$procmux$657_Y, Q = \uart_top.u_apb_uart.u_rx_uart.bit_cnt_inst.bit_cnt, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$939 ($sdff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\bit_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:20$86_Y, Q = \uart_top.u_apb_uart.u_rx_uart.bit_cnt_inst.bit_cnt).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procdff$807 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$not$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:42$102_Y, Q = \uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procdff$812 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$0\state[2:0], Q = \uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$procdff$814 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$0\acc_q[3:0], Q = \uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.acc_q).
+Adding SRST signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$procdff$815 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$procmux$640_Y, Q = \uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.carry_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$960 ($sdff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:28$92_Y [4], Q = \uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.carry_q).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$784 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$0\rx_par_acc[0:0], Q = \uart_top.u_apb_uart.u_rx_uart.rx_par_acc).
+Adding SRST signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$783 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$2$lookahead\rx_shift$153[7:0]$161 [7:5], Q = \uart_top.u_apb_uart.u_rx_uart.rx_shift [7:5], rval = 3'000).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$783 ($dff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$or$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$168_Y [4:0], Q = \uart_top.u_apb_uart.u_rx_uart.rx_shift [4:0]).
+Adding EN signal on $auto$ff.cc:337:slice$965 ($sdff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$or$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$168_Y [7:5], Q = \uart_top.u_apb_uart.u_rx_uart.rx_shift [7:5]).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$782 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$0\overrun[0:0], Q = \uart_top.u_apb_uart.u_rx_uart.overrun).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$806 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$0\rx_armed[0:0], Q = \uart_top.u_apb_uart.u_rx_uart.rx_armed).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$777 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$0\frame_err[0:0], Q = \uart_top.u_apb_uart.u_rx_uart.frame_err).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$772 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$0\parity_err[0:0], Q = \uart_top.u_apb_uart.u_rx_uart.parity_err).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$767 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$0\rx_done[0:0], Q = \uart_top.u_apb_uart.u_rx_uart.rx_done).
+Adding EN signal on $flatten\uart_top.\u_apb_uart.\u_rx_uart.$procdff$762 ($adff) from module tt_um_hust_apb_uart (D = $flatten\uart_top.\u_apb_uart.\u_rx_uart.$0\rx_data[7:0], Q = \uart_top.u_apb_uart.u_rx_uart.rx_data).
+
+16.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 30 unused cells and 29 unused wires.
+<suppressed ~31 debug messages>
+
+16.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~17 debug messages>
+
+16.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+16.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~134 debug messages>
+
+16.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 0 changes.
+
+16.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 412 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 403 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 401 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+16.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+16.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+16.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~136 debug messages>
+
+16.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 0 changes.
+
+16.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 401 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+16.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$998 ($ne).
+Removed top 2 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$954 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$952 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$950 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$948 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$946 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$934 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$932 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$930 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$928 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$926 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$924 ($ne).
+Removed top 2 bits (of 3) from port B of cell tt_um_hust_apb_uart.$auto$simple.cc:194:make_patterns_logic$922 ($ne).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:149$60 ($eq).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:147$53 ($eq).
+Removed top 2 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:123$34 ($eq).
+Removed top 1 bits (of 5) from port A of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:32$184 ($add).
+Removed top 1 bits (of 5) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:32$184 ($add).
+Removed top 11 bits (of 12) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$sub$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:34$185 ($sub).
+Removed top 1 bits (of 3) from mux cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:75$197 ($mux).
+Removed top 1 bits (of 2) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:101$217 ($eq).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$453_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$454_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$458_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.$procmux$375_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_bit_cnt.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:16$187 ($add).
+Removed top 3 bits (of 4) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\tick_cnt_ins.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:21$224 ($add).
+Removed top 2 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\bit_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:20$86 ($add).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$ne$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:50$116 ($ne).
+Removed top 1 bits (of 3) from mux cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:80$131 ($mux).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$630_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$631_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$632_CMP0 ($eq).
+Removed top 1 bits (of 5) from port A of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:28$92 ($add).
+Removed top 1 bits (of 5) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:28$92 ($add).
+Removed top 11 bits (of 12) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$sub$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:30$93 ($sub).
+Converting cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.$neg$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$162 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.$neg$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$162 ($neg).
+Removed top 3 bits (of 4) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\tick_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:15$178 ($add).
+Removed top 1 bits (of 4) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:37$94 ($eq).
+Removed top 2 bits (of 4) from mux cell tt_um_hust_apb_uart.$flatten\uart_top.\u_spi_apb.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:70$254 ($mux).
+Removed top 3 bits (of 6) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_spi_apb.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:87$262 ($eq).
+Removed top 5 bits (of 6) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_spi_apb.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:112$289 ($add).
+Removed top 1 bits (of 2) from port B of cell tt_um_hust_apb_uart.$flatten\uart_top.\u_spi_apb.$procmux$311_CMP0 ($eq).
+Removed top 1 bits (of 3) from wire tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:80$131_Y.
+Removed top 1 bits (of 3) from wire tt_um_hust_apb_uart.$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:75$197_Y.
+
+16.12. Executing PEEPOPT pass (run peephole optimizers).
+
+16.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+16.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tt_um_hust_apb_uart:
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$sub$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:30$93 ($sub).
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:28$92 ($add).
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_rx_uart.\bit_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:20$86 ($add).
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_tx_uart.\tick_cnt_ins.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:21$224 ($add).
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_bit_cnt.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:16$187 ($add).
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_rx_uart.\tick_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:15$178 ($add).
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_rx_uart.$neg$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$162 ($neg).
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$sub$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:34$185 ($sub).
+  creating $macc model for $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:32$184 ($add).
+  creating $macc model for $flatten\uart_top.\u_spi_apb.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:112$289 ($add).
+  creating $alu model for $macc $flatten\uart_top.\u_spi_apb.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:112$289.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:32$184.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$sub$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:34$185.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_rx_uart.$neg$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$162.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_rx_uart.\tick_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:15$178.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_bit_cnt.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:16$187.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_tx_uart.\tick_cnt_ins.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:21$224.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_rx_uart.\bit_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:20$86.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:28$92.
+  creating $alu model for $macc $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$sub$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:30$93.
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$sub$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:30$93: $auto$alumacc.cc:548:replace_alu$1005
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_rx_uart.\u_rx_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v:28$92: $auto$alumacc.cc:548:replace_alu$1008
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_rx_uart.\bit_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v:20$86: $auto$alumacc.cc:548:replace_alu$1011
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_tx_uart.\tick_cnt_ins.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v:21$224: $auto$alumacc.cc:548:replace_alu$1014
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_bit_cnt.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v:16$187: $auto$alumacc.cc:548:replace_alu$1017
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_rx_uart.\tick_cnt_inst.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v:15$178: $auto$alumacc.cc:548:replace_alu$1020
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_rx_uart.$neg$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v:145$162: $auto$alumacc.cc:548:replace_alu$1023
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$sub$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:34$185: $auto$alumacc.cc:548:replace_alu$1026
+  creating $alu cell for $flatten\uart_top.\u_apb_uart.\u_tx_uart.\u_baud_gen.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v:32$184: $auto$alumacc.cc:548:replace_alu$1029
+  creating $alu cell for $flatten\uart_top.\u_spi_apb.$add$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:112$289: $auto$alumacc.cc:548:replace_alu$1032
+  created 10 $alu and 0 $macc cells.
+
+16.15. Executing SHARE pass (SAT-based resource sharing).
+
+16.16. Executing OPT pass (performing simple optimizations).
+
+16.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 401 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~136 debug messages>
+
+16.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 0 changes.
+
+16.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 401 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.16.9. Finished fast OPT passes. (There is nothing left to do.)
+
+16.17. Executing MEMORY pass.
+
+16.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+16.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+16.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+16.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+16.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+16.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+16.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+16.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+16.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.19. Executing OPT pass (performing simple optimizations).
+
+16.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~41 debug messages>
+
+16.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 367 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 1 unused cells and 35 unused wires.
+<suppressed ~2 debug messages>
+
+16.19.5. Finished fast OPT passes.
+
+16.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+16.21. Executing OPT pass (performing simple optimizations).
+
+16.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~5 debug messages>
+
+16.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 366 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 365 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+16.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~81 debug messages>
+
+16.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+    New ctrl vector for $pmux cell $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$procmux$627: { $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:46$108_Y $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:44$106_Y $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:43$104_Y $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:42$100_Y \uart_top.u_apb_uart.u_rx_uart.clr_baud }
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:95$134:
+      Old ports: A=3'000, B=3'101, Y=$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$6\next_state[2:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$6\next_state[2:0] [0]
+      New connections: $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$6\next_state[2:0] [2:1] = { $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$6\next_state[2:0] [0] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:85$133:
+      Old ports: A=3'100, B=3'011, Y=$flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$4\next_state[2:0]
+      New ports: A=2'10, B=2'01, Y={ $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$4\next_state[2:0] [2] $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$4\next_state[2:0] [0] }
+      New connections: $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$4\next_state[2:0] [1] = $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$4\next_state[2:0] [0]
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_apb_uart.\u_rx_uart.\rx_controller_inst.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v:80$131:
+      Old ports: A=2'10, B=2'00, Y=$auto$wreduce.cc:513:run$1003 [1:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:513:run$1003 [1]
+      New connections: $auto$wreduce.cc:513:run$1003 [0] = 1'0
+    New ctrl vector for $pmux cell $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$452: { $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$400_CMP $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$408_CMP $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$417_CMP $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$427_CMP $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$procmux$438_CMP \uart_top.u_apb_uart.u_apb_regs.tx_done }
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_spi_apb.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v:70$254:
+      Old ports: A=2'00, B=2'11, Y=\uart_top.u_apb_uart.u_apb_regs.pstrb [1:0]
+      New ports: A=1'0, B=1'1, Y=\uart_top.u_apb_uart.u_apb_regs.pstrb [0]
+      New connections: \uart_top.u_apb_uart.u_apb_regs.pstrb [1] = \uart_top.u_apb_uart.u_apb_regs.pstrb [0]
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:102$219:
+      Old ports: A=2'01, B=2'11, Y=$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:102$219_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:102$219_Y [1]
+      New connections: $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:102$219_Y [0] = 1'1
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_spi_apb.$procmux$360:
+      Old ports: A={ \uart_top.u_spi_apb.data_sr [14:0] 1'0 }, B={ \uart_top.u_spi_apb.data_sr [14:0] \uart_top.u_spi_apb.mosi_pipe [1] }, Y=$flatten\uart_top.\u_spi_apb.$procmux$360_Y
+      New ports: A=1'0, B=\uart_top.u_spi_apb.mosi_pipe [1], Y=$flatten\uart_top.\u_spi_apb.$procmux$360_Y [0]
+      New connections: $flatten\uart_top.\u_spi_apb.$procmux$360_Y [15:1] = \uart_top.u_spi_apb.data_sr [14:0]
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:75$197:
+      Old ports: A=2'00, B=2'11, Y=$auto$wreduce.cc:513:run$1004 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:513:run$1004 [0]
+      New connections: $auto$wreduce.cc:513:run$1004 [1] = $auto$wreduce.cc:513:run$1004 [0]
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:65$196:
+      Old ports: A=3'010, B=3'110, Y=$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$5\next_state[2:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$5\next_state[2:0] [2]
+      New connections: $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$5\next_state[2:0] [1:0] = 2'10
+    Consolidated identical input bits for $mux cell $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$ternary$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v:50$193:
+      Old ports: A=3'100, B=3'001, Y=$flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$2\next_state[2:0]
+      New ports: A=2'10, B=2'01, Y={ $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$2\next_state[2:0] [2] $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$2\next_state[2:0] [0] }
+      New connections: $flatten\uart_top.\u_apb_uart.\u_tx_uart.\controller.$2\next_state[2:0] [1] = 1'0
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 11 changes.
+
+16.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 365 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 363 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+16.21.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procmux$692 in front of them:
+        $flatten\uart_top.\u_apb_uart.\u_apb_regs.$and$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:132$41
+        $flatten\uart_top.\u_apb_uart.\u_apb_regs.$and$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:130$40
+
+16.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+16.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~8 debug messages>
+
+16.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+16.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~73 debug messages>
+
+16.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+    New ctrl vector for $pmux cell $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procmux$692: { $flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:152$77_Y $flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:122$32_Y $flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:147$53_Y $auto$opt_reduce.cc:137:opt_pmux$1039 }
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 1 changes.
+
+16.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 359 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 358 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+16.21.14. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procmux$692 in front of them:
+        $flatten\uart_top.\u_apb_uart.\u_apb_regs.$and$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:132$41
+        $flatten\uart_top.\u_apb_uart.\u_apb_regs.$and$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:135$47
+
+16.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+16.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~1 debug messages>
+
+16.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+16.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+16.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+    New ctrl vector for $pmux cell $flatten\uart_top.\u_apb_uart.\u_apb_regs.$procmux$692: { $auto$opt_reduce.cc:137:opt_pmux$1044 $flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:147$53_Y $flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:152$77_Y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1043: { $flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:122$32_Y $flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:148$56_Y $flatten\uart_top.\u_apb_uart.\u_apb_regs.$eq$/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v:149$60_Y }
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 2 changes.
+
+16.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 359 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.21.22. Executing OPT_SHARE pass.
+
+16.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.21.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+16.21.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_hust_apb_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~74 debug messages>
+
+16.21.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_hust_apb_uart.
+Performed a total of 0 changes.
+
+16.21.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 359 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Removed a total of 0 cells.
+
+16.21.30. Executing OPT_SHARE pass.
+
+16.21.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.21.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+16.21.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+
+16.21.34. Finished fast OPT passes. (There is nothing left to do.)
+
+16.22. Executing TECHMAP pass (map to technology primitives).
+
+16.22.1. Executing Verilog-2005 frontend: /nix/store/f210kwazgqaqw2lhscwqdj7zl5mirdb3-yosys-0.69/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/f210kwazgqaqw2lhscwqdj7zl5mirdb3-yosys-0.69/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+16.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$b85fbb3374a1d9ba7ee4f4d6323c30f939df3ada\_90_alu for cells of type $alu.
+Using template $paramod$6831557730818fb92b11a295f9eb33ff8fa62af1\_90_alu for cells of type $alu.
+Using template $paramod$025d767fc934a3e7d59a671de523743ebaa07759\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eqx.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_xor.
+Using template $paramod$constmap:8876c1e1fa289f4793438d4e34d232728e6a9746$paramod$92adee9538f2381d8e5006822c900eb986d754e8\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$constmap:ed202111594f0a1b622ac8dc4bd7c990ea27025c$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+Creating constmapped module `$paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx'.
+
+16.22.25. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$2522.
+    dead port 2/2 on $mux $procmux$2528.
+    dead port 2/2 on $mux $procmux$2534.
+Removed 3 multiplexer ports.
+<suppressed ~795 debug messages>
+
+16.22.26. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 9 unused wires.
+Using template $paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~886 debug messages>
+
+16.23. Executing OPT pass (performing simple optimizations).
+
+16.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~817 debug messages>
+
+16.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 1272 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 1185 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 1166 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 1163 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+<suppressed ~327 debug messages>
+Removed a total of 109 cells.
+
+16.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 57 unused cells and 782 unused wires.
+<suppressed ~58 debug messages>
+
+16.23.5. Finished fast OPT passes.
+
+16.24. Executing ABC pass (technology mapping using ABC).
+
+16.24.1. Extracting gate netlist of module `\tt_um_hust_apb_uart' to `<abc-temp-dir>/input.blif'..
+
+16.24.1.1. Executed ABC.
+Extracted 934 gates and 1094 wires to a netlist network with 158 inputs and 172 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+16.24.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      161
+ABC RESULTS:            ANDNOT cells:       51
+ABC RESULTS:               MUX cells:       52
+ABC RESULTS:              NAND cells:      190
+ABC RESULTS:               NOR cells:       43
+ABC RESULTS:               NOT cells:       20
+ABC RESULTS:                OR cells:       44
+ABC RESULTS:             ORNOT cells:       33
+ABC RESULTS:              XNOR cells:       33
+ABC RESULTS:               XOR cells:       26
+ABC RESULTS:        internal signals:      764
+ABC RESULTS:           input signals:      158
+ABC RESULTS:          output signals:      172
+Removing temp directory.
+Removing global temp directory.
+
+16.25. Executing OPT pass (performing simple optimizations).
+
+16.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_hust_apb_uart.
+<suppressed ~1 debug messages>
+
+16.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_hust_apb_uart'.
+Computing hashes of 825 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+Computing hashes of 823 cells of `\tt_um_hust_apb_uart'.
+Finding duplicate cells in `\tt_um_hust_apb_uart'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+16.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 0 unused cells and 771 unused wires.
+<suppressed ~66 debug messages>
+
+16.25.5. Finished fast OPT passes.
+
+16.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tt_um_hust_apb_uart'. Setting top module to tt_um_hust_apb_uart.
+
+16.26.1. Analyzing design hierarchy..
+Top module:  \tt_um_hust_apb_uart
+
+16.26.2. Analyzing design hierarchy..
+Top module:  \tt_um_hust_apb_uart
+Removed 0 unused modules.
+
+16.27. Printing statistics.
+
+=== tt_um_hust_apb_uart ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      893 wires
+     1537 wire bits
+      274 public wires
+      880 public wire bits
+        8 ports
+       43 port bits
+      823 cells
+       50   $_ANDNOT_
+      160   $_AND_
+       51   $_DFFE_PN0P_
+        5   $_DFFE_PN1P_
+       36   $_DFFE_PP_
+        7   $_DFF_PN0_
+        8   $_DFF_PN1_
+       24   $_DFF_P_
+       52   $_MUX_
+      190   $_NAND_
+       43   $_NOR_
+       20   $_NOT_
+       33   $_ORNOT_
+       44   $_OR_
+       27   $_SDFFE_PP0P_
+       33   $_XNOR_
+       26   $_XOR_
+       14   $scopeinfo
+
+16.28. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_hust_apb_uart...
+Found and reported 0 problems.
+
+17. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_hust_apb_uart...
+Found and reported 0 problems.
+
+18. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_1 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  cell sky130_fd_sc_hd__dlxtn_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_N_.
+  cell sky130_fd_sc_hd__lpflow_inputisolatch_1 (noninv, pins=3, area=13.76) is a direct match for cell type $_DLATCH_P_.
+  cell sky130_fd_sc_hd__dlrtn_1 (noninv, pins=4, area=17.52) is a direct match for cell type $_DLATCH_NN0_.
+  cell sky130_fd_sc_hd__dlrtp_1 (noninv, pins=4, area=16.27) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \sky130_fd_sc_hd__dlxtn_1 _DLATCH_N_ (.D( D), .GATE_N( E), .Q( Q));
+    \sky130_fd_sc_hd__lpflow_inputisolatch_1 _DLATCH_P_ (.D( D), .Q( Q), .SLEEP_B( E));
+    \sky130_fd_sc_hd__dlrtn_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sky130_fd_sc_hd__dlrtp_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+18.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF/DLATCH cells in module `\tt_um_hust_apb_uart':
+  mapped 36 $_DFFE_PP_ cells to \sky130_fd_sc_hd__edfxtp_1 cells.
+  mapped 58 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+  mapped 13 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_1 cells.
+  mapped 51 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+19. Executing ABC pass (technology mapping using ABC).
+
+19.1. Extracting gate netlist of module `\tt_um_hust_apb_uart' to `<abc-temp-dir>/input.blif'..
+ABC: using cached merged SCL: /tmp/yosys-liberty-scl-cache-1000/yosys_merged_daadb33e.scl (1 files)
+
+19.1.1. Executed ABC.
+Extracted 761 gates and 921 wires to a netlist network with 158 inputs and 155 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-1000/yosys_merged_daadb33e.scl 
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+19.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       33
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__a32o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__and4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:       57
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       59
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       40
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:       40
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o221a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o311a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or2_0 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:       15
+ABC RESULTS:        internal signals:      608
+ABC RESULTS:           input signals:      158
+ABC RESULTS:          output signals:      155
+Removing temp directory.
+Removing global temp directory.
+
+20. Executing HILOMAP pass (mapping to constant drivers).
+
+21. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+22. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+Removed 182 unused cells and 1796 unused wires.
+<suppressed ~861 debug messages>
+
+23. Executing INSBUF pass (insert buffer cells for connected wires).
+
+24. Printing statistics.
+
+=== tt_um_hust_apb_uart ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      712        - wires
+      747        - wire bits
+      167        - public wires
+      202        - public wire bits
+        8        - ports
+       43        - port bits
+      728  7413.36 cells
+        1    8.758   sky130_fd_sc_hd__a2111oi_0
+        4   30.029   sky130_fd_sc_hd__a211oi_1
+        1    10.01   sky130_fd_sc_hd__a21bo_1
+        4   30.029   sky130_fd_sc_hd__a21o_1
+       33  165.158   sky130_fd_sc_hd__a21oi_1
+        7   70.067   sky130_fd_sc_hd__a222oi_1
+       36  315.302   sky130_fd_sc_hd__a22o_1
+        8   60.058   sky130_fd_sc_hd__a22oi_1
+        3   26.275   sky130_fd_sc_hd__a2bb2oi_1
+        1    8.758   sky130_fd_sc_hd__a31o_1
+       13   81.328   sky130_fd_sc_hd__a31oi_1
+        1    10.01   sky130_fd_sc_hd__a32o_1
+        2   17.517   sky130_fd_sc_hd__a41oi_1
+       12   75.072   sky130_fd_sc_hd__and2_0
+       10    62.56   sky130_fd_sc_hd__and3_1
+        2   17.517   sky130_fd_sc_hd__and3b_1
+        8   70.067   sky130_fd_sc_hd__and4_1
+        1    10.01   sky130_fd_sc_hd__and4b_1
+       19   71.318   sky130_fd_sc_hd__clkinv_1
+       16   60.058   sky130_fd_sc_hd__conb_1
+       58 1.45E+03   sky130_fd_sc_hd__dfrtp_1
+       13  341.578   sky130_fd_sc_hd__dfstp_1
+       51 1.02E+03   sky130_fd_sc_hd__dfxtp_1
+       36 1.08E+03   sky130_fd_sc_hd__edfxtp_1
+        2   20.019   sky130_fd_sc_hd__maj3_1
+        2   22.522   sky130_fd_sc_hd__mux2_1
+       14  140.134   sky130_fd_sc_hd__mux2i_1
+        2   45.043   sky130_fd_sc_hd__mux4_2
+       57  213.955   sky130_fd_sc_hd__nand2_1
+       11   68.816   sky130_fd_sc_hd__nand2b_1
+       21  105.101   sky130_fd_sc_hd__nand3_1
+        4   30.029   sky130_fd_sc_hd__nand3b_1
+        9   56.304   sky130_fd_sc_hd__nand4_1
+       59  221.462   sky130_fd_sc_hd__nor2_1
+        8   50.048   sky130_fd_sc_hd__nor2b_1
+       40  200.192   sky130_fd_sc_hd__nor3_1
+        5   37.536   sky130_fd_sc_hd__nor3b_1
+       12   75.072   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+        1    10.01   sky130_fd_sc_hd__nor4bb_1
+        1    8.758   sky130_fd_sc_hd__o2111ai_1
+        2   15.014   sky130_fd_sc_hd__o211ai_1
+        9   67.565   sky130_fd_sc_hd__o21a_1
+       40  200.192   sky130_fd_sc_hd__o21ai_0
+        2   20.019   sky130_fd_sc_hd__o21ba_1
+        1   11.261   sky130_fd_sc_hd__o221a_1
+        2   17.517   sky130_fd_sc_hd__o22a_1
+        3   18.768   sky130_fd_sc_hd__o22ai_1
+        8   70.067   sky130_fd_sc_hd__o2bb2ai_1
+        1    10.01   sky130_fd_sc_hd__o311a_1
+        1    8.758   sky130_fd_sc_hd__o311ai_0
+        2   17.517   sky130_fd_sc_hd__o31a_1
+        5   37.536   sky130_fd_sc_hd__o31ai_1
+        1    8.758   sky130_fd_sc_hd__o32ai_1
+        1    8.758   sky130_fd_sc_hd__o41ai_1
+        8   50.048   sky130_fd_sc_hd__or2_0
+        6   37.536   sky130_fd_sc_hd__or3_1
+        5   37.536   sky130_fd_sc_hd__or4_1
+       27  236.477   sky130_fd_sc_hd__xnor2_1
+       15  131.376   sky130_fd_sc_hd__xor2_1
+
+   Chip area for module '\tt_um_hust_apb_uart': 7413.360000
+     of which used for sequential elements: 3894.985600 (52.54%)
+
+25. Executing Verilog backend.
+Dumping module `\tt_um_hust_apb_uart'.
+
+End of script. Logfile hash: ee5756a32e, time: 1.04s, user: 0.61s, system: 0.05s, MEM: 59.04 MB peak
+Yosys 0.69 (git sha1 9f75ca1f9834a39a863915b5dae0c7b1e33533bc, Release, Clang /nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+Time spent: 44% 2x abc (0 sec), 10% 2x stat (0 sec), ...

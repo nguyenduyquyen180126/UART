@@ -1,0 +1,12 @@
+read_liberty "/home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib"
+read_verilog "/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/nl/tt_um_hust_apb_uart.nl.v"
+link_design tt_um_hust_apb_uart
+read_spef "/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/spef/nom/tt_um_hust_apb_uart.nom.spef"
+read_sdc "/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdc/tt_um_hust_apb_uart.sdc"
+set_case_analysis 0 [get_ports {ui_in[5] ui_in[6] ui_in[7]}]
+read_vcd -scope "tb_max_baud/dut" "/tmp/v3_tb_max_baud.vcd"
+puts "=== ACTIVITY ANNOTATION ==="
+report_activity_annotation
+puts "=== VCD POWER (nom_ss_100C_1v60) ==="
+report_power -digits 6
+exit

@@ -1,0 +1,101 @@
+CDC first-stage D pins:
+_1170_/D
+_1186_/D
+_1187_/D
+_1189_/D
+_1192_/D
+Startpoint: ui_in[2] (input port clocked by clk)
+Endpoint: uo_out[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   8.000    8.000 v input external delay
+   0.013    8.013 v ui_in[2] (in)
+   1.387    9.400 ^ _0890_/Y (sky130_fd_sc_hd__nor3b_1)
+   0.000    9.400 ^ uo_out[2] (out)
+            9.400   data arrival time
+
+  40.000   40.000   clock clk (rise edge)
+   0.000   40.000   clock network delay (ideal)
+  -0.250   39.750   clock uncertainty
+   0.000   39.750   clock reconvergence pessimism
+  -8.000   31.750   output external delay
+           31.750   data required time
+-----------------------------------------------------------
+           31.750   data required time
+           -9.400   data arrival time
+-----------------------------------------------------------
+           22.350   slack (MET)
+
+
+Startpoint: ui_in[2] (input port clocked by clk)
+Endpoint: uo_out[2] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ input external delay
+   0.024    0.024 ^ ui_in[2] (in)
+   0.247    0.271 v _0890_/Y (sky130_fd_sc_hd__nor3b_1)
+   0.000    0.271 v uo_out[2] (out)
+            0.271   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.100    0.100   clock uncertainty
+   0.000    0.100   clock reconvergence pessimism
+   0.000    0.100   output external delay
+            0.100   data required time
+-----------------------------------------------------------
+            0.100   data required time
+           -0.271   data arrival time
+-----------------------------------------------------------
+            0.171   slack (MET)
+
+
+Startpoint: _1184_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: uo_out[1] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _1184_/CLK (sky130_fd_sc_hd__sdfstp_1)
+   0.977    0.977 ^ _1184_/Q (sky130_fd_sc_hd__sdfstp_1)
+   0.000    0.977 ^ uo_out[1] (out)
+            0.977   data arrival time
+
+  40.000   40.000   clock clk (rise edge)
+   0.000   40.000   clock network delay (ideal)
+  -0.250   39.750   clock uncertainty
+   0.000   39.750   clock reconvergence pessimism
+  -8.000   31.750   output external delay
+           31.750   data required time
+-----------------------------------------------------------
+           31.750   data required time
+           -0.977   data arrival time
+-----------------------------------------------------------
+           30.773   slack (MET)
+
+
+wns max 0.000
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           9.287033e-05 1.538540e-05 2.810942e-06 1.110667e-04  64.5%
+Combinational        2.525128e-05 2.413203e-05 1.387837e-06 5.077115e-05  29.5%
+Clock                8.946886e-06 1.308119e-06 1.919005e-07 1.044691e-05   6.1%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.270685e-04 4.082555e-05 4.390683e-06 1.722847e-04 100.0%
+                            73.8%        23.7%         2.5%

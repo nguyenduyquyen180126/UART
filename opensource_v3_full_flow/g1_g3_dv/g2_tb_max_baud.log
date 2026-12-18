@@ -1,0 +1,19 @@
+
+=== [1] Spec Ceiling E5 Guard: BAUD=0x0000 rejected, BAUD=0x0001 accepted ===
+
+=== [2] Direct TX Bit-Period Measurement at 1,562,500 bps ===
+  [MEAS] 2-bit duration at BAUD=0x0001 (25 MHz): 1280 ns (ideal = 1280 ns -> 1.562 Mbps)
+
+=== [3] Back-to-Back 8-Byte Streaming Loopback at 1.5625 Mbps (8N1) ===
+
+=== [4] Multi-Format Matrix at 1.5625 Mbps (8E1, 8O2, 7E1, 5N1) ===
+
+=== [5] Fractional High-Speed Baud BAUD=0x8001 (div=1.5 -> 1,041,667 bps) ===
+
+=== [6] External RX Tolerance (+/-2.0%) at 1.5625 Mbps (BAUD=0x0001) ===
+
+======================================================================
+MAX BAUD VERIFICATION SUMMARY: CHECKS=137 FAIL=0 (Peak = 1,562,500 bps @ 25 MHz)
+======================================================================
+PASS: tb_max_baud all checks passed!
+/home/vietanh/Downloads/code/UART/UART/tb/tb_max_baud.v:320: $finish called at 1966360000 (1ps)

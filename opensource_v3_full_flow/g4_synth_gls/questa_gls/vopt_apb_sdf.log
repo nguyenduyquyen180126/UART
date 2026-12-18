@@ -1,0 +1,165 @@
+Questa Altera Starter FPGA Edition-64 vopt 2025.2 Compiler 2025.05 May 31 2025
+** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+Start time: 23:15:03 on Dec 18,2026
+vopt -O5 "+acc=rn+/tb_top/dut/_1328_" "+acc=rn+/tb_top/dut/_1344_" -suppress 2685,2718,2732 -work /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g4_synth_gls/questa_gls/work_sdf tb_top -sdfmax "/tb_top/dut=/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g4_synth_gls/apb_uart_scan_ss.sdf" -o tb_top_sdf_opt 
+** Note: (vopt-220) '/home/vietanh/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+
+Top level modules:
+	tb_top
+
+Analyzing design...
+-- Loading module tb_top
+-- Importing package tb_pkg
+-- Importing package apb_master_pkg
+-- Importing package reg_model_pkg
+-- Importing package uart_ext_tx_pkg
+-- Importing package uart_ext_rx_pkg
+-- Importing package scoreboard_pkg
+-- Importing package coverage_pkg
+-- Loading interface apb_if
+-- Loading interface uart_if
+-- Loading module apb_uart
+-- Loading module sky130_fd_sc_hd__clkinv_1
+-- Loading module sky130_fd_sc_hd__nor2_1
+-- Loading module sky130_fd_sc_hd__nor3_1
+-- Loading module sky130_fd_sc_hd__a211oi_1
+-- Loading module sky130_fd_sc_hd__nor4_1
+-- Loading module sky130_fd_sc_hd__or4_1
+-- Loading module sky130_fd_sc_hd__nand4_1
+-- Loading module sky130_fd_sc_hd__nand2_1
+-- Loading module sky130_fd_sc_hd__nor4bb_1
+-- Loading module sky130_fd_sc_hd__and3_1
+-- Loading module sky130_fd_sc_hd__nand3_1
+-- Loading module sky130_fd_sc_hd__nand2b_1
+-- Loading module sky130_fd_sc_hd__a21oi_1
+-- Loading module sky130_fd_sc_hd__o21ai_0
+-- Loading module sky130_fd_sc_hd__or3_1
+-- Loading module sky130_fd_sc_hd__o21a_1
+-- Loading module sky130_fd_sc_hd__xor2_1
+-- Loading module sky130_fd_sc_hd__xnor2_1
+-- Loading module sky130_fd_sc_hd__nor2b_1
+-- Loading module sky130_fd_sc_hd__a21o_1
+-- Loading module sky130_fd_sc_hd__o41a_1
+-- Loading module sky130_fd_sc_hd__or2_0
+-- Loading module sky130_fd_sc_hd__a211o_1
+-- Loading module sky130_fd_sc_hd__a22o_1
+-- Loading module sky130_fd_sc_hd__and4_1
+-- Loading module sky130_fd_sc_hd__and2_0
+-- Loading module sky130_fd_sc_hd__nand3b_1
+-- Loading module sky130_fd_sc_hd__a22oi_1
+-- Loading module sky130_fd_sc_hd__nor3b_1
+-- Loading module sky130_fd_sc_hd__a222oi_1
+-- Loading module sky130_fd_sc_hd__a31oi_1
+-- Loading module sky130_fd_sc_hd__and3b_1
+-- Loading module sky130_fd_sc_hd__mux4_2
+-- Loading UDP sky130_fd_sc_hd__udp_mux_4to2
+-- Loading module sky130_fd_sc_hd__o22ai_1
+-- Loading module sky130_fd_sc_hd__mux2i_1
+-- Loading UDP sky130_fd_sc_hd__udp_mux_2to1_N
+-- Loading module sky130_fd_sc_hd__o31a_1
+-- Loading module sky130_fd_sc_hd__a221o_1
+-- Loading module sky130_fd_sc_hd__o41ai_1
+-- Loading module sky130_fd_sc_hd__o211a_1
+-- Loading module sky130_fd_sc_hd__o211ai_1
+-- Loading module sky130_fd_sc_hd__a21boi_0
+-- Loading module sky130_fd_sc_hd__maj3_1
+-- Loading module sky130_fd_sc_hd__a41oi_1
+-- Loading module sky130_fd_sc_hd__a311oi_1
+-- Loading module sky130_fd_sc_hd__o2bb2ai_1
+-- Loading module sky130_fd_sc_hd__o21bai_1
+-- Loading module sky130_fd_sc_hd__or4b_1
+-- Loading module sky130_fd_sc_hd__a31o_1
+-- Loading module sky130_fd_sc_hd__sdfrtp_1
+-- Loading UDP sky130_fd_sc_hd__udp_mux_2to1
+-- Loading UDP sky130_fd_sc_hd__udp_dff$PR_pp$PG$N
+-- Loading module sky130_fd_sc_hd__sedfxtp_1
+-- Loading UDP sky130_fd_sc_hd__udp_dff$P_pp$PG$N
+-- Loading module sky130_fd_sc_hd__sdfxtp_1
+-- Loading module sky130_fd_sc_hd__sdfstp_1
+-- Loading UDP sky130_fd_sc_hd__udp_dff$PS_pp$PG$N
+-- Loading module sky130_fd_sc_hd__conb_1
+-- Loading module tb_checker
+
+Waiting for 1 SDF compilation to complete...
+-- Compiling max SDF from /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g4_synth_gls/apb_uart_scan_ss.sdf
+Finished SDF compilation.
+
+Optimizing 75 design-units (inlining 3/5 module instances, 0/882 cell instances, 268/268 UDP instances):
+-- Optimizing module sky130_fd_sc_hd__nand3b_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nor3b_1(fast)
+-- Optimizing module sky130_fd_sc_hd__and3b_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nor3_1(fast)
+-- Optimizing module sky130_fd_sc_hd__and3_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nand3_1(fast)
+-- Optimizing module sky130_fd_sc_hd__or3_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nand2b_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nor2b_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nor2_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nand2_1(fast)
+-- Optimizing module sky130_fd_sc_hd__or2_0(fast)
+-- Optimizing module sky130_fd_sc_hd__and2_0(fast)
+-- Optimizing module sky130_fd_sc_hd__clkinv_1(fast)
+-- Optimizing module sky130_fd_sc_hd__conb_1(fast)
+-- Optimizing interface uart_if(fast)
+-- Optimizing interface apb_if(fast)
+-- Optimizing package coverage_pkg(fast)
+-- Inlining UDP sky130_fd_sc_hd__udp_mux_2to1
+-- Inlining UDP sky130_fd_sc_hd__udp_dff$P_pp$PG$N
+-- Optimizing module sky130_fd_sc_hd__sedfxtp_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a211oi_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a211o_1(fast)
+-- Optimizing module sky130_fd_sc_hd__o211a_1(fast)
+-- Optimizing module sky130_fd_sc_hd__o211ai_1(fast)
+-- Optimizing module sky130_fd_sc_hd__sdfxtp_1(fast)
+-- Optimizing module sky130_fd_sc_hd__maj3_1(fast)
+-- Inlining UDP sky130_fd_sc_hd__udp_mux_2to1_N
+-- Optimizing module sky130_fd_sc_hd__mux2i_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a21boi_0(fast)
+-- Optimizing module sky130_fd_sc_hd__a21oi_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a21o_1(fast)
+-- Optimizing module sky130_fd_sc_hd__o21bai_1(fast)
+-- Optimizing module sky130_fd_sc_hd__o21ai_0(fast)
+-- Optimizing module sky130_fd_sc_hd__o21a_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nor4bb_1(fast)
+-- Optimizing module sky130_fd_sc_hd__or4b_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nor4_1(fast)
+-- Optimizing module sky130_fd_sc_hd__or4_1(fast)
+-- Optimizing module sky130_fd_sc_hd__nand4_1(fast)
+-- Optimizing module sky130_fd_sc_hd__and4_1(fast)
+-- Optimizing module sky130_fd_sc_hd__xor2_1(fast)
+-- Optimizing module sky130_fd_sc_hd__xnor2_1(fast)
+-- Optimizing package tb_pkg(fast)
+-- Optimizing package apb_master_pkg(fast)
+-- Optimizing package reg_model_pkg(fast)
+-- Optimizing package uart_ext_tx_pkg(fast)
+-- Optimizing package uart_ext_rx_pkg(fast)
+-- Optimizing package scoreboard_pkg(fast)
+-- Inlining interface apb_if(fast__2)
+-- Inlining interface uart_if(fast__2)
+-- Inlining module tb_checker(fast)
+-- Optimizing module tb_top(fast)
+-- Optimizing module sky130_fd_sc_hd__a41oi_1(fast)
+-- Optimizing module sky130_fd_sc_hd__o41a_1(fast)
+-- Optimizing module sky130_fd_sc_hd__o41ai_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a311oi_1(fast)
+-- Optimizing module sky130_fd_sc_hd__o22ai_1(fast)
+-- Optimizing module sky130_fd_sc_hd__o2bb2ai_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a22o_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a22oi_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a31oi_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a31o_1(fast)
+-- Inlining UDP sky130_fd_sc_hd__udp_mux_2to1
+-- Inlining UDP sky130_fd_sc_hd__udp_dff$PR_pp$PG$N
+-- Optimizing module sky130_fd_sc_hd__sdfrtp_1(fast)
+-- Inlining UDP sky130_fd_sc_hd__udp_dff$PS_pp$PG$N
+-- Optimizing module sky130_fd_sc_hd__sdfstp_1(fast)
+-- Optimizing module sky130_fd_sc_hd__sdfstp_1(fast__1)
+-- Optimizing module sky130_fd_sc_hd__o31a_1(fast)
+-- Optimizing module apb_uart(fast)
+-- Inlining UDP sky130_fd_sc_hd__udp_mux_4to2
+-- Optimizing module sky130_fd_sc_hd__mux4_2(fast)
+-- Optimizing module sky130_fd_sc_hd__a222oi_1(fast)
+-- Optimizing module sky130_fd_sc_hd__a221o_1(fast)
+Optimized design name is tb_top_sdf_opt
+End time: 23:15:03 on Dec 18,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 1, Suppressed Errors: 1, Suppressed Warnings: 510

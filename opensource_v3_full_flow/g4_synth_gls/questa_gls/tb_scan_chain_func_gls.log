@@ -1,0 +1,35 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) '/home/vietanh/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim -c -quiet -lib /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g4_synth_gls/questa_gls/work_tt tb_scan_chain_opt -do "run -all; quit -f" 
+# Start time: 16:25:08 on Dec 18,2026
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# run -all
+# === [1] 158-bit Scan Chain Shift-In / Shift-Out Integrity ===
+# === [2] Scan Capture Cycle (test_mode=1, scan_en=0 -> 1 clk) ===
+# === [3] Circular Non-Destructive Readback (Exact 158-FF Length) & Functional Resume ===
+# === [4] test_mode=0 Isolation Stress During 1.5625 Mbps Loopback ===
+# 
+# ======================================================================
+# TB_SCAN_CHAIN SUMMARY: CHECKS=85 FAIL=0
+# ======================================================================
+# PASS: tb_scan_chain all checks passed!
+# ** Note: $finish    : /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tb/tb_scan_chain.v(273)
+#    Time: 192600 ns  Iteration: 1  Instance: /tb_scan_chain
+# End time: 16:25:09 on Dec 18,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

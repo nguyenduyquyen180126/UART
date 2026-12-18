@@ -1,0 +1,33 @@
+[options]
+mode bmc
+depth 20
+
+[engines]
+abc pdr
+
+[script]
+read -formal apb_regs.v apb_uart.v bit_cnt.v rx_baud_gen.v rx_controller.v rx_uart.v \
+             spi2apb.v tick_cnt.v top_uart.v tx_baud_gen.v tx_bit_cnt.v tx_controller.v \
+             tx_tick_cnt.v tx_uart.v gold_tt.v formal_pdk.v tt_icg_scan.v icg_miter.sv
+prep -top icg_miter
+clk2fflogic
+
+[files]
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_uart.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/top_uart.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/gold_tt.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/formal_pdk.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/tt_icg_scan.v
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/icg_miter.sv

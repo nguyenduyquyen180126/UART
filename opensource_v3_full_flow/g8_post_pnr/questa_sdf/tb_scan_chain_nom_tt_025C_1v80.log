@@ -1,0 +1,89 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) '/home/vietanh/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim -c -quiet -t 1ps -lib /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g8_post_pnr/questa_sdf/work tb_scan_chain_nom_tt_025C_1v80_opt -do "run -all; quit -f" 
+# Start time: 17:08:50 on Dec 18,2026
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1518): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1519): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1520): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1521): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1522): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1523): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1524): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1526): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2487): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart/LO' is not connected to the destination '/tb_scan_chain/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2488): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_141/LO' is not connected to the destination '/tb_scan_chain/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2489): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_142/LO' is not connected to the destination '/tb_scan_chain/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2490): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_143/LO' is not connected to the destination '/tb_scan_chain/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2491): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_144/LO' is not connected to the destination '/tb_scan_chain/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2492): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_145/LO' is not connected to the destination '/tb_scan_chain/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2493): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_146/LO' is not connected to the destination '/tb_scan_chain/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2494): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_147/LO' is not connected to the destination '/tb_scan_chain/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2495): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_148/LO' is not connected to the destination '/tb_scan_chain/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2496): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_149/LO' is not connected to the destination '/tb_scan_chain/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2497): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_150/LO' is not connected to the destination '/tb_scan_chain/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2498): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_151/LO' is not connected to the destination '/tb_scan_chain/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2499): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_152/LO' is not connected to the destination '/tb_scan_chain/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2500): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_153/LO' is not connected to the destination '/tb_scan_chain/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2501): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_154/LO' is not connected to the destination '/tb_scan_chain/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2502): The interconnect '/tb_scan_chain/dut/tt_um_hust_apb_uart_155/LO' is not connected to the destination '/tb_scan_chain/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_scan_chain File: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tb/tb_scan_chain.v
+# run -all
+# === [1] 158-bit Scan Chain Shift-In / Shift-Out Integrity ===
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_scan_chain.dut._1143_.D_delayed was cancelled.
+#    Time: 4262172 ps  Iteration: 0  Instance: /tb_scan_chain File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 144893
+# === [2] Scan Capture Cycle (test_mode=1, scan_en=0 -> 1 clk) ===
+# === [3] Circular Non-Destructive Readback (Exact 158-FF Length) & Functional Resume ===
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_scan_chain.dut._1132_.D_delayed was cancelled.
+#    Time: 116821418 ps  Iteration: 0  Instance: /tb_scan_chain File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# === [4] test_mode=0 Isolation Stress During 1.5625 Mbps Loopback ===
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_scan_chain.dut._1132_.D_delayed was cancelled.
+#    Time: 185901418 ps  Iteration: 0  Instance: /tb_scan_chain File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_scan_chain.dut._1132_.D_delayed was cancelled.
+#    Time: 186301418 ps  Iteration: 0  Instance: /tb_scan_chain File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_scan_chain.dut._1132_.D_delayed was cancelled.
+#    Time: 188301418 ps  Iteration: 0  Instance: /tb_scan_chain File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_scan_chain.dut._1132_.D_delayed was cancelled.
+#    Time: 188701418 ps  Iteration: 0  Instance: /tb_scan_chain File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# 
+# ======================================================================
+# TB_SCAN_CHAIN SUMMARY: CHECKS=85 FAIL=0
+# ======================================================================
+# PASS: tb_scan_chain all checks passed!
+# ** Note: $finish    : /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tb/tb_scan_chain.v(273)
+#    Time: 192600 ns  Iteration: 1  Instance: /tb_scan_chain
+# End time: 17:09:11 on Dec 18,2026, Elapsed time: 0:00:21
+# Errors: 0, Warnings: 30

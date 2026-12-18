@@ -1,0 +1,9 @@
+  [PASS] TC1: Defaults, SPI cmd_err, and APB pslverr E1/E2/E4/E5
+  [PASS] TC2: Full 24 UART formats (5/6/7/8 x N/E/O x 1/2 stop) @ 115200 via TT pins
+  [PASS] TC3: Bonus 460800 & 921600 loopback + +/-2.0% RX tolerance @ 115200
+  [PASS] TC4: CTS_N gating, busy protection, IRQ, Parity/Frame/Overrun, soft_rst(rx=0)
+
+============================================================
+TB_TT_TAPEOUT SUMMARY: TC=4 FAIL=0 | CHECKS=728 FAIL=0
+============================================================
+/home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v:366: $finish called at 6487680000 (1ps)

@@ -1,0 +1,853 @@
+VCD info: dumpfile wave_apb_uart.vcd opened for output.
+[PASS][TC0 initialization] access completes with pready = 1
+[PASS][TC0 initialization] Reset STAT has tx_done set only
+[PASS][TC0 initialization] access completes with pready = 1
+[PASS][TC0 initialization] Reset BAUD is 0x900D
+[PASS][TC0 initialization] access completes with pready = 1
+[PASS][TC0 initialization] Reset CFG is zero
+
+[TESTCASE 1] reset and register defaults
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] E1 rejects an unaligned address
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] an invalid read and returns zero
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] E2 rejects RXDATA writes
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] E2 rejects STAT writes
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults]  BAUD with div_int equal to zero
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults]  accepts a valid full-word write
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] A zero pstrb write has no error
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] o pstrb write has no side effect
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] 1 frame before busy-write checks
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] XDATA writes while TX is pending
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] t_tx request while TX is pending
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] s CFG writes while TX is pending
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults]  BAUD writes while TX is pending
+[PASS][TC1 reset and register defaults] access completes with pready = 1
+[PASS][TC1 reset and register defaults] er CTS permits the pending frame
+
+[TESTCASE 2] partial writes and pstrb
+[PASS][TC2 partial writes and pstrb] access completes with pready = 1
+[PASS][TC2 partial writes and pstrb] access completes with pready = 1
+[PASS][TC2 partial writes and pstrb] access completes with pready = 1
+[PASS][TC2 partial writes and pstrb] BAUD byte lanes follow pstrb
+[PASS][TC2 partial writes and pstrb] access completes with pready = 1
+[PASS][TC2 partial writes and pstrb] access completes with pready = 1
+[PASS][TC2 partial writes and pstrb] access completes with pready = 1
+[PASS][TC2 partial writes and pstrb] FG ignores unselected byte lanes
+[PASS][TC2 partial writes and pstrb] access completes with pready = 1
+[PASS][TC2 partial writes and pstrb] access completes with pready = 1
+
+[TESTCASE 3] TX frame format
+[PASS][TC3 TX frame format] access completes with pready = 1
+[PASS][TC3 TX frame format] TXDATA accepts one character
+[PASS][TC3 TX frame format] access completes with pready = 1
+[PASS][TC3 TX frame format] rt_tx accepts a transmit request
+[PASS][TC3 TX frame format] TX start bit is low
+[PASS][TC3 TX frame format] TX data bit is LSB first
+[PASS][TC3 TX frame format] TX data bit is LSB first
+[PASS][TC3 TX frame format] TX data bit is LSB first
+[PASS][TC3 TX frame format] TX data bit is LSB first
+[PASS][TC3 TX frame format] TX data bit is LSB first
+[PASS][TC3 TX frame format] TX data bit is LSB first
+[PASS][TC3 TX frame format] TX data bit is LSB first
+[PASS][TC3 TX frame format] TX data bit is LSB first
+[PASS][TC3 TX frame format] TX parity bit follows CFG
+[PASS][TC3 TX frame format] TX stop bit is high
+[PASS][TC3 TX frame format] access completes with pready = 1
+[PASS][TC3 TX frame format]  while a stop bit is in progress
+[PASS][TC3 TX frame format] access completes with pready = 1
+[PASS][TC3 TX frame format] TX returns idle with tx_done set
+
+[TESTCASE 4] CTS and RTS flow control
+[PASS][TC4 CTS and RTS flow control] access completes with pready = 1
+[PASS][TC4 CTS and RTS flow control] s RX for RTS flow-control checks
+[PASS][TC4 CTS and RTS flow control] access completes with pready = 1
+[PASS][TC4 CTS and RTS flow control] access completes with pready = 1
+[PASS][TC4 CTS and RTS flow control] access completes with pready = 1
+[PASS][TC4 CTS and RTS flow control] while synchronized cts_n is high
+[PASS][TC4 CTS and RTS flow control] X starts after cts_n is asserted
+[PASS][TC4 CTS and RTS flow control] access completes with pready = 1
+[PASS][TC4 CTS and RTS flow control] TX completes after CTS release
+[PASS][TC4 CTS and RTS flow control] s asserted while RXDATA is empty
+[PASS][TC4 CTS and RTS flow control] easserts when RXDATA is occupied
+[PASS][TC4 CTS and RTS flow control] access completes with pready = 1
+[PASS][TC4 CTS and RTS flow control] S reasserts after RXDATA is read
+[PASS][TC100 UART format matrix] access completes with pready = 1
+[PASS][TC100 UART format matrix] cepts each mandatory UART format
+[PASS][TC100 UART format matrix] access completes with pready = 1
+[PASS][TC100 UART format matrix] s rx_done after a complete frame
+[PASS][TC100 UART format matrix] _err matches the received parity
+[PASS][TC100 UART format matrix]  frame_err checks every stop bit
+[PASS][TC100 UART format matrix] access completes with pready = 1
+[PASS][TC100 UART format matrix] ns the masked received character
+[PASS][TC100 UART format matrix] access completes with pready = 1
+[PASS][TC100 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC100 UART format matrix] access completes with pready = 1
+[PASS][TC100 UART format matrix] TXDATA accepts one character
+[PASS][TC100 UART format matrix] access completes with pready = 1
+[PASS][TC100 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC100 UART format matrix] TX start bit is low
+[PASS][TC100 UART format matrix] TX data bit is LSB first
+[PASS][TC100 UART format matrix] TX data bit is LSB first
+[PASS][TC100 UART format matrix] TX data bit is LSB first
+[PASS][TC100 UART format matrix] TX data bit is LSB first
+[PASS][TC100 UART format matrix] TX data bit is LSB first
+[PASS][TC100 UART format matrix] TX stop bit is high
+[PASS][TC100 UART format matrix] access completes with pready = 1
+[PASS][TC100 UART format matrix]  while a stop bit is in progress
+[PASS][TC100 UART format matrix] access completes with pready = 1
+[PASS][TC100 UART format matrix] TX returns idle with tx_done set
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix] cepts each mandatory UART format
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix] s rx_done after a complete frame
+[PASS][TC101 UART format matrix] _err matches the received parity
+[PASS][TC101 UART format matrix]  frame_err checks every stop bit
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix] ns the masked received character
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix] TXDATA accepts one character
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC101 UART format matrix] TX start bit is low
+[PASS][TC101 UART format matrix] TX data bit is LSB first
+[PASS][TC101 UART format matrix] TX data bit is LSB first
+[PASS][TC101 UART format matrix] TX data bit is LSB first
+[PASS][TC101 UART format matrix] TX data bit is LSB first
+[PASS][TC101 UART format matrix] TX data bit is LSB first
+[PASS][TC101 UART format matrix] TX stop bit is high
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix]  while a stop bit is in progress
+[PASS][TC101 UART format matrix] TX stop bit is high
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix]  while a stop bit is in progress
+[PASS][TC101 UART format matrix] access completes with pready = 1
+[PASS][TC101 UART format matrix] TX returns idle with tx_done set
+[PASS][TC102 UART format matrix] access completes with pready = 1
+[PASS][TC102 UART format matrix] cepts each mandatory UART format
+[PASS][TC102 UART format matrix] access completes with pready = 1
+[PASS][TC102 UART format matrix] s rx_done after a complete frame
+[PASS][TC102 UART format matrix] _err matches the received parity
+[PASS][TC102 UART format matrix]  frame_err checks every stop bit
+[PASS][TC102 UART format matrix] access completes with pready = 1
+[PASS][TC102 UART format matrix] ns the masked received character
+[PASS][TC102 UART format matrix] access completes with pready = 1
+[PASS][TC102 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC102 UART format matrix] access completes with pready = 1
+[PASS][TC102 UART format matrix] TXDATA accepts one character
+[PASS][TC102 UART format matrix] access completes with pready = 1
+[PASS][TC102 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC102 UART format matrix] TX start bit is low
+[PASS][TC102 UART format matrix] TX data bit is LSB first
+[PASS][TC102 UART format matrix] TX data bit is LSB first
+[PASS][TC102 UART format matrix] TX data bit is LSB first
+[PASS][TC102 UART format matrix] TX data bit is LSB first
+[PASS][TC102 UART format matrix] TX data bit is LSB first
+[PASS][TC102 UART format matrix] TX parity bit follows CFG
+[PASS][TC102 UART format matrix] TX stop bit is high
+[PASS][TC102 UART format matrix] access completes with pready = 1
+[PASS][TC102 UART format matrix]  while a stop bit is in progress
+[PASS][TC102 UART format matrix] access completes with pready = 1
+[PASS][TC102 UART format matrix] TX returns idle with tx_done set
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix] cepts each mandatory UART format
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix] s rx_done after a complete frame
+[PASS][TC103 UART format matrix] _err matches the received parity
+[PASS][TC103 UART format matrix]  frame_err checks every stop bit
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix] ns the masked received character
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix] TXDATA accepts one character
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC103 UART format matrix] TX start bit is low
+[PASS][TC103 UART format matrix] TX data bit is LSB first
+[PASS][TC103 UART format matrix] TX data bit is LSB first
+[PASS][TC103 UART format matrix] TX data bit is LSB first
+[PASS][TC103 UART format matrix] TX data bit is LSB first
+[PASS][TC103 UART format matrix] TX data bit is LSB first
+[PASS][TC103 UART format matrix] TX parity bit follows CFG
+[PASS][TC103 UART format matrix] TX stop bit is high
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix]  while a stop bit is in progress
+[PASS][TC103 UART format matrix] TX stop bit is high
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix]  while a stop bit is in progress
+[PASS][TC103 UART format matrix] access completes with pready = 1
+[PASS][TC103 UART format matrix] TX returns idle with tx_done set
+[PASS][TC104 UART format matrix] access completes with pready = 1
+[PASS][TC104 UART format matrix] cepts each mandatory UART format
+[PASS][TC104 UART format matrix] access completes with pready = 1
+[PASS][TC104 UART format matrix] s rx_done after a complete frame
+[PASS][TC104 UART format matrix] _err matches the received parity
+[PASS][TC104 UART format matrix]  frame_err checks every stop bit
+[PASS][TC104 UART format matrix] access completes with pready = 1
+[PASS][TC104 UART format matrix] ns the masked received character
+[PASS][TC104 UART format matrix] access completes with pready = 1
+[PASS][TC104 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC104 UART format matrix] access completes with pready = 1
+[PASS][TC104 UART format matrix] TXDATA accepts one character
+[PASS][TC104 UART format matrix] access completes with pready = 1
+[PASS][TC104 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC104 UART format matrix] TX start bit is low
+[PASS][TC104 UART format matrix] TX data bit is LSB first
+[PASS][TC104 UART format matrix] TX data bit is LSB first
+[PASS][TC104 UART format matrix] TX data bit is LSB first
+[PASS][TC104 UART format matrix] TX data bit is LSB first
+[PASS][TC104 UART format matrix] TX data bit is LSB first
+[PASS][TC104 UART format matrix] TX parity bit follows CFG
+[PASS][TC104 UART format matrix] TX stop bit is high
+[PASS][TC104 UART format matrix] access completes with pready = 1
+[PASS][TC104 UART format matrix]  while a stop bit is in progress
+[PASS][TC104 UART format matrix] access completes with pready = 1
+[PASS][TC104 UART format matrix] TX returns idle with tx_done set
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix] cepts each mandatory UART format
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix] s rx_done after a complete frame
+[PASS][TC105 UART format matrix] _err matches the received parity
+[PASS][TC105 UART format matrix]  frame_err checks every stop bit
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix] ns the masked received character
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix] TXDATA accepts one character
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC105 UART format matrix] TX start bit is low
+[PASS][TC105 UART format matrix] TX data bit is LSB first
+[PASS][TC105 UART format matrix] TX data bit is LSB first
+[PASS][TC105 UART format matrix] TX data bit is LSB first
+[PASS][TC105 UART format matrix] TX data bit is LSB first
+[PASS][TC105 UART format matrix] TX data bit is LSB first
+[PASS][TC105 UART format matrix] TX parity bit follows CFG
+[PASS][TC105 UART format matrix] TX stop bit is high
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix]  while a stop bit is in progress
+[PASS][TC105 UART format matrix] TX stop bit is high
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix]  while a stop bit is in progress
+[PASS][TC105 UART format matrix] access completes with pready = 1
+[PASS][TC105 UART format matrix] TX returns idle with tx_done set
+[PASS][TC124 UART format matrix] access completes with pready = 1
+[PASS][TC124 UART format matrix] cepts each mandatory UART format
+[PASS][TC124 UART format matrix] access completes with pready = 1
+[PASS][TC124 UART format matrix] s rx_done after a complete frame
+[PASS][TC124 UART format matrix] _err matches the received parity
+[PASS][TC124 UART format matrix]  frame_err checks every stop bit
+[PASS][TC124 UART format matrix] access completes with pready = 1
+[PASS][TC124 UART format matrix] ns the masked received character
+[PASS][TC124 UART format matrix] access completes with pready = 1
+[PASS][TC124 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC124 UART format matrix] access completes with pready = 1
+[PASS][TC124 UART format matrix] TXDATA accepts one character
+[PASS][TC124 UART format matrix] access completes with pready = 1
+[PASS][TC124 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC124 UART format matrix] TX start bit is low
+[PASS][TC124 UART format matrix] TX data bit is LSB first
+[PASS][TC124 UART format matrix] TX data bit is LSB first
+[PASS][TC124 UART format matrix] TX data bit is LSB first
+[PASS][TC124 UART format matrix] TX data bit is LSB first
+[PASS][TC124 UART format matrix] TX data bit is LSB first
+[PASS][TC124 UART format matrix] TX data bit is LSB first
+[PASS][TC124 UART format matrix] TX stop bit is high
+[PASS][TC124 UART format matrix] access completes with pready = 1
+[PASS][TC124 UART format matrix]  while a stop bit is in progress
+[PASS][TC124 UART format matrix] access completes with pready = 1
+[PASS][TC124 UART format matrix] TX returns idle with tx_done set
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix] cepts each mandatory UART format
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix] s rx_done after a complete frame
+[PASS][TC125 UART format matrix] _err matches the received parity
+[PASS][TC125 UART format matrix]  frame_err checks every stop bit
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix] ns the masked received character
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix] TXDATA accepts one character
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC125 UART format matrix] TX start bit is low
+[PASS][TC125 UART format matrix] TX data bit is LSB first
+[PASS][TC125 UART format matrix] TX data bit is LSB first
+[PASS][TC125 UART format matrix] TX data bit is LSB first
+[PASS][TC125 UART format matrix] TX data bit is LSB first
+[PASS][TC125 UART format matrix] TX data bit is LSB first
+[PASS][TC125 UART format matrix] TX data bit is LSB first
+[PASS][TC125 UART format matrix] TX stop bit is high
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix]  while a stop bit is in progress
+[PASS][TC125 UART format matrix] TX stop bit is high
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix]  while a stop bit is in progress
+[PASS][TC125 UART format matrix] access completes with pready = 1
+[PASS][TC125 UART format matrix] TX returns idle with tx_done set
+[PASS][TC126 UART format matrix] access completes with pready = 1
+[PASS][TC126 UART format matrix] cepts each mandatory UART format
+[PASS][TC126 UART format matrix] access completes with pready = 1
+[PASS][TC126 UART format matrix] s rx_done after a complete frame
+[PASS][TC126 UART format matrix] _err matches the received parity
+[PASS][TC126 UART format matrix]  frame_err checks every stop bit
+[PASS][TC126 UART format matrix] access completes with pready = 1
+[PASS][TC126 UART format matrix] ns the masked received character
+[PASS][TC126 UART format matrix] access completes with pready = 1
+[PASS][TC126 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC126 UART format matrix] access completes with pready = 1
+[PASS][TC126 UART format matrix] TXDATA accepts one character
+[PASS][TC126 UART format matrix] access completes with pready = 1
+[PASS][TC126 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC126 UART format matrix] TX start bit is low
+[PASS][TC126 UART format matrix] TX data bit is LSB first
+[PASS][TC126 UART format matrix] TX data bit is LSB first
+[PASS][TC126 UART format matrix] TX data bit is LSB first
+[PASS][TC126 UART format matrix] TX data bit is LSB first
+[PASS][TC126 UART format matrix] TX data bit is LSB first
+[PASS][TC126 UART format matrix] TX data bit is LSB first
+[PASS][TC126 UART format matrix] TX parity bit follows CFG
+[PASS][TC126 UART format matrix] TX stop bit is high
+[PASS][TC126 UART format matrix] access completes with pready = 1
+[PASS][TC126 UART format matrix]  while a stop bit is in progress
+[PASS][TC126 UART format matrix] access completes with pready = 1
+[PASS][TC126 UART format matrix] TX returns idle with tx_done set
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix] cepts each mandatory UART format
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix] s rx_done after a complete frame
+[PASS][TC127 UART format matrix] _err matches the received parity
+[PASS][TC127 UART format matrix]  frame_err checks every stop bit
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix] ns the masked received character
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix] TXDATA accepts one character
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC127 UART format matrix] TX start bit is low
+[PASS][TC127 UART format matrix] TX data bit is LSB first
+[PASS][TC127 UART format matrix] TX data bit is LSB first
+[PASS][TC127 UART format matrix] TX data bit is LSB first
+[PASS][TC127 UART format matrix] TX data bit is LSB first
+[PASS][TC127 UART format matrix] TX data bit is LSB first
+[PASS][TC127 UART format matrix] TX data bit is LSB first
+[PASS][TC127 UART format matrix] TX parity bit follows CFG
+[PASS][TC127 UART format matrix] TX stop bit is high
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix]  while a stop bit is in progress
+[PASS][TC127 UART format matrix] TX stop bit is high
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix]  while a stop bit is in progress
+[PASS][TC127 UART format matrix] access completes with pready = 1
+[PASS][TC127 UART format matrix] TX returns idle with tx_done set
+[PASS][TC128 UART format matrix] access completes with pready = 1
+[PASS][TC128 UART format matrix] cepts each mandatory UART format
+[PASS][TC128 UART format matrix] access completes with pready = 1
+[PASS][TC128 UART format matrix] s rx_done after a complete frame
+[PASS][TC128 UART format matrix] _err matches the received parity
+[PASS][TC128 UART format matrix]  frame_err checks every stop bit
+[PASS][TC128 UART format matrix] access completes with pready = 1
+[PASS][TC128 UART format matrix] ns the masked received character
+[PASS][TC128 UART format matrix] access completes with pready = 1
+[PASS][TC128 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC128 UART format matrix] access completes with pready = 1
+[PASS][TC128 UART format matrix] TXDATA accepts one character
+[PASS][TC128 UART format matrix] access completes with pready = 1
+[PASS][TC128 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC128 UART format matrix] TX start bit is low
+[PASS][TC128 UART format matrix] TX data bit is LSB first
+[PASS][TC128 UART format matrix] TX data bit is LSB first
+[PASS][TC128 UART format matrix] TX data bit is LSB first
+[PASS][TC128 UART format matrix] TX data bit is LSB first
+[PASS][TC128 UART format matrix] TX data bit is LSB first
+[PASS][TC128 UART format matrix] TX data bit is LSB first
+[PASS][TC128 UART format matrix] TX parity bit follows CFG
+[PASS][TC128 UART format matrix] TX stop bit is high
+[PASS][TC128 UART format matrix] access completes with pready = 1
+[PASS][TC128 UART format matrix]  while a stop bit is in progress
+[PASS][TC128 UART format matrix] access completes with pready = 1
+[PASS][TC128 UART format matrix] TX returns idle with tx_done set
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix] cepts each mandatory UART format
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix] s rx_done after a complete frame
+[PASS][TC129 UART format matrix] _err matches the received parity
+[PASS][TC129 UART format matrix]  frame_err checks every stop bit
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix] ns the masked received character
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix] TXDATA accepts one character
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC129 UART format matrix] TX start bit is low
+[PASS][TC129 UART format matrix] TX data bit is LSB first
+[PASS][TC129 UART format matrix] TX data bit is LSB first
+[PASS][TC129 UART format matrix] TX data bit is LSB first
+[PASS][TC129 UART format matrix] TX data bit is LSB first
+[PASS][TC129 UART format matrix] TX data bit is LSB first
+[PASS][TC129 UART format matrix] TX data bit is LSB first
+[PASS][TC129 UART format matrix] TX parity bit follows CFG
+[PASS][TC129 UART format matrix] TX stop bit is high
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix]  while a stop bit is in progress
+[PASS][TC129 UART format matrix] TX stop bit is high
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix]  while a stop bit is in progress
+[PASS][TC129 UART format matrix] access completes with pready = 1
+[PASS][TC129 UART format matrix] TX returns idle with tx_done set
+[PASS][TC148 UART format matrix] access completes with pready = 1
+[PASS][TC148 UART format matrix] cepts each mandatory UART format
+[PASS][TC148 UART format matrix] access completes with pready = 1
+[PASS][TC148 UART format matrix] s rx_done after a complete frame
+[PASS][TC148 UART format matrix] _err matches the received parity
+[PASS][TC148 UART format matrix]  frame_err checks every stop bit
+[PASS][TC148 UART format matrix] access completes with pready = 1
+[PASS][TC148 UART format matrix] ns the masked received character
+[PASS][TC148 UART format matrix] access completes with pready = 1
+[PASS][TC148 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC148 UART format matrix] access completes with pready = 1
+[PASS][TC148 UART format matrix] TXDATA accepts one character
+[PASS][TC148 UART format matrix] access completes with pready = 1
+[PASS][TC148 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC148 UART format matrix] TX start bit is low
+[PASS][TC148 UART format matrix] TX data bit is LSB first
+[PASS][TC148 UART format matrix] TX data bit is LSB first
+[PASS][TC148 UART format matrix] TX data bit is LSB first
+[PASS][TC148 UART format matrix] TX data bit is LSB first
+[PASS][TC148 UART format matrix] TX data bit is LSB first
+[PASS][TC148 UART format matrix] TX data bit is LSB first
+[PASS][TC148 UART format matrix] TX data bit is LSB first
+[PASS][TC148 UART format matrix] TX stop bit is high
+[PASS][TC148 UART format matrix] access completes with pready = 1
+[PASS][TC148 UART format matrix]  while a stop bit is in progress
+[PASS][TC148 UART format matrix] access completes with pready = 1
+[PASS][TC148 UART format matrix] TX returns idle with tx_done set
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix] cepts each mandatory UART format
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix] s rx_done after a complete frame
+[PASS][TC149 UART format matrix] _err matches the received parity
+[PASS][TC149 UART format matrix]  frame_err checks every stop bit
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix] ns the masked received character
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix] TXDATA accepts one character
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC149 UART format matrix] TX start bit is low
+[PASS][TC149 UART format matrix] TX data bit is LSB first
+[PASS][TC149 UART format matrix] TX data bit is LSB first
+[PASS][TC149 UART format matrix] TX data bit is LSB first
+[PASS][TC149 UART format matrix] TX data bit is LSB first
+[PASS][TC149 UART format matrix] TX data bit is LSB first
+[PASS][TC149 UART format matrix] TX data bit is LSB first
+[PASS][TC149 UART format matrix] TX data bit is LSB first
+[PASS][TC149 UART format matrix] TX stop bit is high
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix]  while a stop bit is in progress
+[PASS][TC149 UART format matrix] TX stop bit is high
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix]  while a stop bit is in progress
+[PASS][TC149 UART format matrix] access completes with pready = 1
+[PASS][TC149 UART format matrix] TX returns idle with tx_done set
+[PASS][TC150 UART format matrix] access completes with pready = 1
+[PASS][TC150 UART format matrix] cepts each mandatory UART format
+[PASS][TC150 UART format matrix] access completes with pready = 1
+[PASS][TC150 UART format matrix] s rx_done after a complete frame
+[PASS][TC150 UART format matrix] _err matches the received parity
+[PASS][TC150 UART format matrix]  frame_err checks every stop bit
+[PASS][TC150 UART format matrix] access completes with pready = 1
+[PASS][TC150 UART format matrix] ns the masked received character
+[PASS][TC150 UART format matrix] access completes with pready = 1
+[PASS][TC150 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC150 UART format matrix] access completes with pready = 1
+[PASS][TC150 UART format matrix] TXDATA accepts one character
+[PASS][TC150 UART format matrix] access completes with pready = 1
+[PASS][TC150 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC150 UART format matrix] TX start bit is low
+[PASS][TC150 UART format matrix] TX data bit is LSB first
+[PASS][TC150 UART format matrix] TX data bit is LSB first
+[PASS][TC150 UART format matrix] TX data bit is LSB first
+[PASS][TC150 UART format matrix] TX data bit is LSB first
+[PASS][TC150 UART format matrix] TX data bit is LSB first
+[PASS][TC150 UART format matrix] TX data bit is LSB first
+[PASS][TC150 UART format matrix] TX data bit is LSB first
+[PASS][TC150 UART format matrix] TX parity bit follows CFG
+[PASS][TC150 UART format matrix] TX stop bit is high
+[PASS][TC150 UART format matrix] access completes with pready = 1
+[PASS][TC150 UART format matrix]  while a stop bit is in progress
+[PASS][TC150 UART format matrix] access completes with pready = 1
+[PASS][TC150 UART format matrix] TX returns idle with tx_done set
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix] cepts each mandatory UART format
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix] s rx_done after a complete frame
+[PASS][TC151 UART format matrix] _err matches the received parity
+[PASS][TC151 UART format matrix]  frame_err checks every stop bit
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix] ns the masked received character
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix] TXDATA accepts one character
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC151 UART format matrix] TX start bit is low
+[PASS][TC151 UART format matrix] TX data bit is LSB first
+[PASS][TC151 UART format matrix] TX data bit is LSB first
+[PASS][TC151 UART format matrix] TX data bit is LSB first
+[PASS][TC151 UART format matrix] TX data bit is LSB first
+[PASS][TC151 UART format matrix] TX data bit is LSB first
+[PASS][TC151 UART format matrix] TX data bit is LSB first
+[PASS][TC151 UART format matrix] TX data bit is LSB first
+[PASS][TC151 UART format matrix] TX parity bit follows CFG
+[PASS][TC151 UART format matrix] TX stop bit is high
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix]  while a stop bit is in progress
+[PASS][TC151 UART format matrix] TX stop bit is high
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix]  while a stop bit is in progress
+[PASS][TC151 UART format matrix] access completes with pready = 1
+[PASS][TC151 UART format matrix] TX returns idle with tx_done set
+[PASS][TC152 UART format matrix] access completes with pready = 1
+[PASS][TC152 UART format matrix] cepts each mandatory UART format
+[PASS][TC152 UART format matrix] access completes with pready = 1
+[PASS][TC152 UART format matrix] s rx_done after a complete frame
+[PASS][TC152 UART format matrix] _err matches the received parity
+[PASS][TC152 UART format matrix]  frame_err checks every stop bit
+[PASS][TC152 UART format matrix] access completes with pready = 1
+[PASS][TC152 UART format matrix] ns the masked received character
+[PASS][TC152 UART format matrix] access completes with pready = 1
+[PASS][TC152 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC152 UART format matrix] access completes with pready = 1
+[PASS][TC152 UART format matrix] TXDATA accepts one character
+[PASS][TC152 UART format matrix] access completes with pready = 1
+[PASS][TC152 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC152 UART format matrix] TX start bit is low
+[PASS][TC152 UART format matrix] TX data bit is LSB first
+[PASS][TC152 UART format matrix] TX data bit is LSB first
+[PASS][TC152 UART format matrix] TX data bit is LSB first
+[PASS][TC152 UART format matrix] TX data bit is LSB first
+[PASS][TC152 UART format matrix] TX data bit is LSB first
+[PASS][TC152 UART format matrix] TX data bit is LSB first
+[PASS][TC152 UART format matrix] TX data bit is LSB first
+[PASS][TC152 UART format matrix] TX parity bit follows CFG
+[PASS][TC152 UART format matrix] TX stop bit is high
+[PASS][TC152 UART format matrix] access completes with pready = 1
+[PASS][TC152 UART format matrix]  while a stop bit is in progress
+[PASS][TC152 UART format matrix] access completes with pready = 1
+[PASS][TC152 UART format matrix] TX returns idle with tx_done set
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix] cepts each mandatory UART format
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix] s rx_done after a complete frame
+[PASS][TC153 UART format matrix] _err matches the received parity
+[PASS][TC153 UART format matrix]  frame_err checks every stop bit
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix] ns the masked received character
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix] TXDATA accepts one character
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC153 UART format matrix] TX start bit is low
+[PASS][TC153 UART format matrix] TX data bit is LSB first
+[PASS][TC153 UART format matrix] TX data bit is LSB first
+[PASS][TC153 UART format matrix] TX data bit is LSB first
+[PASS][TC153 UART format matrix] TX data bit is LSB first
+[PASS][TC153 UART format matrix] TX data bit is LSB first
+[PASS][TC153 UART format matrix] TX data bit is LSB first
+[PASS][TC153 UART format matrix] TX data bit is LSB first
+[PASS][TC153 UART format matrix] TX parity bit follows CFG
+[PASS][TC153 UART format matrix] TX stop bit is high
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix]  while a stop bit is in progress
+[PASS][TC153 UART format matrix] TX stop bit is high
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix]  while a stop bit is in progress
+[PASS][TC153 UART format matrix] access completes with pready = 1
+[PASS][TC153 UART format matrix] TX returns idle with tx_done set
+[PASS][TC172 UART format matrix] access completes with pready = 1
+[PASS][TC172 UART format matrix] cepts each mandatory UART format
+[PASS][TC172 UART format matrix] access completes with pready = 1
+[PASS][TC172 UART format matrix] s rx_done after a complete frame
+[PASS][TC172 UART format matrix] _err matches the received parity
+[PASS][TC172 UART format matrix]  frame_err checks every stop bit
+[PASS][TC172 UART format matrix] access completes with pready = 1
+[PASS][TC172 UART format matrix] ns the masked received character
+[PASS][TC172 UART format matrix] access completes with pready = 1
+[PASS][TC172 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC172 UART format matrix] access completes with pready = 1
+[PASS][TC172 UART format matrix] TXDATA accepts one character
+[PASS][TC172 UART format matrix] access completes with pready = 1
+[PASS][TC172 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC172 UART format matrix] TX start bit is low
+[PASS][TC172 UART format matrix] TX data bit is LSB first
+[PASS][TC172 UART format matrix] TX data bit is LSB first
+[PASS][TC172 UART format matrix] TX data bit is LSB first
+[PASS][TC172 UART format matrix] TX data bit is LSB first
+[PASS][TC172 UART format matrix] TX data bit is LSB first
+[PASS][TC172 UART format matrix] TX data bit is LSB first
+[PASS][TC172 UART format matrix] TX data bit is LSB first
+[PASS][TC172 UART format matrix] TX data bit is LSB first
+[PASS][TC172 UART format matrix] TX stop bit is high
+[PASS][TC172 UART format matrix] access completes with pready = 1
+[PASS][TC172 UART format matrix]  while a stop bit is in progress
+[PASS][TC172 UART format matrix] access completes with pready = 1
+[PASS][TC172 UART format matrix] TX returns idle with tx_done set
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix] cepts each mandatory UART format
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix] s rx_done after a complete frame
+[PASS][TC173 UART format matrix] _err matches the received parity
+[PASS][TC173 UART format matrix]  frame_err checks every stop bit
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix] ns the masked received character
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix] TXDATA accepts one character
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC173 UART format matrix] TX start bit is low
+[PASS][TC173 UART format matrix] TX data bit is LSB first
+[PASS][TC173 UART format matrix] TX data bit is LSB first
+[PASS][TC173 UART format matrix] TX data bit is LSB first
+[PASS][TC173 UART format matrix] TX data bit is LSB first
+[PASS][TC173 UART format matrix] TX data bit is LSB first
+[PASS][TC173 UART format matrix] TX data bit is LSB first
+[PASS][TC173 UART format matrix] TX data bit is LSB first
+[PASS][TC173 UART format matrix] TX data bit is LSB first
+[PASS][TC173 UART format matrix] TX stop bit is high
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix]  while a stop bit is in progress
+[PASS][TC173 UART format matrix] TX stop bit is high
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix]  while a stop bit is in progress
+[PASS][TC173 UART format matrix] access completes with pready = 1
+[PASS][TC173 UART format matrix] TX returns idle with tx_done set
+[PASS][TC174 UART format matrix] access completes with pready = 1
+[PASS][TC174 UART format matrix] cepts each mandatory UART format
+[PASS][TC174 UART format matrix] access completes with pready = 1
+[PASS][TC174 UART format matrix] s rx_done after a complete frame
+[PASS][TC174 UART format matrix] _err matches the received parity
+[PASS][TC174 UART format matrix]  frame_err checks every stop bit
+[PASS][TC174 UART format matrix] access completes with pready = 1
+[PASS][TC174 UART format matrix] ns the masked received character
+[PASS][TC174 UART format matrix] access completes with pready = 1
+[PASS][TC174 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC174 UART format matrix] access completes with pready = 1
+[PASS][TC174 UART format matrix] TXDATA accepts one character
+[PASS][TC174 UART format matrix] access completes with pready = 1
+[PASS][TC174 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC174 UART format matrix] TX start bit is low
+[PASS][TC174 UART format matrix] TX data bit is LSB first
+[PASS][TC174 UART format matrix] TX data bit is LSB first
+[PASS][TC174 UART format matrix] TX data bit is LSB first
+[PASS][TC174 UART format matrix] TX data bit is LSB first
+[PASS][TC174 UART format matrix] TX data bit is LSB first
+[PASS][TC174 UART format matrix] TX data bit is LSB first
+[PASS][TC174 UART format matrix] TX data bit is LSB first
+[PASS][TC174 UART format matrix] TX data bit is LSB first
+[PASS][TC174 UART format matrix] TX parity bit follows CFG
+[PASS][TC174 UART format matrix] TX stop bit is high
+[PASS][TC174 UART format matrix] access completes with pready = 1
+[PASS][TC174 UART format matrix]  while a stop bit is in progress
+[PASS][TC174 UART format matrix] access completes with pready = 1
+[PASS][TC174 UART format matrix] TX returns idle with tx_done set
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix] cepts each mandatory UART format
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix] s rx_done after a complete frame
+[PASS][TC175 UART format matrix] _err matches the received parity
+[PASS][TC175 UART format matrix]  frame_err checks every stop bit
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix] ns the masked received character
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix] TXDATA accepts one character
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC175 UART format matrix] TX start bit is low
+[PASS][TC175 UART format matrix] TX data bit is LSB first
+[PASS][TC175 UART format matrix] TX data bit is LSB first
+[PASS][TC175 UART format matrix] TX data bit is LSB first
+[PASS][TC175 UART format matrix] TX data bit is LSB first
+[PASS][TC175 UART format matrix] TX data bit is LSB first
+[PASS][TC175 UART format matrix] TX data bit is LSB first
+[PASS][TC175 UART format matrix] TX data bit is LSB first
+[PASS][TC175 UART format matrix] TX data bit is LSB first
+[PASS][TC175 UART format matrix] TX parity bit follows CFG
+[PASS][TC175 UART format matrix] TX stop bit is high
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix]  while a stop bit is in progress
+[PASS][TC175 UART format matrix] TX stop bit is high
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix]  while a stop bit is in progress
+[PASS][TC175 UART format matrix] access completes with pready = 1
+[PASS][TC175 UART format matrix] TX returns idle with tx_done set
+[PASS][TC176 UART format matrix] access completes with pready = 1
+[PASS][TC176 UART format matrix] cepts each mandatory UART format
+[PASS][TC176 UART format matrix] access completes with pready = 1
+[PASS][TC176 UART format matrix] s rx_done after a complete frame
+[PASS][TC176 UART format matrix] _err matches the received parity
+[PASS][TC176 UART format matrix]  frame_err checks every stop bit
+[PASS][TC176 UART format matrix] access completes with pready = 1
+[PASS][TC176 UART format matrix] ns the masked received character
+[PASS][TC176 UART format matrix] access completes with pready = 1
+[PASS][TC176 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC176 UART format matrix] access completes with pready = 1
+[PASS][TC176 UART format matrix] TXDATA accepts one character
+[PASS][TC176 UART format matrix] access completes with pready = 1
+[PASS][TC176 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC176 UART format matrix] TX start bit is low
+[PASS][TC176 UART format matrix] TX data bit is LSB first
+[PASS][TC176 UART format matrix] TX data bit is LSB first
+[PASS][TC176 UART format matrix] TX data bit is LSB first
+[PASS][TC176 UART format matrix] TX data bit is LSB first
+[PASS][TC176 UART format matrix] TX data bit is LSB first
+[PASS][TC176 UART format matrix] TX data bit is LSB first
+[PASS][TC176 UART format matrix] TX data bit is LSB first
+[PASS][TC176 UART format matrix] TX data bit is LSB first
+[PASS][TC176 UART format matrix] TX parity bit follows CFG
+[PASS][TC176 UART format matrix] TX stop bit is high
+[PASS][TC176 UART format matrix] access completes with pready = 1
+[PASS][TC176 UART format matrix]  while a stop bit is in progress
+[PASS][TC176 UART format matrix] access completes with pready = 1
+[PASS][TC176 UART format matrix] TX returns idle with tx_done set
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix] cepts each mandatory UART format
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix] s rx_done after a complete frame
+[PASS][TC177 UART format matrix] _err matches the received parity
+[PASS][TC177 UART format matrix]  frame_err checks every stop bit
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix] ns the masked received character
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix] ng RXDATA clears RX status flags
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix] TXDATA accepts one character
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix] rt_tx accepts a transmit request
+[PASS][TC177 UART format matrix] TX start bit is low
+[PASS][TC177 UART format matrix] TX data bit is LSB first
+[PASS][TC177 UART format matrix] TX data bit is LSB first
+[PASS][TC177 UART format matrix] TX data bit is LSB first
+[PASS][TC177 UART format matrix] TX data bit is LSB first
+[PASS][TC177 UART format matrix] TX data bit is LSB first
+[PASS][TC177 UART format matrix] TX data bit is LSB first
+[PASS][TC177 UART format matrix] TX data bit is LSB first
+[PASS][TC177 UART format matrix] TX data bit is LSB first
+[PASS][TC177 UART format matrix] TX parity bit follows CFG
+[PASS][TC177 UART format matrix] TX stop bit is high
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix]  while a stop bit is in progress
+[PASS][TC177 UART format matrix] TX stop bit is high
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix]  while a stop bit is in progress
+[PASS][TC177 UART format matrix] access completes with pready = 1
+[PASS][TC177 UART format matrix] TX returns idle with tx_done set
+
+[TESTCASE 5] parity and framing errors
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors]  parity and framing error checks
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] s rx_done after a complete frame
+[PASS][TC5 parity and framing errors] _err matches the received parity
+[PASS][TC5 parity and framing errors]  frame_err checks every stop bit
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] ns the masked received character
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] ng RXDATA clears RX status flags
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] top format for stop error checks
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] s rx_done after a complete frame
+[PASS][TC5 parity and framing errors] _err matches the received parity
+[PASS][TC5 parity and framing errors]  frame_err checks every stop bit
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] ns the masked received character
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] ng RXDATA clears RX status flags
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] s rx_done after a complete frame
+[PASS][TC5 parity and framing errors] _err matches the received parity
+[PASS][TC5 parity and framing errors]  frame_err checks every stop bit
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] ns the masked received character
+[PASS][TC5 parity and framing errors] access completes with pready = 1
+[PASS][TC5 parity and framing errors] ng RXDATA clears RX status flags
+
+[TESTCASE 6] level IRQ behavior
+[PASS][TC6 level IRQ behavior] access completes with pready = 1
+[PASS][TC6 level IRQ behavior]  enables RX for interrupt checks
+[PASS][TC6 level IRQ behavior] access completes with pready = 1
+[PASS][TC6 level IRQ behavior] ER enables all interrupt sources
+[PASS][TC6 level IRQ behavior] access completes with pready = 1
+[PASS][TC6 level IRQ behavior] rrupt is level high when enabled
+[PASS][TC6 level IRQ behavior] access completes with pready = 1
+[PASS][TC6 level IRQ behavior] ears when all sources are masked
+[PASS][TC6 level IRQ behavior] access completes with pready = 1
+[PASS][TC6 level IRQ behavior] rts IRQ when RXDATA becomes full
+[PASS][TC6 level IRQ behavior] access completes with pready = 1
+[PASS][TC6 level IRQ behavior] ars the rx_done interrupt source
+[PASS][TC6 level IRQ behavior] access completes with pready = 1
+[PASS][TC6 level IRQ behavior] e asserts IRQ for a parity error
+[PASS][TC6 level IRQ behavior] access completes with pready = 1
+[PASS][TC6 level IRQ behavior] he parity-error interrupt source
+
+[TESTCASE 7] single-entry RX overrun
+[PASS][TC7 single-entry RX overrun] access completes with pready = 1
+[PASS][TC7 single-entry RX overrun] access completes with pready = 1
+[PASS][TC7 single-entry RX overrun] FG enables RX for overrun checks
+[PASS][TC7 single-entry RX overrun] access completes with pready = 1
+[PASS][TC7 single-entry RX overrun] unread RX character sets overrun
+[PASS][TC7 single-entry RX overrun] access completes with pready = 1
+[PASS][TC7 single-entry RX overrun] preserves the first RX character
+[PASS][TC7 single-entry RX overrun] access completes with pready = 1
+[PASS][TC7 single-entry RX overrun] XDATA clears overrun and rx_done
+[PASS][TC7 single-entry RX overrun] access completes with pready = 1
+[PASS][TC7 single-entry RX overrun]  FIFO entry exists after overrun
+
+[TESTCASE 8] software reset
+[PASS][TC8 software reset] access completes with pready = 1
+[PASS][TC8 software reset] access completes with pready = 1
+[PASS][TC8 software reset] access completes with pready = 1
+[PASS][TC8 software reset] ART pins idle during reset pulse
+[PASS][TC8 software reset] access completes with pready = 1
+[PASS][TC8 software reset] Soft reset restores CFG
+[PASS][TC8 software reset] access completes with pready = 1
+[PASS][TC8 software reset] Soft reset restores BAUD
+[PASS][TC8 software reset] access completes with pready = 1
+[PASS][TC8 software reset] Soft reset restores IER
+[PASS][TC8 software reset] se, empty enabled RX asserts RTS
+
+APB-UART DV: 833 checks, 0 failures
+/home/vietanh/Downloads/code/UART/UART/tb/tb_apb_uart.v:490: $finish called at 6007320000 (1ps)

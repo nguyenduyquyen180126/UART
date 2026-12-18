@@ -1,0 +1,215 @@
+EQY 16:25:12 [apb_uart_scan] read_gold: starting process "yosys -ql apb_uart_scan/gold.log apb_uart_scan/gold.ys"
+EQY 16:25:12 [apb_uart_scan] read_gold: finished (returncode=0)
+EQY 16:25:12 [apb_uart_scan] read_gate: starting process "yosys -ql apb_uart_scan/gate.log apb_uart_scan/gate.ys"
+EQY 16:25:13 [apb_uart_scan] read_gate: finished (returncode=0)
+EQY 16:25:13 [apb_uart_scan] combine: starting process "yosys -ql apb_uart_scan/combine.log apb_uart_scan/combine.ys"
+EQY 16:25:13 [apb_uart_scan] combine: finished (returncode=0)
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_apb_regs.baud None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_apb_regs.cfg None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_apb_regs.soft_rst_reg None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_apb_regs.start_reg None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_apb_regs.tx_data_reg None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_rx_uart.bit_cnt_inst.bit_cnt None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_rx_uart.frame_err None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_rx_uart.overrun None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_rx_uart.rts_n_q None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_rx_uart.rx_data None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_rx_uart.tick_cnt_inst.tick_cnt None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_tx_uart.cts_n_sync2 None.
+EQY 16:25:14 [apb_uart_scan] Warning: Cannot find second entity in u_tx_uart.u_bit_cnt.cnt None.
+EQY 16:25:14 [apb_uart_scan] partition: starting process "cd apb_uart_scan; yosys -ql partition.log partition.ys"
+EQY 16:25:14 [apb_uart_scan] partition: finished (returncode=0)
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.pslverr contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.prdata.0 contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.irq contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.parity_err_status contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.rts_n contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.rx_done_status contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.u_tx_uart.u_baud_gen.cnt contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.u_tx_uart.controller.state contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.u_rx_uart.u_rx_baud_gen.cnt contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.u_rx_uart.rx_shift contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.u_rx_uart.rx_par_acc contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.u_rx_uart.rx_controller_inst.state contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] Warning: Partition apb_uart.u_rx_uart.rx_armed contains 1 unused gate inputs.
+EQY 16:25:14 [apb_uart_scan] run: starting process "make -j16 -C apb_uart_scan -f strategies.mk"
+EQY 16:25:14 [apb_uart_scan] run: make: Entering directory '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/apb_uart_scan'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.irq'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.parity_err_status'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.0'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.10'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.16'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.17'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.18'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.19'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.20'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.21'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.22'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.23'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.24'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.25'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.26'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.27'..
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.18' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.28'..
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.20' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.16' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.29'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.30'..
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.24' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.17' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.prdata.31'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.pready'..
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.27' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.pslverr'..
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.26' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.22' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.rts_n'..
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.rx_done_status'..
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.21' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.tx'..
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.23' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.tx_done_status'..
+EQY 16:25:14 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.25' using strategy 'simple'
+EQY 16:25:14 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_apb_regs.ier'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.19' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.rx_armed'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.28' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.29' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.rx_controller_inst.state'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.pready' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.rx_par_acc'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.tx_done_status' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.rx_shift'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.31' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.rx_sync1'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.30' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.rx_sync2'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_apb_regs.ier' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.u_rx_baud_gen.acc_q'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.rx_sync1' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.u_rx_baud_gen.carry_q'..
+EQY 16:25:15 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.rx_sync2' using strategy 'simple'
+EQY 16:25:15 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_rx_uart.u_rx_baud_gen.cnt'..
+EQY 16:25:18 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.rx_done_status' using strategy 'simple': equivalence unknown
+EQY 16:25:18 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_tx_uart.controller.state'..
+EQY 16:25:19 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_rx_uart.rx_armed' using strategy 'simple': equivalence unknown
+EQY 16:25:19 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_tx_uart.cts_n_sync1'..
+EQY 16:25:19 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched' using strategy 'simple': equivalence unknown
+EQY 16:25:19 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_tx_uart.tick_cnt_ins.cnt'..
+EQY 16:25:19 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.parity_err_status' using strategy 'simple': equivalence unknown
+EQY 16:25:19 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_tx_uart.u_baud_gen.acc_q'..
+EQY 16:25:19 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_rx_uart.rx_par_acc' using strategy 'simple': equivalence unknown
+EQY 16:25:19 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_tx_uart.u_baud_gen.carry_q'..
+EQY 16:25:19 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_tx_uart.cts_n_sync1' using strategy 'simple'
+EQY 16:25:19 [apb_uart_scan] run: Running strategy 'simple' on 'apb_uart.u_tx_uart.u_baud_gen.cnt'..
+EQY 16:25:19 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_tx_uart.tick_cnt_ins.cnt' using strategy 'simple'
+EQY 16:25:19 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.parity_err_status'..
+EQY 16:25:20 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.rts_n' using strategy 'simple': equivalence unknown
+EQY 16:25:20 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.rts_n'..
+EQY 16:25:21 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.pslverr' using strategy 'simple': equivalence unknown
+EQY 16:25:21 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.rx_done_status'..
+EQY 16:25:22 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.tx' using strategy 'simple': equivalence unknown
+EQY 16:25:22 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_rx_uart.rx_armed'..
+EQY 16:25:22 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.parity_err_status' using strategy 'pdr'
+EQY 16:25:22 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched'..
+EQY 16:25:22 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.irq' using strategy 'simple': equivalence unknown
+EQY 16:25:22 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_rx_uart.rx_par_acc'..
+EQY 16:25:22 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_rx_uart.rx_shift' using strategy 'simple': equivalence unknown
+EQY 16:25:22 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.irq'..
+EQY 16:25:22 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.rts_n' using strategy 'pdr'
+EQY 16:25:22 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.pslverr'..
+EQY 16:25:23 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.prdata.10' using strategy 'simple': equivalence unknown
+EQY 16:25:23 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.tx'..
+EQY 16:25:23 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.rx_done_status' using strategy 'pdr'
+EQY 16:25:23 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_rx_uart.rx_shift'..
+EQY 16:25:23 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_rx_uart.rx_controller_inst.state' using strategy 'simple': equivalence unknown
+EQY 16:25:23 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.prdata.10'..
+EQY 16:25:24 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.rx_armed' using strategy 'pdr'
+EQY 16:25:24 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_rx_uart.rx_controller_inst.state'..
+EQY 16:25:24 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.rx_par_acc' using strategy 'pdr'
+EQY 16:25:24 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched' using strategy 'pdr'
+EQY 16:25:25 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.irq' using strategy 'pdr'
+EQY 16:25:25 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.pslverr' using strategy 'pdr'
+EQY 16:25:26 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_rx_uart.u_rx_baud_gen.carry_q' using strategy 'simple': equivalence unknown
+EQY 16:25:26 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_rx_uart.u_rx_baud_gen.carry_q'..
+EQY 16:25:26 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.10' using strategy 'pdr'
+EQY 16:25:26 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_tx_uart.controller.state' using strategy 'simple': equivalence unknown
+EQY 16:25:26 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_tx_uart.controller.state'..
+EQY 16:25:27 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_rx_uart.u_rx_baud_gen.acc_q' using strategy 'simple': equivalence unknown
+EQY 16:25:27 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_rx_uart.u_rx_baud_gen.acc_q'..
+EQY 16:25:27 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_tx_uart.u_baud_gen.carry_q' using strategy 'simple': equivalence unknown
+EQY 16:25:27 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_tx_uart.u_baud_gen.carry_q'..
+EQY 16:25:27 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_rx_uart.u_rx_baud_gen.cnt' using strategy 'simple': equivalence unknown
+EQY 16:25:27 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_rx_uart.u_rx_baud_gen.cnt'..
+EQY 16:25:28 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.tx' using strategy 'pdr'
+EQY 16:25:29 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_tx_uart.controller.state' using strategy 'pdr'
+EQY 16:25:29 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.u_rx_baud_gen.carry_q' using strategy 'pdr'
+EQY 16:25:30 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_tx_uart.u_baud_gen.cnt' using strategy 'simple': equivalence unknown
+EQY 16:25:30 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_tx_uart.u_baud_gen.cnt'..
+EQY 16:25:30 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.rx_shift' using strategy 'pdr'
+EQY 16:25:30 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_tx_uart.u_baud_gen.carry_q' using strategy 'pdr'
+EQY 16:25:30 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.u_tx_uart.u_baud_gen.acc_q' using strategy 'simple': equivalence unknown
+EQY 16:25:30 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.u_tx_uart.u_baud_gen.acc_q'..
+EQY 16:25:30 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.u_rx_baud_gen.cnt' using strategy 'pdr'
+EQY 16:25:30 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.u_rx_baud_gen.acc_q' using strategy 'pdr'
+EQY 16:25:31 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_tx_uart.u_baud_gen.cnt' using strategy 'pdr'
+EQY 16:25:31 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_tx_uart.u_baud_gen.acc_q' using strategy 'pdr'
+EQY 16:25:32 [apb_uart_scan] run: Could not prove equivalence of partition 'apb_uart.prdata.0' using strategy 'simple': equivalence unknown
+EQY 16:25:32 [apb_uart_scan] run: Running strategy 'pdr' on 'apb_uart.prdata.0'..
+EQY 16:25:34 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.u_rx_uart.rx_controller_inst.state' using strategy 'pdr'
+EQY 16:25:34 [apb_uart_scan] run: Proved equivalence of partition 'apb_uart.prdata.0' using strategy 'pdr'
+EQY 16:25:34 [apb_uart_scan] run: make -f strategies.mk summary
+EQY 16:25:34 [apb_uart_scan] run: make[1]: Entering directory '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/apb_uart_scan'
+EQY 16:25:34 [apb_uart_scan] run: make[1]: Leaving directory '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/apb_uart_scan'
+EQY 16:25:34 [apb_uart_scan] run: make: Leaving directory '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/apb_uart_scan'
+EQY 16:25:34 [apb_uart_scan] run: finished (returncode=0)
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.tx
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.pslverr
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.pready
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.31
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.30
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.29
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.28
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.27
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.26
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.25
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.24
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.23
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.22
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.21
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.20
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.19
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.18
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.17
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.16
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.10
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.prdata.0
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.irq
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.parity_err_status
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.rts_n
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.rx_done_status
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.tx_done_status
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_tx_uart.u_baud_gen.cnt
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_tx_uart.u_baud_gen.carry_q
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_tx_uart.u_baud_gen.acc_q
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_tx_uart.tick_cnt_ins.cnt
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_tx_uart.cts_n_sync1
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_tx_uart.controller.state
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.u_rx_baud_gen.cnt
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.u_rx_baud_gen.carry_q
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.u_rx_baud_gen.acc_q
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.rx_sync2
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.rx_sync1
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.rx_shift
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.rx_par_acc
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.rx_controller_inst.state
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_rx_uart.rx_armed
+EQY 16:25:34 [apb_uart_scan] Successfully proved equivalence of partition apb_uart.u_apb_regs.ier
+EQY 16:25:34 [apb_uart_scan] Successfully proved designs equivalent
+EQY 16:25:34 [apb_uart_scan] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:22 (22)
+EQY 16:25:34 [apb_uart_scan] summary: Elapsed process time [H:MM:SS (secs)]: 0:03:15 (195)
+EQY 16:25:34 [apb_uart_scan] DONE (PASS, rc=0)

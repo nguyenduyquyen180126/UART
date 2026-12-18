@@ -1,0 +1,18 @@
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/tt_submission/:
+total 5.9M
+-rw-r--r-- 1 vietanh vietanh  188 Dec 18 18:10 commit_id.json
+-rw-r--r-- 1 vietanh vietanh  191 Dec 18 18:10 pdk.json
+-rw-r--r-- 1 vietanh vietanh 172K Dec 18 18:10 resolved.json
+drwxr-xr-x 2 vietanh vietanh 4.0K Dec 18 18:10 stats
+-rw-r--r-- 1 vietanh vietanh 2.3M Dec 18 18:10 tt_um_hust_apb_uart.gds
+-rw-r--r-- 1 vietanh vietanh  11K Dec 18 18:10 tt_um_hust_apb_uart.lef
+-rw-r--r-- 1 vietanh vietanh 1.1M Dec 18 18:10 tt_um_hust_apb_uart.max.spef
+-rw-r--r-- 1 vietanh vietanh 990K Dec 18 18:10 tt_um_hust_apb_uart.min.spef
+-rw-r--r-- 1 vietanh vietanh 998K Dec 18 18:10 tt_um_hust_apb_uart.nom.spef
+-rw-r--r-- 1 vietanh vietanh 132K Dec 18 18:10 tt_um_hust_apb_uart.oas
+-rw-r--r-- 1 vietanh vietanh 323K Dec 18 18:10 tt_um_hust_apb_uart.v
+
+/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/tt_submission/stats/:
+total 20K
+-rw-r--r-- 1 vietanh vietanh  16K Dec 18 18:10 metrics.csv
+-rw-r--r-- 1 vietanh vietanh 2.9K Dec 18 18:10 synthesis-stats.txt

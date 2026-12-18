@@ -1,0 +1,623 @@
+VCD info: dumpfile wave.vcd opened for output.
+
+======================================================================
+   DV TESTBENCH: APB-UART TX STRICT SPECIFICATION 1.1 VERIFICATION   
+======================================================================
+[INFO] System released from reset (rst_n = 1) at time 600000 ns
+----------------------------------------------------------------------
+[TC #01] Reset State: STAT.tx_done must reset to 1 (Transmitter IDLE/READY)
+  >>> [PASS] Reset state verified: tx_done = 1, tx_busy = 0, tx = 1 (MARK).
+[MODE] RUNNING COMPREHENSIVE FULL SPEC 1.1 REGRESSION SUITE
+
+======================================================================
+>>> TEST GROUP 1: STANDARD FRAME CONFIGURATIONS (8N1, 8E1, 8O1, 8N2...)
+======================================================================
+----------------------------------------------------------------------
+[TC #02] 8N1: Transmit 0xA5 @ 9600 baud
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xa5 | Captured: 0xa5 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #03] 8N1: Transmit 0x5A @ 9600 baud
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x5a | Captured: 0x5a | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #04] 8E1: Transmit 0x3C (Even Parity = 0)
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x3c | Captured: 0x3c | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #05] 8E1: Transmit 0xFF (Even Parity = 0)
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0xff | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #06] 8E1: Transmit 0x01 (Even Parity = 1)
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #07] 8O1: Transmit 0x77 (Odd Parity = 0)
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x77 | Captured: 0x77 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #08] 8O1: Transmit 0x00 (Odd Parity = 1)
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #09] 8O1: Transmit 0xAA (Odd Parity = 1)
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xaa | Captured: 0xaa | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #10] 8N2: Transmit 0xC3 with 2 Stop Bits
+         Config: Data=8b | Stop=2 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xc3 | Captured: 0xc3 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #11] 8E2: Transmit 0x55 @ 19200 Baud
+         Config: Data=8b | Stop=2 | Parity=Even | Baud=19200 (Spec BitTime=52080.00 ns)
+  >>> [PASS] Transmitted: 0x55 | Captured: 0x55 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #12] 8O2: Transmit 0xAA @ 19200 Baud
+         Config: Data=8b | Stop=2 | Parity=Odd | Baud=19200 (Spec BitTime=52080.00 ns)
+  >>> [PASS] Transmitted: 0xaa | Captured: 0xaa | Flags: tx_done=1, tx_busy=0
+
+======================================================================
+>>> TEST GROUP 2: DATA LENGTHS & ZERO-MASKING (5, 6, 7 BITS)
+======================================================================
+----------------------------------------------------------------------
+[TC #13] 7N1: Zero-masking bit 7 (Send 0xFF -> Tx 0x7F)
+         Config: Data=7b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #14] 7E1: Zero-masking bit 7 with Even Parity (Tx 0x7F, P=1)
+         Config: Data=7b | Stop=1 | Parity=Even | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #15] 7O1: Zero-masking bit 7 with Odd Parity (Tx 0x7F, P=0)
+         Config: Data=7b | Stop=1 | Parity=Odd | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #16] 6N1: Zero-masking bits 7:6 (Send 0xFF -> Tx 0x3F)
+         Config: Data=6b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #17] 6E1: Zero-masking bits 7:6 with Even Parity (Tx 0x3F, P=0)
+         Config: Data=6b | Stop=1 | Parity=Even | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #18] 6O1: Zero-masking bits 7:6 with Odd Parity (Tx 0x3F, P=1)
+         Config: Data=6b | Stop=1 | Parity=Odd | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #19] 5N1: Zero-masking bits 7:5 (Send 0xFF -> Tx 0x1F)
+         Config: Data=5b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #20] 5E1: Zero-masking bits 7:5 with Even Parity (Tx 0x1F, P=1)
+         Config: Data=5b | Stop=1 | Parity=Even | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #21] 5O1: Zero-masking bits 7:5 with Odd Parity (Tx 0x1F, P=0)
+         Config: Data=5b | Stop=1 | Parity=Odd | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #22] 5N2: 5-bit data with 2 Stop Bits (Send 0x55 -> Tx 0x15)
+         Config: Data=5b | Stop=2 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x55 | Captured: 0x15 | Flags: tx_done=1, tx_busy=0
+
+======================================================================
+>>> TEST GROUP 3: HARDWARE FLOW CONTROL (cts_n)
+======================================================================
+----------------------------------------------------------------------
+[TC #23] CTS Normal: Immediate transmission with cts_n=0
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xa1 | Captured: 0xa1 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #24] CTS Flow Control: Enter WAIT_CTS until cts_n asserts (0)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xb4 | Captured: 0xb4 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #25] CTS Flow Control: cts_n deasserted mid-frame must not abort
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  [INFO] Deasserting cts_n = 1 mid-frame at data bit 2...
+  >>> [PASS] Transmitted: 0xd2 | Captured: 0xd2 | Flags: tx_done=1, tx_busy=0
+
+======================================================================
+>>> TEST GROUP 4: TRANSMITTER DISABLE (tx_dis)
+======================================================================
+----------------------------------------------------------------------
+[TC #26] tx_dis=1: start_tx ignored, tx holds mark 1
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] tx_dis=1 cleanly suppressed transmission (tx=1, tx_done=1, tx_busy=0).
+----------------------------------------------------------------------
+[TC #27] tx_dis=0: Normal transmission restored for 0xBB
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0xbb | Captured: 0xbb | Flags: tx_done=1, tx_busy=0
+
+======================================================================
+>>> TEST GROUP 5: BACK-TO-BACK FRAMES (ZERO GAP STRESS TEST)
+======================================================================
+----------------------------------------------------------------------
+[TC #28] Back-to-Back Frame 1 (0x11)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x11 | Captured: 0x11 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #29] Back-to-Back Frame 2 (0x22)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x22 | Captured: 0x22 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #30] Back-to-Back Frame 3 (0x33)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x33 | Captured: 0x33 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #31] Back-to-Back Frame 4 (0x44)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=9600 (Spec BitTime=104160.00 ns)
+  >>> [PASS] Transmitted: 0x44 | Captured: 0x44 | Flags: tx_done=1, tx_busy=0
+
+======================================================================
+>>> TEST GROUP 6: MULTI-BAUD RATE COVERAGE (2400 - 57600 BAUD)
+======================================================================
+----------------------------------------------------------------------
+[TC #32] Multi-Baud: 2400 Baud (8N1, 0xE5)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=2400 (Spec BitTime=416660.00 ns)
+  >>> [PASS] Transmitted: 0xe5 | Captured: 0xe5 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #33] Multi-Baud: 4800 Baud (8N1, 0x88)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=4800 (Spec BitTime=208340.00 ns)
+  >>> [PASS] Transmitted: 0x88 | Captured: 0x88 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #34] Multi-Baud: 19200 Baud (8N1, 0x44)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=19200 (Spec BitTime=52080.00 ns)
+  >>> [PASS] Transmitted: 0x44 | Captured: 0x44 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #35] Multi-Baud: 38400 Baud (8E1 Even Parity, 0x66)
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=38400 (Spec BitTime=26040.00 ns)
+  >>> [PASS] Transmitted: 0x66 | Captured: 0x66 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #36] Multi-Baud: 57600 Baud (8O1 Odd Parity, 0x99)
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x99 | Captured: 0x99 | Flags: tx_done=1, tx_busy=0
+
+======================================================================
+>>> TEST GROUP 7: HIGH-SPEED BAUDRATES (115200 BẮT BUỘC & 230400–921600)
+======================================================================
+
+--- [BAUD 115,200] D = 27 + 2/16 = 27.125 (Spec Error = +0.006%) ---
+----------------------------------------------------------------------
+[TC #37] 115200 Baud (Mandatory): 8N1 standard transmit (0xA5)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=115200 (Spec BitTime=8680.00 ns)
+  >>> [PASS] Transmitted: 0xa5 | Captured: 0xa5 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #38] 115200 Baud (Mandatory): 8E1 Even Parity transmit (0x5A)
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=115200 (Spec BitTime=8680.00 ns)
+  >>> [PASS] Transmitted: 0x5a | Captured: 0x5a | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #39] 115200 Baud (Mandatory): 8O2 2 Stop Bits transmit (0x3C)
+         Config: Data=8b | Stop=2 | Parity=Odd | Baud=115200 (Spec BitTime=8680.00 ns)
+  >>> [PASS] Transmitted: 0x3c | Captured: 0x3c | Flags: tx_done=1, tx_busy=0
+
+--- [BAUD 230,400] D = 13 + 9/16 = 13.5625 (Spec Error = +0.006%) ---
+----------------------------------------------------------------------
+[TC #40] 230400 Baud: 8N1 standard transmit (0x33)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=230400 (Spec BitTime=4340.00 ns)
+  >>> [PASS] Transmitted: 0x33 | Captured: 0x33 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #41] 230400 Baud: 8O1 Odd Parity transmit (0xCC)
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=230400 (Spec BitTime=4340.00 ns)
+  >>> [PASS] Transmitted: 0xcc | Captured: 0xcc | Flags: tx_done=1, tx_busy=0
+
+--- [BAUD 460,800] D = 6 + 13/16 = 6.8125 (Spec Error = -0.452%) ---
+----------------------------------------------------------------------
+[TC #42] 460800 Baud: 8N1 standard transmit (0x7E)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=460800 (Spec BitTime=2180.00 ns)
+  >>> [PASS] Transmitted: 0x7e | Captured: 0x7e | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #43] 460800 Baud: 8E1 Even Parity transmit (0x81)
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=460800 (Spec BitTime=2180.00 ns)
+  >>> [PASS] Transmitted: 0x81 | Captured: 0x81 | Flags: tx_done=1, tx_busy=0
+
+--- [BAUD 921,600] D = 3 + 6/16 = 3.375 (Spec Error = +0.469%) ---
+----------------------------------------------------------------------
+[TC #44] 921600 Baud (Max Spec Speed): 8N1 standard transmit (0x69)
+         Config: Data=8b | Stop=1 | Parity=None | Baud=921600 (Spec BitTime=1080.00 ns)
+  >>> [PASS] Transmitted: 0x69 | Captured: 0x69 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #45] 921600 Baud (Max Spec Speed): 8E2 2 Stop Bits transmit (0x96)
+         Config: Data=8b | Stop=2 | Parity=Even | Baud=921600 (Spec BitTime=1080.00 ns)
+  >>> [PASS] Transmitted: 0x96 | Captured: 0x96 | Flags: tx_done=1, tx_busy=0
+
+======================================================================
+>>> TEST GROUP 8: ALL 24 UART FORMATS AND DATA BOUNDARY PATTERNS
+======================================================================
+----------------------------------------------------------------------
+[TC #46] 24-format matrix: no parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #47] 24-format matrix: no parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #48] 24-format matrix: no parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #49] 24-format matrix: no parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #50] 24-format matrix: no parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #51] 24-format matrix: no parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #52] 24-format matrix: no parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #53] 24-format matrix: no parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #54] 24-format matrix: even parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #55] 24-format matrix: even parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #56] 24-format matrix: even parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #57] 24-format matrix: even parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #58] 24-format matrix: even parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #59] 24-format matrix: even parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #60] 24-format matrix: even parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #61] 24-format matrix: even parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #62] 24-format matrix: odd parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #63] 24-format matrix: odd parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #64] 24-format matrix: odd parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #65] 24-format matrix: odd parity boundary pattern
+         Config: Data=5b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #66] 24-format matrix: odd parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #67] 24-format matrix: odd parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x1f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #68] 24-format matrix: odd parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #69] 24-format matrix: odd parity boundary pattern
+         Config: Data=5b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #70] 24-format matrix: no parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #71] 24-format matrix: no parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #72] 24-format matrix: no parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #73] 24-format matrix: no parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #74] 24-format matrix: no parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #75] 24-format matrix: no parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #76] 24-format matrix: no parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #77] 24-format matrix: no parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #78] 24-format matrix: even parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #79] 24-format matrix: even parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #80] 24-format matrix: even parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #81] 24-format matrix: even parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #82] 24-format matrix: even parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #83] 24-format matrix: even parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #84] 24-format matrix: even parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #85] 24-format matrix: even parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #86] 24-format matrix: odd parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #87] 24-format matrix: odd parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #88] 24-format matrix: odd parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #89] 24-format matrix: odd parity boundary pattern
+         Config: Data=6b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #90] 24-format matrix: odd parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #91] 24-format matrix: odd parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x3f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #92] 24-format matrix: odd parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #93] 24-format matrix: odd parity boundary pattern
+         Config: Data=6b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #94] 24-format matrix: no parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #95] 24-format matrix: no parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #96] 24-format matrix: no parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #97] 24-format matrix: no parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #98] 24-format matrix: no parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #99] 24-format matrix: no parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #100] 24-format matrix: no parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #101] 24-format matrix: no parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #102] 24-format matrix: even parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #103] 24-format matrix: even parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #104] 24-format matrix: even parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #105] 24-format matrix: even parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #106] 24-format matrix: even parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #107] 24-format matrix: even parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #108] 24-format matrix: even parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #109] 24-format matrix: even parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #110] 24-format matrix: odd parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #111] 24-format matrix: odd parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #112] 24-format matrix: odd parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #113] 24-format matrix: odd parity boundary pattern
+         Config: Data=7b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #114] 24-format matrix: odd parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #115] 24-format matrix: odd parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0x7f | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #116] 24-format matrix: odd parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #117] 24-format matrix: odd parity boundary pattern
+         Config: Data=7b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #118] 24-format matrix: no parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #119] 24-format matrix: no parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0xff | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #120] 24-format matrix: no parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #121] 24-format matrix: no parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x80 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #122] 24-format matrix: no parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #123] 24-format matrix: no parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0xff | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #124] 24-format matrix: no parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #125] 24-format matrix: no parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=None | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x80 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #126] 24-format matrix: even parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #127] 24-format matrix: even parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0xff | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #128] 24-format matrix: even parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #129] 24-format matrix: even parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x80 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #130] 24-format matrix: even parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #131] 24-format matrix: even parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0xff | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #132] 24-format matrix: even parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #133] 24-format matrix: even parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=Even | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x80 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #134] 24-format matrix: odd parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #135] 24-format matrix: odd parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0xff | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #136] 24-format matrix: odd parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #137] 24-format matrix: odd parity boundary pattern
+         Config: Data=8b | Stop=1 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x80 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #138] 24-format matrix: odd parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x00 | Captured: 0x00 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #139] 24-format matrix: odd parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0xff | Captured: 0xff | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #140] 24-format matrix: odd parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x01 | Captured: 0x01 | Flags: tx_done=1, tx_busy=0
+----------------------------------------------------------------------
+[TC #141] 24-format matrix: odd parity boundary pattern
+         Config: Data=8b | Stop=2 | Parity=Odd | Baud=57600 (Spec BitTime=17360.00 ns)
+  >>> [PASS] Transmitted: 0x80 | Captured: 0x80 | Flags: tx_done=1, tx_busy=0
+
+======================================================================
+                     FINAL VERIFICATION SUMMARY                       
+======================================================================
+  TOTAL TESTCASES RUN : 141
+  PASSED TESTCASES    : 141
+  FAILED TESTCASES    : 0
+======================================================================
+  *** VERDICT: 100% PASS! ALL TX PROTOCOL CHECKS SUCCEEDED! ***
+======================================================================
+
+/home/vietanh/Downloads/code/UART/UART/tb/tb_tx_uart.v:749: $finish called at 67343210000 (1ps)

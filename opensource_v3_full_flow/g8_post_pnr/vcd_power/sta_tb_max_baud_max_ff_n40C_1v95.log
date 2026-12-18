@@ -1,0 +1,19 @@
+Warning: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/nl/tt_um_hust_apb_uart.nl.v line 959, module sky130_fd_sc_hd__fill_1 not found. Creating black box for FILLER_0_105.
+Warning: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/nl/tt_um_hust_apb_uart.nl.v line 971, module sky130_fd_sc_hd__fill_2 not found. Creating black box for FILLER_0_190.
+Warning: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/nl/tt_um_hust_apb_uart.nl.v line 1975, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_TAPCELL_ROW_0_78.
+Annotated 3545 pin activities.
+=== ACTIVITY ANNOTATION ===
+vcd          3545
+unannotated     0
+=== VCD POWER (max_ff_n40C_1v95) ===
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           2.055670e-04 8.688680e-07 2.841084e-09 2.064387e-04  58.0%
+Combinational        1.194561e-06 1.951567e-06 3.850487e-09 3.149978e-06   0.9%
+Clock                6.649800e-05 8.009668e-05 3.249963e-09 1.465979e-04  41.2%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                2.732593e-04 8.291710e-05 9.941513e-09 3.561864e-04 100.0%
+                            76.7%        23.3%         0.0%

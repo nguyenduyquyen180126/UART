@@ -1,0 +1,37 @@
+SBY 16:17:31 [sby_icg_work] Removing directory '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/apb_regs.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_uart.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/apb_uart.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/bit_cnt.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/rx_baud_gen.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/rx_controller.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/rx_uart.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/spi2apb.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/tick_cnt.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/top_uart.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/top_uart.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/tx_baud_gen.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/tx_bit_cnt.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/tx_controller.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/tx_tick_cnt.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/tx_uart.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/gold_tt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/gold_tt.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/formal_pdk.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/formal_pdk.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/tt_icg_scan.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/tt_icg_scan.v'.
+SBY 16:17:31 [sby_icg_work] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/icg_miter.sv' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_work/src/icg_miter.sv'.
+SBY 16:17:31 [sby_icg_work] engine_0: smtbmc z3
+SBY 16:17:31 [sby_icg_work] base: starting process "cd sby_icg_work/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:17:31 [sby_icg_work] base: Warning: Latch inferred for signal `\sky130_fd_sc_hd__udp_dlatch$P.\Q' from process `\sky130_fd_sc_hd__udp_dlatch$P.$proc$formal_pdk.v:54$174': $auto$proc_dlatch.cc:547:proc_dlatch$916
+SBY 16:17:31 [sby_icg_work] base: finished (returncode=0)
+SBY 16:17:31 [sby_icg_work] prep: starting process "cd sby_icg_work/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:17:31 [sby_icg_work] prep: finished (returncode=0)
+SBY 16:17:31 [sby_icg_work] smt2: starting process "cd sby_icg_work/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 16:17:32 [sby_icg_work] smt2: finished (returncode=0)
+SBY 16:17:32 [sby_icg_work] engine_0: starting process "cd sby_icg_work; yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 16:17:32 [sby_icg_work] engine_0: ##   0:00:00  Solver: z3
+SBY 16:17:32 [sby_icg_work] engine_0: ##   0:00:00  SMT Solver 'z3' not found in path.
+SBY 16:17:32 [sby_icg_work] engine_0: finished (returncode=1)
+SBY 16:17:32 [sby_icg_work] ERROR: engine_0: Engine terminated without status.
+SBY 16:17:32 [sby_icg_work] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:17:32 [sby_icg_work] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:17:32 [sby_icg_work] summary: engine_0 (smtbmc z3) did not return a status
+SBY 16:17:32 [sby_icg_work] summary: engine_0 did not produce any traces
+SBY 16:17:32 [sby_icg_work] DONE (ERROR, rc=16)

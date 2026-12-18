@@ -1,0 +1,31 @@
+
+[TC #01] Reset outputs and SPI register defaults
+  >>> [PASS] Reset outputs and SPI register defaults
+
+[TC #02] Malformed SPI command and aborted write
+  >>> [PASS] Malformed SPI command and aborted write
+
+[TC #03] Register access and APB slave errors
+  >>> [PASS] Register access and APB slave errors
+
+[TC #04] UART TX, CTS gating, busy protection, and TX IRQ
+  >>> [PASS] UART TX, CTS gating, busy protection, and TX IRQ
+
+[TC #05] UART RX data, RTS flow control, and RX-done IRQ
+  >>> [PASS] UART RX data, RTS flow control, and RX-done IRQ
+
+[TC #06] UART RX framing error and error IRQ
+  >>> [PASS] UART RX framing error and error IRQ
+
+[TC #07] UART RX overrun and unread data preservation
+  >>> [PASS] UART RX overrun and unread data preservation
+
+[TC #08] Soft reset and restored defaults
+  >>> [PASS] Soft reset and restored defaults
+
+======================================================================
+TESTCASE SUMMARY: TOTAL=8 PASS=8 FAIL=0
+CHECK SUMMARY:    TOTAL=132 PASS=132 FAIL=0
+======================================================================
+PASS: tb_spi2apb all black-box testcases passed
+/home/vietanh/Downloads/code/UART/UART/tb/tb_spi2apb.v:469: $finish called at 1177000000 (1ps)

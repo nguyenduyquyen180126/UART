@@ -1,0 +1,34 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) '/home/vietanh/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim -c -quiet -lib /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g4_synth_gls/questa_gls/work_tt tb_tt_tapeout_opt -do "run -all; quit -f" 
+# Start time: 16:25:02 on Dec 18,2026
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# run -all
+#   [PASS] TC1: Defaults, SPI cmd_err, and APB pslverr E1/E2/E4/E5
+#   [PASS] TC2: Full 24 UART formats (5/6/7/8 x N/E/O x 1/2 stop) @ 115200 via TT pins
+#   [PASS] TC3: Bonus 460800 & 921600 loopback + +/-2.0% RX tolerance @ 115200
+#   [PASS] TC4: CTS_N gating, busy protection, IRQ, Parity/Frame/Overrun, soft_rst(rx=0)
+# 
+# ============================================================
+# TB_TT_TAPEOUT SUMMARY: TC=4 FAIL=0 | CHECKS=728 FAIL=0
+# ============================================================
+# ** Note: $finish    : /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v(366)
+#    Time: 6487680 ns  Iteration: 1  Instance: /tb_tt_tapeout
+# End time: 16:25:05 on Dec 18,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0

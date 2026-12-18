@@ -1,0 +1,33 @@
+# Transient simulation databases, waveforms, and compiled binaries
+**/work/
+**/*.wlf
+**/*.vcd
+**/*.vvp
+**/transcript
+**/wlft*
+**/run_P*/
+**/run_H*/
+**/merged.ucdb
+**/__pycache__/
+*.pyc
+
+# LibreLane P&R runs, cloned tt-support-tools (.git), and generated TT submission bundles
+tinytapeout_v3/runs/
+tinytapeout_v3/tt/
+tinytapeout_v3/tt_submission/
+apb_uart_standalone/runs/
+
+# Transient EQY/SBY partition workdirs and multi-MB raw P&R harden logs
+g5_dft_scan/icg_ab_gate/tt_*/
+g5_dft_scan/icg_ab_gate/sby_*/
+g5_dft_scan/icg_ab_gate/questa/
+g6_sta_lec/apb_uart_scan/
+g6_sta_lec/tt_um_scan_prepnr/
+g6_sta_lec/spi_miter/sby_work/
+g8_post_pnr/tt_pnr_scan/
+apb_uart_standalone/apb_uart_pnr/
+g7_pnr/harden_*.log
+g7_pnr/pnr_evolution_r2.csv
+g7_pnr/pnr_evolution_r3.csv
+g7_pnr/render_milestones.py
+apb_uart_standalone/harden.log

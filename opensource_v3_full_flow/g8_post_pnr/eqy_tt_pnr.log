@@ -1,0 +1,609 @@
+EQY 17:07:40 [tt_pnr_scan] read_gold: starting process "yosys -ql tt_pnr_scan/gold.log tt_pnr_scan/gold.ys"
+EQY 17:07:40 [tt_pnr_scan] read_gold: finished (returncode=0)
+EQY 17:07:40 [tt_pnr_scan] read_gate: starting process "yosys -ql tt_pnr_scan/gate.log tt_pnr_scan/gate.ys"
+EQY 17:07:42 [tt_pnr_scan] read_gate: finished (returncode=0)
+EQY 17:07:42 [tt_pnr_scan] combine: starting process "yosys -ql tt_pnr_scan/combine.log tt_pnr_scan/combine.ys"
+EQY 17:07:43 [tt_pnr_scan] combine: finished (returncode=0)
+EQY 17:07:45 [tt_pnr_scan] partition: starting process "cd tt_pnr_scan; yosys -ql partition.log partition.ys"
+EQY 17:07:48 [tt_pnr_scan] partition: finished (returncode=0)
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.uo_out.6 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.uo_out.5 contains 2 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.uo_out.4 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.uo_out.1 contains 2 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_spi_apb.pslverr_reg contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_spi_apb.mosi_pipe.1 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_spi_apb.miso_out contains 2 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_spi_apb.cs_n_pipe.1 contains 2 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_spi_apb.cmd_err_reg contains 2 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_spi_apb.clk_pipe.2 contains 3 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_spi_apb.apb_state.1 contains 2 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt.0 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q.0 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt.2 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.cts_n_sync1 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.controller.cts_n contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.2 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.0 contains 1 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.carry_q contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_sync1 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.2 contains 1 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.0 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state.1 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_armed contains 21 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.1 contains 1 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.0 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.0 contains 2 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.u_apb_regs.ier.2 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_dis contains 10 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.7 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.7 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.6 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.5 contains 12 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.4 contains 12 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.3 contains 12 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.2 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.1 contains 12 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.0 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.0 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.stop_bits contains 10 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.start_tx contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.soft_rst contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_overrun contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_dis contains 11 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.7 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.7 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.6 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.6 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.5 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.5 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.4 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.4 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.3 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.3 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.2 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.2 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.1 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.1 contains 13 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.0 contains 2 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.0 contains 14 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.parity_type contains 10 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.parity_en contains 11 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.frame_err contains 2 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.9 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.8 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.7 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.6 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.5 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.4 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.3 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.2 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.2 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.1 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.11 contains 7 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.10 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.10 contains 8 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.0 contains 7 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.3 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.3 contains 6 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.2 contains 5 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.1 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.1 contains 6 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.0 contains 5 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.data_bits.1 contains 21 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.data_bits.1 contains 9 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.data_bits.0 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.u_apb_uart.data_bits.0 contains 11 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.9 contains 82 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.8 contains 82 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.7 contains 80 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.6 contains 79 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.5 contains 79 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.4 contains 78 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.3 contains 77 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.2 contains 53 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.1 contains 55 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.15 contains 82 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.14 contains 82 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.13 contains 82 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.12 contains 83 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.11 contains 82 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.10 contains 82 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.pwdata.0 contains 76 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.paddr.5 contains 5 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.paddr.4 contains 5 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.paddr.3 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.paddr.3 contains 6 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.paddr.2 contains 1 unused gold inputs.
+EQY 17:07:48 [tt_pnr_scan] Warning: Partition eqy_func_top.dut.uart_top.paddr.2 contains 6 unused gate inputs.
+EQY 17:07:48 [tt_pnr_scan] run: starting process "make -j16 -C tt_pnr_scan -f strategies.mk"
+EQY 17:07:48 [tt_pnr_scan] run: make: Entering directory '/home/vietanh/Downloads/code/UART/UART/tt_pnr_scan'
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.paddr.2'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.paddr.4'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.paddr.3'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.paddr.5'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.0'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.1'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.10'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.11'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.12'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.13'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.14'..
+EQY 17:07:48 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.15'..
+EQY 17:07:49 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.2'..
+EQY 17:07:49 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.3'..
+EQY 17:07:49 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.4'..
+EQY 17:07:49 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.5'..
+EQY 17:07:49 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.paddr.5' using strategy 'simple'
+EQY 17:07:49 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.6'..
+EQY 17:07:49 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.paddr.2' using strategy 'simple'
+EQY 17:07:49 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.7'..
+EQY 17:07:49 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.paddr.4' using strategy 'simple'
+EQY 17:07:49 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.8'..
+EQY 17:07:49 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.paddr.3' using strategy 'simple'
+EQY 17:07:49 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.pwdata.9'..
+EQY 17:07:54 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.6' using strategy 'simple': equivalence unknown
+EQY 17:07:54 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.data_bits.0'..
+EQY 17:07:55 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.12' using strategy 'simple': equivalence unknown
+EQY 17:07:55 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.data_bits.1'..
+EQY 17:07:55 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.11' using strategy 'simple': equivalence unknown
+EQY 17:07:55 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.0'..
+EQY 17:07:55 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.14' using strategy 'simple': equivalence unknown
+EQY 17:07:55 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.1'..
+EQY 17:07:55 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.0' using strategy 'simple': equivalence unknown
+EQY 17:07:55 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.2'..
+EQY 17:07:56 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.13' using strategy 'simple': equivalence unknown
+EQY 17:07:56 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.3'..
+EQY 17:07:56 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.10' using strategy 'simple': equivalence unknown
+EQY 17:07:56 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.0'..
+EQY 17:07:56 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.4' using strategy 'simple': equivalence unknown
+EQY 17:07:56 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.1'..
+EQY 17:07:57 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.9' using strategy 'simple': equivalence unknown
+EQY 17:07:57 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.10'..
+EQY 17:07:57 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.15' using strategy 'simple': equivalence unknown
+EQY 17:07:57 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.11'..
+EQY 17:07:57 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.7' using strategy 'simple': equivalence unknown
+EQY 17:07:57 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.2'..
+EQY 17:07:57 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.1' using strategy 'simple': equivalence unknown
+EQY 17:07:57 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.3'..
+EQY 17:07:58 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.data_bits.0' using strategy 'simple': equivalence unknown
+EQY 17:07:58 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.3' using strategy 'simple': equivalence unknown
+EQY 17:07:58 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.4'..
+EQY 17:07:58 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.5'..
+EQY 17:07:58 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.8' using strategy 'simple': equivalence unknown
+EQY 17:07:58 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.6'..
+EQY 17:07:59 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.5' using strategy 'simple': equivalence unknown
+EQY 17:07:59 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.7'..
+EQY 17:08:00 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.1' using strategy 'simple': equivalence unknown
+EQY 17:08:00 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.8'..
+EQY 17:08:00 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.0' using strategy 'simple': equivalence unknown
+EQY 17:08:00 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.9'..
+EQY 17:08:00 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.2' using strategy 'simple': equivalence unknown
+EQY 17:08:00 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.frame_err'..
+EQY 17:08:01 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.data_bits.1' using strategy 'simple': equivalence unknown
+EQY 17:08:01 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.parity_en'..
+EQY 17:08:01 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.0' using strategy 'simple': equivalence unknown
+EQY 17:08:01 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.parity_type'..
+EQY 17:08:01 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.2' using strategy 'simple': equivalence unknown
+EQY 17:08:01 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.0'..
+EQY 17:08:03 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.11' using strategy 'simple': equivalence unknown
+EQY 17:08:03 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.1'..
+EQY 17:08:03 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.10' using strategy 'simple': equivalence unknown
+EQY 17:08:03 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.2'..
+EQY 17:08:04 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.3' using strategy 'simple': equivalence unknown
+EQY 17:08:04 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.3'..
+EQY 17:08:04 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.parity_en' using strategy 'simple': equivalence unknown
+EQY 17:08:04 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.4'..
+EQY 17:08:04 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.1' using strategy 'simple': equivalence unknown
+EQY 17:08:04 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.5'..
+EQY 17:08:04 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.2' using strategy 'simple': equivalence unknown
+EQY 17:08:04 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.6'..
+EQY 17:08:05 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.5' using strategy 'simple': equivalence unknown
+EQY 17:08:05 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.7'..
+EQY 17:08:05 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.4' using strategy 'simple': equivalence unknown
+EQY 17:08:05 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_dis'..
+EQY 17:08:05 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.frame_err' using strategy 'simple'
+EQY 17:08:05 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_overrun'..
+EQY 17:08:05 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.6' using strategy 'simple': equivalence unknown
+EQY 17:08:05 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.soft_rst'..
+EQY 17:08:06 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.3' using strategy 'simple': equivalence unknown
+EQY 17:08:06 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.start_tx'..
+EQY 17:08:06 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.9' using strategy 'simple': equivalence unknown
+EQY 17:08:06 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.stop_bits'..
+EQY 17:08:06 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.0' using strategy 'simple': equivalence unknown
+EQY 17:08:06 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.0'..
+EQY 17:08:06 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.parity_type' using strategy 'simple': equivalence unknown
+EQY 17:08:06 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.1'..
+EQY 17:08:07 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.soft_rst' using strategy 'simple'
+EQY 17:08:07 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.start_tx' using strategy 'simple'
+EQY 17:08:07 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.3'..
+EQY 17:08:07 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.2'..
+EQY 17:08:07 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.8' using strategy 'simple': equivalence unknown
+EQY 17:08:07 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.4'..
+EQY 17:08:07 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.7' using strategy 'simple': equivalence unknown
+EQY 17:08:07 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.5'..
+EQY 17:08:07 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.1' using strategy 'simple': equivalence unknown
+EQY 17:08:08 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.6'..
+EQY 17:08:08 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.3' using strategy 'simple': equivalence unknown
+EQY 17:08:08 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.7'..
+EQY 17:08:09 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.6' using strategy 'simple': equivalence unknown
+EQY 17:08:09 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_dis'..
+EQY 17:08:09 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.5' using strategy 'simple': equivalence unknown
+EQY 17:08:09 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_apb_regs.ier.2'..
+EQY 17:08:09 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_overrun' using strategy 'simple'
+EQY 17:08:09 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.0'..
+EQY 17:08:10 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.2' using strategy 'simple': equivalence unknown
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.1'..
+EQY 17:08:10 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.0' using strategy 'simple'
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.2'..
+EQY 17:08:10 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_dis' using strategy 'simple': equivalence unknown
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_armed'..
+EQY 17:08:10 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.4' using strategy 'simple': equivalence unknown
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched'..
+EQY 17:08:10 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.1' using strategy 'simple'
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state.1'..
+EQY 17:08:10 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.2' using strategy 'simple'
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.0'..
+EQY 17:08:10 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched' using strategy 'simple'
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.1'..
+EQY 17:08:10 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.0' using strategy 'simple'
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.2'..
+EQY 17:08:10 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.stop_bits' using strategy 'simple': equivalence unknown
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.3'..
+EQY 17:08:10 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_armed' using strategy 'simple'
+EQY 17:08:10 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_par_acc'..
+EQY 17:08:11 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.3' using strategy 'simple': equivalence unknown
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_shift.0'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.3' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.2' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_sync2'..
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_sync1'..
+EQY 17:08:11 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.6' using strategy 'simple': equivalence unknown
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.acc_q.0'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.1' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.4' using strategy 'simple': equivalence unknown
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.carry_q'..
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt.0'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_par_acc' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.0'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state.1' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.1'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_sync1' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.2'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.acc_q.0' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.controller.cts_n'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_sync2' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.controller.state.1'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.0' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.cts_n_sync1'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.carry_q' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt.2'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_shift.0' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q.0'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.1' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.carry_q'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.2' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt.0'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_apb_regs.ier.2' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_spi_apb.apb_state.1'..
+EQY 17:08:11 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.1' using strategy 'simple': equivalence unknown
+EQY 17:08:11 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.0' using strategy 'simple': equivalence unknown
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_spi_apb.bit_cnt.5'..
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_spi_apb.clk_pipe.2'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt.0' using strategy 'simple'
+EQY 17:08:11 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_spi_apb.cmd_err_reg'..
+EQY 17:08:11 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.controller.cts_n' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_spi_apb.cs_n_pipe.1'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.cts_n_sync1' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_spi_apb.miso_out'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q.0' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_spi_apb.mosi_pipe.1'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt.2' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.dut.uart_top.u_spi_apb.pslverr_reg'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_spi_apb.cs_n_pipe.1' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_oe.0'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_spi_apb.clk_pipe.2' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_oe.1'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_spi_apb.cmd_err_reg' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_oe.2'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_spi_apb.bit_cnt.5' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_oe.3'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.carry_q' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_oe.0' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_oe.4'..
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_oe.5'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_spi_apb.mosi_pipe.1' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_oe.6'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt.0' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_oe.7'..
+EQY 17:08:12 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.2' using strategy 'simple': equivalence unknown
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_out.0'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_oe.2' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_out.1'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_oe.1' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.controller.state.1' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_out.2'..
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_out.3'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_oe.4' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_out.4'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_oe.6' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_out.5'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_oe.7' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_oe.5' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_out.6'..
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uio_out.7'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_oe.3' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uo_out.0'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_out.1' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uo_out.1'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_out.0' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uo_out.2'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_out.2' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uo_out.3'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_out.3' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_out.4' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uo_out.4'..
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uo_out.5'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_spi_apb.miso_out' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uo_out.6'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_out.6' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'simple' on 'eqy_func_top.uo_out.7'..
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_out.7' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uio_out.5' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uo_out.3' using strategy 'simple'
+EQY 17:08:12 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.5' using strategy 'simple': equivalence unknown
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.0'..
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.1'..
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.11'..
+EQY 17:08:12 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.10'..
+EQY 17:08:13 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uo_out.2' using strategy 'simple'
+EQY 17:08:13 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.12'..
+EQY 17:08:13 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uo_out.7' using strategy 'simple'
+EQY 17:08:13 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.13'..
+EQY 17:08:13 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_spi_apb.apb_state.1' using strategy 'simple'
+EQY 17:08:13 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.14'..
+EQY 17:08:13 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uo_out.0' using strategy 'simple'
+EQY 17:08:13 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.15'..
+EQY 17:08:13 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.7' using strategy 'simple': equivalence unknown
+EQY 17:08:13 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.2'..
+EQY 17:08:13 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_spi_apb.pslverr_reg' using strategy 'simple'
+EQY 17:08:13 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.3'..
+EQY 17:08:13 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.7' using strategy 'simple': equivalence unknown
+EQY 17:08:13 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.4'..
+EQY 17:08:14 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uo_out.4' using strategy 'simple'
+EQY 17:08:14 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.5'..
+EQY 17:08:15 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_dis' using strategy 'simple': equivalence unknown
+EQY 17:08:15 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.6'..
+EQY 17:08:15 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.1' using strategy 'pdr'
+EQY 17:08:15 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.7'..
+EQY 17:08:15 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.11' using strategy 'pdr'
+EQY 17:08:15 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.8'..
+EQY 17:08:16 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.10' using strategy 'pdr'
+EQY 17:08:16 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.pwdata.9'..
+EQY 17:08:16 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.12' using strategy 'pdr'
+EQY 17:08:16 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.data_bits.0'..
+EQY 17:08:16 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.0' using strategy 'pdr'
+EQY 17:08:16 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.data_bits.1'..
+EQY 17:08:16 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.14' using strategy 'pdr'
+EQY 17:08:16 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.0'..
+EQY 17:08:16 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.3' using strategy 'pdr'
+EQY 17:08:16 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.1'..
+EQY 17:08:16 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.13' using strategy 'pdr'
+EQY 17:08:16 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.2'..
+EQY 17:08:17 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.4' using strategy 'pdr'
+EQY 17:08:17 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.15' using strategy 'pdr'
+EQY 17:08:17 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.3'..
+EQY 17:08:17 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.0'..
+EQY 17:08:17 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.5' using strategy 'pdr'
+EQY 17:08:17 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.1'..
+EQY 17:08:17 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.2' using strategy 'pdr'
+EQY 17:08:17 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.10'..
+EQY 17:08:18 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uo_out.5' using strategy 'simple'
+EQY 17:08:18 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.11'..
+EQY 17:08:18 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.data_bits.1' using strategy 'pdr'
+EQY 17:08:18 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.2'..
+EQY 17:08:18 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.0' using strategy 'pdr'
+EQY 17:08:18 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.3'..
+EQY 17:08:19 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.data_bits.0' using strategy 'pdr'
+EQY 17:08:19 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.8' using strategy 'pdr'
+EQY 17:08:19 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.4'..
+EQY 17:08:19 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.5'..
+EQY 17:08:19 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.7' using strategy 'pdr'
+EQY 17:08:19 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.6'..
+EQY 17:08:19 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.2' using strategy 'pdr'
+EQY 17:08:19 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.7'..
+EQY 17:08:19 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.9' using strategy 'pdr'
+EQY 17:08:19 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.8'..
+EQY 17:08:19 [tt_pnr_scan] run: Could not prove equivalence of partition 'eqy_func_top.uo_out.6' using strategy 'simple': equivalence unknown
+EQY 17:08:19 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.pwdata.6' using strategy 'pdr'
+EQY 17:08:19 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.9'..
+EQY 17:08:19 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.parity_en'..
+EQY 17:08:20 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.3' using strategy 'pdr'
+EQY 17:08:20 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.parity_type'..
+EQY 17:08:20 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.1' using strategy 'pdr'
+EQY 17:08:20 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.0'..
+EQY 17:08:20 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uo_out.1' using strategy 'simple'
+EQY 17:08:20 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.1'..
+EQY 17:08:20 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.11' using strategy 'pdr'
+EQY 17:08:20 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.2'..
+EQY 17:08:20 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.0' using strategy 'pdr'
+EQY 17:08:20 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.3'..
+EQY 17:08:21 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.2' using strategy 'pdr'
+EQY 17:08:21 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.4'..
+EQY 17:08:21 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_frac.1' using strategy 'pdr'
+EQY 17:08:21 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.5'..
+EQY 17:08:21 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.3' using strategy 'pdr'
+EQY 17:08:21 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.6'..
+EQY 17:08:21 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.10' using strategy 'pdr'
+EQY 17:08:21 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.7'..
+EQY 17:08:22 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.5' using strategy 'pdr'
+EQY 17:08:22 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.4' using strategy 'pdr'
+EQY 17:08:22 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.rx_dis'..
+EQY 17:08:22 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.stop_bits'..
+EQY 17:08:22 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.6' using strategy 'pdr'
+EQY 17:08:22 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.parity_en' using strategy 'pdr'
+EQY 17:08:22 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.0'..
+EQY 17:08:22 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.1'..
+EQY 17:08:22 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.8' using strategy 'pdr'
+EQY 17:08:22 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.2'..
+EQY 17:08:22 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.1' using strategy 'pdr'
+EQY 17:08:22 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.3'..
+EQY 17:08:23 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.3' using strategy 'pdr'
+EQY 17:08:23 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.4'..
+EQY 17:08:23 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.0' using strategy 'pdr'
+EQY 17:08:23 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.5'..
+EQY 17:08:23 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.7' using strategy 'pdr'
+EQY 17:08:23 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.6'..
+EQY 17:08:23 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.div_int.9' using strategy 'pdr'
+EQY 17:08:23 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.7'..
+EQY 17:08:23 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.parity_type' using strategy 'pdr'
+EQY 17:08:23 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.dut.uart_top.u_apb_uart.tx_dis'..
+EQY 17:08:23 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.2' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_dis' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.5' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.4' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Running strategy 'pdr' on 'eqy_func_top.uo_out.6'..
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.6' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.rx_data.7' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.1' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.3' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.0' using strategy 'pdr'
+EQY 17:08:24 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.stop_bits' using strategy 'pdr'
+EQY 17:08:25 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.4' using strategy 'pdr'
+EQY 17:08:25 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.2' using strategy 'pdr'
+EQY 17:08:25 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.6' using strategy 'pdr'
+EQY 17:08:25 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.7' using strategy 'pdr'
+EQY 17:08:25 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_data.5' using strategy 'pdr'
+EQY 17:08:25 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.dut.uart_top.u_apb_uart.tx_dis' using strategy 'pdr'
+EQY 17:08:25 [tt_pnr_scan] run: Proved equivalence of partition 'eqy_func_top.uo_out.6' using strategy 'pdr'
+EQY 17:08:25 [tt_pnr_scan] run: make -f strategies.mk summary
+EQY 17:08:25 [tt_pnr_scan] run: make[1]: Entering directory '/home/vietanh/Downloads/code/UART/UART/tt_pnr_scan'
+EQY 17:08:25 [tt_pnr_scan] run: make[1]: Leaving directory '/home/vietanh/Downloads/code/UART/UART/tt_pnr_scan'
+EQY 17:08:25 [tt_pnr_scan] run: make: Leaving directory '/home/vietanh/Downloads/code/UART/UART/tt_pnr_scan'
+EQY 17:08:25 [tt_pnr_scan] run: finished (returncode=0)
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_out.7
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_out.6
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_out.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_out.4
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_out.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_out.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_out.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_out.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_oe.7
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_oe.6
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_oe.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_oe.4
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_oe.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_oe.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_oe.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uio_oe.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uo_out.7
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uo_out.6
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uo_out.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uo_out.4
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uo_out.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uo_out.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uo_out.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.uo_out.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_spi_apb.pslverr_reg
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_spi_apb.mosi_pipe.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_spi_apb.miso_out
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_spi_apb.cs_n_pipe.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_spi_apb.cmd_err_reg
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_spi_apb.clk_pipe.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_spi_apb.bit_cnt.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_spi_apb.apb_state.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.carry_q
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.cts_n_sync1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.controller.state.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.controller.cts_n
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.carry_q
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.acc_q.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_sync2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_sync1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_shift.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_par_acc
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.rx_armed
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.u_apb_regs.ier.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_dis
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.7
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.6
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.4
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.tx_data.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.stop_bits
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.start_tx
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.soft_rst
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_overrun
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_dis
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.7
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.6
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.4
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.rx_data.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.parity_type
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.parity_en
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.frame_err
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.9
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.8
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.7
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.6
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.4
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.11
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.10
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_int.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.div_frac.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.data_bits.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.u_apb_uart.data_bits.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.9
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.8
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.7
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.6
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.4
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.1
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.15
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.14
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.13
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.12
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.11
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.10
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.pwdata.0
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.paddr.5
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.paddr.4
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.paddr.3
+EQY 17:08:25 [tt_pnr_scan] Successfully proved equivalence of partition eqy_func_top.dut.uart_top.paddr.2
+EQY 17:08:25 [tt_pnr_scan] Successfully proved designs equivalent
+EQY 17:08:25 [tt_pnr_scan] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:45 (45)
+EQY 17:08:25 [tt_pnr_scan] summary: Elapsed process time [H:MM:SS (secs)]: 0:04:49 (289)
+EQY 17:08:25 [tt_pnr_scan] DONE (PASS, rc=0)

@@ -1,0 +1,5 @@
+Scan-DFF count: 158 (expected 158)
+ICG sdlclkp count: 0
+Disallowed/Non-Scan FF or Non-Scan ICG count: 0
+PASS: All 158 Scan-DFF + 0 ICG .SCE pins trace to ui_in[7] & ui_in[5] ({'_dft_sce_gate_'}).
+PASS: Unbroken 158-bit Scan Chain verified: ui_in[6] -> _1099_ -> ... -> _1256_ -> _dft_so_gate_ -> uo_out[7].

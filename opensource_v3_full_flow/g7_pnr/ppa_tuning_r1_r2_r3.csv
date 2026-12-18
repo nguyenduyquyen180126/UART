@@ -1,0 +1,4 @@
+tag,area_um2,util_pct,cells,repair_bufs,wire_um,vias,setup_ws,hold_ws,max_slew_vio,max_cap_vio,max_fo_vio,drc,lvs,ant_nets,ir_worst_uV,power_mW
+wokwi,9873.22,59.86,1193,190,24813,7497,22.434,0.1181,15,0,0,0,0,0,32.9,0.7695
+r2,10555.1,64.0,1287,286,25750,7964,22.4208,0.1311,0,0,0,0,0,0,36.3,0.8113
+r3,9968.31,60.44,1200,197,25003,7578,22.4245,0.1259,0,0,0,0,0,0,35.2,0.776

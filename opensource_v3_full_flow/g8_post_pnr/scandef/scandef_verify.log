@@ -1,0 +1,9 @@
+Source CSV : /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/29-odb-stitchscanchain/scan_chain_order.csv
+Netlist    : /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/nl/tt_um_hust_apb_uart.nl.v
+Scan-DFFs  : 158
+
+[START] ui_in[6] -> (bufs) -> _1199_.SCD (net=net160)
+[END]   _1085_.Q (\uart_top.u_apb_uart.rx_data[0]) -> _dft_so_gate_.B -> uo_out[7] (gated by ui_in[7])
+[SCE]   158 Scan-DFF + 0 ICG .SCE pins trace to _dft_eff_scan_en_
+[RSZ]   7 Scan-DFFs upsized/resized post-stitch: ['_1129_: sky130_fd_sc_hd__sdfxtp_1 -> sky130_fd_sc_hd__sdfxtp_2', '_1071_: sky130_fd_sc_hd__sdfrtp_1 -> sky130_fd_sc_hd__sdfrtp_2', '_1070_: sky130_fd_sc_hd__sdfstp_1 -> sky130_fd_sc_hd__sdfstp_2', '_1147_: sky130_fd_sc_hd__sedfxtp_1 -> sky130_fd_sc_hd__sedfxtp_2', '_1102_: sky130_fd_sc_hd__sdfxtp_1 -> sky130_fd_sc_hd__sdfxtp_2', '_1159_: sky130_fd_sc_hd__sedfxtp_1 -> sky130_fd_sc_hd__sedfxtp_2', '_1158_: sky130_fd_sc_hd__sedfxtp_1 -> sky130_fd_sc_hd__sedfxtp_2']
+[PASS]  158/158 Scan-DFFs matched, continuous, and exported to .scandef

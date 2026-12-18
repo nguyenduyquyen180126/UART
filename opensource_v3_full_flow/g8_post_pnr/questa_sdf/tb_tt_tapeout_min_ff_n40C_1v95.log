@@ -1,0 +1,926 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) '/home/vietanh/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim -c -quiet -t 1ps -lib /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g8_post_pnr/questa_sdf/work tb_tt_tapeout_min_ff_n40C_1v95_opt -do "tcheck_set /tb_tt_tapeout/dut/_1178_ OFF; tcheck_set /tb_tt_tapeout/dut/_1194_ OFF; tcheck_set /tb_tt_tapeout/dut/_1195_ OFF; tcheck_set /tb_tt_tapeout/dut/_1197_ OFF; tcheck_set /tb_tt_tapeout/dut/_1200_ OFF; run -all; quit -f" 
+# Start time: 17:08:50 on Dec 18,2026
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2487): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2488): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_141/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2489): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_142/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2490): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_143/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2491): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_144/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2492): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_145/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2493): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_146/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2494): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_147/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2495): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_148/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2496): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_149/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2497): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_150/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2498): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_151/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2499): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_152/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2500): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_153/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2501): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_154/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/min_ff_n40C_1v95/tt_um_hust_apb_uart__min_ff_n40C_1v95.sdf(2502): The interconnect '/tb_tt_tapeout/dut/tt_um_hust_apb_uart_155/LO' is not connected to the destination '/tb_tt_tapeout/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1206_' - Bad $setuphold constraints: 142 ps and -220 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1206_' - Bad $setuphold constraints: 154 ps and -228 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1206_' - Bad $setuphold constraints: 65 ps and -142 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1206_' - Bad $setuphold constraints: 107 ps and -119 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1205_' - Bad $setuphold constraints: 143 ps and -220 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1205_' - Bad $setuphold constraints: 155 ps and -229 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1205_' - Bad $setuphold constraints: 69 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1205_' - Bad $setuphold constraints: 107 ps and -120 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1204_' - Bad $setuphold constraints: 136 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1204_' - Bad $setuphold constraints: 153 ps and -227 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1204_' - Bad $setuphold constraints: 69 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1204_' - Bad $setuphold constraints: 107 ps and -120 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1203_' - Bad $setuphold constraints: 136 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1203_' - Bad $setuphold constraints: 154 ps and -227 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1203_' - Bad $setuphold constraints: 69 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1203_' - Bad $setuphold constraints: 107 ps and -120 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1202_' - Bad $setuphold constraints: 139 ps and -152 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1201_' - Bad $setuphold constraints: 136 ps and -148 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1200_' - Bad $setuphold constraints: 138 ps and -151 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1196_' - Bad $setuphold constraints: 134 ps and -147 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1195_' - Bad $setuphold constraints: 134 ps and -147 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1165_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1164_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1161_' - Bad $setuphold constraints: 139 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1161_' - Bad $setuphold constraints: 154 ps and -228 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1161_' - Bad $setuphold constraints: 63 ps and -141 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1161_' - Bad $setuphold constraints: 102 ps and -113 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1160_' - Bad $setuphold constraints: 125 ps and -215 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1160_' - Bad $setuphold constraints: 157 ps and -232 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1160_' - Bad $setuphold constraints: 71 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1160_' - Bad $setuphold constraints: 108 ps and -121 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145318): Instance '_1159_' - Bad $setuphold constraints: 125 ps and -215 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145319): Instance '_1159_' - Bad $setuphold constraints: 157 ps and -230 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145324): Instance '_1159_' - Bad $setuphold constraints: 72 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145325): Instance '_1159_' - Bad $setuphold constraints: 108 ps and -119 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145318): Instance '_1158_' - Bad $setuphold constraints: 125 ps and -214 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145319): Instance '_1158_' - Bad $setuphold constraints: 157 ps and -230 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145324): Instance '_1158_' - Bad $setuphold constraints: 72 ps and -143 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145325): Instance '_1158_' - Bad $setuphold constraints: 114 ps and -125 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1157_' - Bad $setuphold constraints: 139 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1157_' - Bad $setuphold constraints: 154 ps and -228 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1157_' - Bad $setuphold constraints: 64 ps and -141 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1157_' - Bad $setuphold constraints: 106 ps and -117 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1156_' - Bad $setuphold constraints: 133 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1156_' - Bad $setuphold constraints: 165 ps and -241 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1156_' - Bad $setuphold constraints: 71 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1156_' - Bad $setuphold constraints: 109 ps and -122 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1155_' - Bad $setuphold constraints: 133 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1155_' - Bad $setuphold constraints: 165 ps and -241 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1155_' - Bad $setuphold constraints: 73 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1155_' - Bad $setuphold constraints: 111 ps and -123 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1154_' - Bad $setuphold constraints: 133 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1154_' - Bad $setuphold constraints: 164 ps and -241 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1154_' - Bad $setuphold constraints: 73 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1154_' - Bad $setuphold constraints: 111 ps and -123 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1153_' - Bad $setuphold constraints: 138 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1153_' - Bad $setuphold constraints: 168 ps and -246 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1153_' - Bad $setuphold constraints: 78 ps and -146 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1153_' - Bad $setuphold constraints: 123 ps and -137 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1152_' - Bad $setuphold constraints: 138 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1152_' - Bad $setuphold constraints: 168 ps and -246 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1152_' - Bad $setuphold constraints: 69 ps and -143 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1152_' - Bad $setuphold constraints: 107 ps and -119 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1151_' - Bad $setuphold constraints: 138 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1151_' - Bad $setuphold constraints: 168 ps and -246 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1151_' - Bad $setuphold constraints: 70 ps and -143 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1151_' - Bad $setuphold constraints: 107 ps and -119 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1150_' - Bad $setuphold constraints: 132 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1150_' - Bad $setuphold constraints: 163 ps and -239 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1150_' - Bad $setuphold constraints: 77 ps and -146 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1150_' - Bad $setuphold constraints: 113 ps and -125 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1149_' - Bad $setuphold constraints: 132 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1149_' - Bad $setuphold constraints: 163 ps and -239 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1149_' - Bad $setuphold constraints: 77 ps and -146 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1149_' - Bad $setuphold constraints: 113 ps and -126 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1148_' - Bad $setuphold constraints: 138 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1148_' - Bad $setuphold constraints: 168 ps and -246 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1148_' - Bad $setuphold constraints: 71 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1148_' - Bad $setuphold constraints: 113 ps and -126 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145318): Instance '_1147_' - Bad $setuphold constraints: 138 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145319): Instance '_1147_' - Bad $setuphold constraints: 168 ps and -245 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145324): Instance '_1147_' - Bad $setuphold constraints: 88 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(145325): Instance '_1147_' - Bad $setuphold constraints: 122 ps and -134 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1146_' - Bad $setuphold constraints: 132 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1146_' - Bad $setuphold constraints: 163 ps and -239 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1146_' - Bad $setuphold constraints: 70 ps and -143 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1146_' - Bad $setuphold constraints: 107 ps and -119 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1145_' - Bad $setuphold constraints: 132 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1145_' - Bad $setuphold constraints: 163 ps and -239 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1145_' - Bad $setuphold constraints: 77 ps and -146 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1145_' - Bad $setuphold constraints: 113 ps and -126 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1144_' - Bad $setuphold constraints: 132 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1144_' - Bad $setuphold constraints: 163 ps and -239 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1144_' - Bad $setuphold constraints: 63 ps and -141 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1144_' - Bad $setuphold constraints: 102 ps and -113 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1143_' - Bad $setuphold constraints: 142 ps and -219 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1143_' - Bad $setuphold constraints: 165 ps and -242 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1143_' - Bad $setuphold constraints: 71 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1143_' - Bad $setuphold constraints: 108 ps and -121 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1142_' - Bad $setuphold constraints: 142 ps and -219 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1142_' - Bad $setuphold constraints: 165 ps and -241 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1142_' - Bad $setuphold constraints: 61 ps and -140 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1142_' - Bad $setuphold constraints: 103 ps and -114 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1141_' - Bad $setuphold constraints: 142 ps and -219 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1141_' - Bad $setuphold constraints: 165 ps and -241 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1141_' - Bad $setuphold constraints: 71 ps and -143 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1141_' - Bad $setuphold constraints: 114 ps and -126 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1134_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1133_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1132_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1127_' - Bad $setuphold constraints: 129 ps and -216 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1127_' - Bad $setuphold constraints: 158 ps and -233 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1127_' - Bad $setuphold constraints: 69 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1127_' - Bad $setuphold constraints: 112 ps and -124 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1126_' - Bad $setuphold constraints: 129 ps and -216 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1126_' - Bad $setuphold constraints: 158 ps and -233 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1126_' - Bad $setuphold constraints: 69 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1126_' - Bad $setuphold constraints: 112 ps and -124 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1125_' - Bad $setuphold constraints: 129 ps and -216 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1125_' - Bad $setuphold constraints: 158 ps and -233 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1125_' - Bad $setuphold constraints: 69 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1125_' - Bad $setuphold constraints: 112 ps and -124 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1124_' - Bad $setuphold constraints: 129 ps and -216 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1124_' - Bad $setuphold constraints: 158 ps and -233 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1124_' - Bad $setuphold constraints: 69 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1124_' - Bad $setuphold constraints: 112 ps and -124 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1119_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1118_' - Bad $setuphold constraints: 138 ps and -151 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1117_' - Bad $setuphold constraints: 140 ps and -152 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1115_' - Bad $setuphold constraints: 133 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1115_' - Bad $setuphold constraints: 160 ps and -235 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1115_' - Bad $setuphold constraints: 71 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1115_' - Bad $setuphold constraints: 109 ps and -121 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1114_' - Bad $setuphold constraints: 133 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1114_' - Bad $setuphold constraints: 160 ps and -235 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1114_' - Bad $setuphold constraints: 71 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1114_' - Bad $setuphold constraints: 109 ps and -121 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1113_' - Bad $setuphold constraints: 132 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1113_' - Bad $setuphold constraints: 159 ps and -234 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1113_' - Bad $setuphold constraints: 70 ps and -143 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1113_' - Bad $setuphold constraints: 108 ps and -120 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1112_' - Bad $setuphold constraints: 132 ps and -217 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1112_' - Bad $setuphold constraints: 159 ps and -234 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1112_' - Bad $setuphold constraints: 70 ps and -143 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1112_' - Bad $setuphold constraints: 108 ps and -120 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1107_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1106_' - Bad $setuphold constraints: 140 ps and -152 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1105_' - Bad $setuphold constraints: 140 ps and -152 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1104_' - Bad $setuphold constraints: 136 ps and -218 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1104_' - Bad $setuphold constraints: 154 ps and -228 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1104_' - Bad $setuphold constraints: 67 ps and -142 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1104_' - Bad $setuphold constraints: 109 ps and -122 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1100_' - Bad $setuphold constraints: 140 ps and -152 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1099_' - Bad $setuphold constraints: 122 ps and -213 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1099_' - Bad $setuphold constraints: 154 ps and -228 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1099_' - Bad $setuphold constraints: 71 ps and -143 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1099_' - Bad $setuphold constraints: 109 ps and -121 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144917): Instance '_1098_' - Bad $setuphold constraints: 125 ps and -214 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144918): Instance '_1098_' - Bad $setuphold constraints: 159 ps and -234 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144923): Instance '_1098_' - Bad $setuphold constraints: 75 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(144924): Instance '_1098_' - Bad $setuphold constraints: 118 ps and -131 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1096_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1095_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1094_' - Bad $setuphold constraints: 149 ps and -162 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1093_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1092_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1091_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1090_' - Bad $setuphold constraints: 132 ps and -144 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1089_' - Bad $setuphold constraints: 137 ps and -150 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1088_' - Bad $setuphold constraints: 137 ps and -150 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1087_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1086_' - Bad $setuphold constraints: 149 ps and -162 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1085_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1084_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1083_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1082_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1081_' - Bad $setuphold constraints: 137 ps and -150 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1080_' - Bad $setuphold constraints: 137 ps and -150 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1079_' - Bad $setuphold constraints: 137 ps and -150 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1078_' - Bad $setuphold constraints: 153 ps and -166 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1075_' - Bad $setuphold constraints: 141 ps and -154 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1072_' - Bad $setuphold constraints: 135 ps and -147 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(138186): Instance '_1071_' - Bad $setuphold constraints: 139 ps and -141 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1069_' - Bad $setuphold constraints: 139 ps and -152 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1068_' - Bad $setuphold constraints: 140 ps and -152 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1067_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1066_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1065_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1064_' - Bad $setuphold constraints: 144 ps and -157 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1063_' - Bad $setuphold constraints: 140 ps and -152 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1062_' - Bad $setuphold constraints: 140 ps and -153 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1061_' - Bad $setuphold constraints: 139 ps and -151 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1060_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1059_' - Bad $setuphold constraints: 139 ps and -151 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1058_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1057_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1056_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1055_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1054_' - Bad $setuphold constraints: 139 ps and -151 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1053_' - Bad $setuphold constraints: 133 ps and -146 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1052_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Warning: (vsim-3616) /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v(137775): Instance '_1051_' - Bad $setuphold constraints: 136 ps and -149 ps. Limit sum must be greater than 0. Negative limit(s) set to zero.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v
+# tcheck_set /tb_tt_tapeout/dut/_1178_ OFF
+# /tb_tt_tapeout/dut/_1178_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  SET_B) ) ) MsgOff XOff 
+# 
+#  tcheck_set /tb_tt_tapeout/dut/_1194_ OFF
+# /tb_tt_tapeout/dut/_1194_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  SET_B) ) ) MsgOff XOff 
+# 
+#  tcheck_set /tb_tt_tapeout/dut/_1195_ OFF
+# /tb_tt_tapeout/dut/_1195_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  RESET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  RESET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  RESET_B) ) ) MsgOff XOff 
+# 
+#  tcheck_set /tb_tt_tapeout/dut/_1197_ OFF
+# /tb_tt_tapeout/dut/_1197_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  SET_B) ) ) MsgOff XOff 
+# 
+#  tcheck_set /tb_tt_tapeout/dut/_1200_ OFF
+# /tb_tt_tapeout/dut/_1200_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  RESET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  RESET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  RESET_B) ) ) MsgOff XOff 
+# 
+#  run -all
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 15020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 16340914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 20300914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 20740914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 21620914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 46940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 75340914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 101100914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 126420914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 151740914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 177060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 202380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+#   [PASS] TC1: Defaults, SPI cmd_err, and APB pslverr E1/E2/E4/E5
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 356500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 356940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 381380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 382260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 548580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 549020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 573460914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 574340914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 740660914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 741100914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 766420914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 941420914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 941860914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 966740914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 967180914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1133500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1133940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1157940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1158380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1158820914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1159260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1334260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1334700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1358700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1359140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1359580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1360020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1526340914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1526780914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1549900914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1550340914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1551220914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1552100914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1727100914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1727540914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1750660914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1751100914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1751980914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1752420914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1752860914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1927860914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1928300914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1951420914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1951860914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1953180914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 1953620914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2137300914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2137740914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2160860914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2161300914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2162620914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2163060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2338060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2338500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2361620914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2362060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2362500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2362940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2363380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2363820914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2547500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2547940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2571060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2571500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2571940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2573260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2748260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2748700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2773140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2773580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2774020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2957700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2958140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2982580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2983020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 2983460914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3167140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3167580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3192460914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3192900914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3385260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3385700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3409700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3410140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3411020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3594700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3595140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3619140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3620460914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3812820914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3813260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3837260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 3838580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4022260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4022700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4044940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4046260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4047140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4047580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4048020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4240380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4240820914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4263060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4264380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4266140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4458500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4458940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4481180914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4482500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4482940914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4483380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4484260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4685300914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4685740914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4707980914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4709300914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4709740914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4710180914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4711060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4903420914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4903860914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4926100914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4927420914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4927860914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 4929180914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5130220914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5130660914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5152900914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5154220914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5154660914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5155540914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5155980914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+#   [PASS] TC2: Full 24 UART formats (5/6/7/8 x N/E/O x 1/2 stop) @ 115200 via TT pins
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1113_.D_delayed was cancelled.
+#    Time: 5280421181 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 144893
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5299740914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5300620914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5301060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5301500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5408500914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5409380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5411140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5411580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5578100914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5578540914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5579420914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5580300914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5581180914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5710460914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5710900914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5711340914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5712220914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+#   [PASS] TC3: Bonus 460800 & 921600 loopback + +/-2.0% RX tolerance @ 115200
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5851020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 5876340914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6231620914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6232060914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6233820914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6234260914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6234700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6257380914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6257820914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6258700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6259140914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6480700914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6481580914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6482020914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_tt_tapeout.dut._1132_.D_delayed was cancelled.
+#    Time: 6482900914 ps  Iteration: 0  Instance: /tb_tt_tapeout File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+#   [PASS] TC4: CTS_N gating, busy protection, IRQ, Parity/Frame/Overrun, soft_rst(rx=0)
+# 
+# ============================================================
+# TB_TT_TAPEOUT SUMMARY: TC=4 FAIL=0 | CHECKS=728 FAIL=0
+# ============================================================
+# ** Note: $finish    : /home/vietanh/Downloads/code/UART/UART/tb/tb_tt_tapeout.v(366)
+#    Time: 6487680 ns  Iteration: 1  Instance: /tb_tt_tapeout
+# End time: 17:13:19 on Dec 18,2026, Elapsed time: 0:04:29
+# Errors: 0, Warnings: 395

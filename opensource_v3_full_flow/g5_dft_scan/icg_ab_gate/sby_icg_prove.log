@@ -1,0 +1,42 @@
+SBY 16:17:45 [sby_icg_prove] Removing directory '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_regs.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/apb_regs.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/apb_uart.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/apb_uart.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/bit_cnt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/bit_cnt.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_baud_gen.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/rx_baud_gen.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_controller.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/rx_controller.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/rx_uart.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/rx_uart.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/spi2apb.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/spi2apb.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tick_cnt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/tick_cnt.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/top_uart.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/top_uart.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_baud_gen.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/tx_baud_gen.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_bit_cnt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/tx_bit_cnt.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_controller.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/tx_controller.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_tick_cnt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/tx_tick_cnt.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/tx_uart.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/tx_uart.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/gold_tt.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/gold_tt.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/formal_pdk.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/formal_pdk.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/tt_icg_scan.v' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/tt_icg_scan.v'.
+SBY 16:17:45 [sby_icg_prove] Copy '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/icg_miter.sv' to '/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/sby_icg_prove/src/icg_miter.sv'.
+SBY 16:17:45 [sby_icg_prove] engine_0: abc pdr
+SBY 16:17:45 [sby_icg_prove] base: starting process "cd sby_icg_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:17:45 [sby_icg_prove] base: Warning: Latch inferred for signal `\sky130_fd_sc_hd__udp_dlatch$P.\Q' from process `\sky130_fd_sc_hd__udp_dlatch$P.$proc$formal_pdk.v:54$174': $auto$proc_dlatch.cc:547:proc_dlatch$916
+SBY 16:17:45 [sby_icg_prove] base: finished (returncode=0)
+SBY 16:17:45 [sby_icg_prove] prep: starting process "cd sby_icg_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:17:45 [sby_icg_prove] prep: finished (returncode=0)
+SBY 16:17:45 [sby_icg_prove] aig: starting process "cd sby_icg_prove/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 16:17:48 [sby_icg_prove] aig: Warning: Treating undriven bit icg_miter.\clk like $anyseq.
+SBY 16:17:48 [sby_icg_prove] aig: Warning: Treating undriven bit icg_miter.\rst_n like $anyseq.
+SBY 16:17:48 [sby_icg_prove] aig: Warning: Treating undriven bit icg_miter.\ui_func [0] like $anyseq.
+SBY 16:17:48 [sby_icg_prove] aig: Warning: Treating undriven bit icg_miter.\ui_func [1] like $anyseq.
+SBY 16:17:48 [sby_icg_prove] aig: Warning: Treating undriven bit icg_miter.\ui_func [2] like $anyseq.
+SBY 16:17:48 [sby_icg_prove] aig: Warning: Treating undriven bit icg_miter.\ui_func [3] like $anyseq.
+SBY 16:17:48 [sby_icg_prove] aig: Warning: Treating undriven bit icg_miter.\ui_func [4] like $anyseq.
+SBY 16:17:48 [sby_icg_prove] aig: Warning: Treating a total of 7 undriven bits in icg_miter like $anyseq.
+SBY 16:17:48 [sby_icg_prove] aig: ERROR: Found combinational logic loop while processing signal \u_gate._1033_.SCE_GATE.
+SBY 16:17:48 [sby_icg_prove] aig: finished (returncode=1)
+SBY 16:17:48 [sby_icg_prove] aig: task failed. ERROR.
+SBY 16:17:48 [sby_icg_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY 16:17:48 [sby_icg_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY 16:17:48 [sby_icg_prove] summary: engine_0 (abc pdr) did not return a status
+SBY 16:17:48 [sby_icg_prove] summary: engine_0 did not produce any traces
+SBY 16:17:48 [sby_icg_prove] DONE (ERROR, rc=16)

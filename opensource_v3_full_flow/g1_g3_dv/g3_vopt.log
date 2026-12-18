@@ -1,0 +1,64 @@
+Questa Altera Starter FPGA Edition-64 vopt 2025.2 Compiler 2025.05 May 31 2025
+** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+Start time: 16:13:47 on Dec 18,2026
+vopt "+acc" -suppress 2685,2718 -work /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g1_g3_dv/questa_rtl_work/work tb_top -o tb_top_opt 
+** Note: (vopt-220) '/home/vietanh/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+
+Top level modules:
+	tb_top
+
+Analyzing design...
+-- Loading module tb_top
+-- Importing package tb_pkg
+-- Importing package apb_master_pkg
+-- Importing package reg_model_pkg
+-- Importing package uart_ext_tx_pkg
+-- Importing package uart_ext_rx_pkg
+-- Importing package scoreboard_pkg
+-- Importing package coverage_pkg
+-- Loading interface apb_if
+-- Loading interface uart_if
+-- Loading module apb_uart
+-- Loading module apb_regs
+-- Loading module tx_uart
+-- Loading module tx_controller
+-- Loading module tx_baud_gen
+-- Loading module tx_tick_cnt
+-- Loading module tx_bit_cnt
+-- Loading module rx_uart
+-- Loading module rx_baud_gen
+-- Loading module rx_controller
+-- Loading module bit_cnt
+-- Loading module tick_cnt
+-- Loading module tb_checker
+Optimizing 26 design-units (inlining 0/16 module instances):
+-- Optimizing package coverage_pkg(fast)
+-- Optimizing interface apb_if(fast__2)
+-- Optimizing module apb_uart(fast)
+-- Optimizing module tb_top(fast)
+-- Optimizing module tx_baud_gen(fast)
+-- Optimizing module rx_baud_gen(fast)
+-- Optimizing module tx_tick_cnt(fast)
+-- Optimizing module bit_cnt(fast)
+-- Optimizing module tx_bit_cnt(fast)
+-- Optimizing module tick_cnt(fast)
+-- Optimizing interface uart_if(fast__2)
+-- Optimizing interface uart_if(fast)
+-- Optimizing interface apb_if(fast)
+-- Optimizing package tb_pkg(fast)
+-- Optimizing package apb_master_pkg(fast)
+-- Optimizing package reg_model_pkg(fast)
+-- Optimizing package uart_ext_tx_pkg(fast)
+-- Optimizing package uart_ext_rx_pkg(fast)
+-- Optimizing package scoreboard_pkg(fast)
+-- Optimizing module apb_regs(fast)
+-- Optimizing module rx_uart(fast)
+-- Optimizing module tb_checker(fast)
+-- Optimizing module rx_controller(fast)
+** Note: (vopt-143) Recognized 1 FSM in module "rx_controller(fast)".
+-- Optimizing module tx_controller(fast)
+** Note: (vopt-143) Recognized 1 FSM in module "tx_controller(fast)".
+-- Optimizing module tx_uart(fast)
+Optimized design name is tb_top_opt
+End time: 16:13:48 on Dec 18,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 1, Suppressed Warnings: 4

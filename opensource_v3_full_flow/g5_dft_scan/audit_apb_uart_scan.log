@@ -1,0 +1,4 @@
+Scan-DFF count: 118 (expected 118)
+ICG sdlclkp count: 0
+Disallowed/Non-Scan FF or Non-Scan ICG count: 0
+PASS: All Scan-DFFs (and any ICGs) cleanly tied in functional mode.

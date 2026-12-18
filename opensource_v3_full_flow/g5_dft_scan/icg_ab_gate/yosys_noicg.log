@@ -1,0 +1,127 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69 (git sha1 9f75ca1f9834a39a863915b5dae0c7b1e33533bc, Release, Clang /nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+
+-- Running command `
+  read_liberty -lib /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib;
+  read_verilog -sv /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/tt_noicg_raw.v;
+  hierarchy -check -top tt_um_hust_apb_uart;
+  opt_clean -purge;
+  check -assert;
+  stat -liberty /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib;
+  write_verilog -noattr -noexpr -nohex -nodec -defparam /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/tt_noicg_scan.v
+' --
+
+1. Executing Liberty frontend: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/tt_noicg_raw.v
+Parsing SystemVerilog input from `/home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g5_dft_scan/icg_ab_gate/tt_noicg_raw.v' to AST representation.
+Generating RTLIL representation for module `\tt_um_hust_apb_uart'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \tt_um_hust_apb_uart
+
+3.2. Analyzing design hierarchy..
+Top module:  \tt_um_hust_apb_uart
+Removed 0 unused modules.
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_hust_apb_uart..
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_hust_apb_uart...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== tt_um_hust_apb_uart ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      713        - wires
+      748        - wire bits
+      713        - public wires
+      748        - public wire bits
+        8        - ports
+       43        - port bits
+      729 8.43E+03 cells
+        1    8.758   sky130_fd_sc_hd__a2111oi_0
+        4   30.029   sky130_fd_sc_hd__a211oi_1
+        1    10.01   sky130_fd_sc_hd__a21bo_1
+        4   30.029   sky130_fd_sc_hd__a21o_1
+       33  165.158   sky130_fd_sc_hd__a21oi_1
+        7   70.067   sky130_fd_sc_hd__a222oi_1
+       36  315.302   sky130_fd_sc_hd__a22o_1
+        8   60.058   sky130_fd_sc_hd__a22oi_1
+        3   26.275   sky130_fd_sc_hd__a2bb2oi_1
+        1    8.758   sky130_fd_sc_hd__a31o_1
+       13   81.328   sky130_fd_sc_hd__a31oi_1
+        1    10.01   sky130_fd_sc_hd__a32o_1
+        2   17.517   sky130_fd_sc_hd__a41oi_1
+       12   75.072   sky130_fd_sc_hd__and2_0
+        2   15.014   sky130_fd_sc_hd__and2_2
+        9   56.304   sky130_fd_sc_hd__and3_1
+        2   17.517   sky130_fd_sc_hd__and3b_1
+        8   70.067   sky130_fd_sc_hd__and4_1
+        1    10.01   sky130_fd_sc_hd__and4b_1
+       19   71.318   sky130_fd_sc_hd__clkinv_1
+       16   60.058   sky130_fd_sc_hd__conb_1
+        2   20.019   sky130_fd_sc_hd__maj3_1
+        2   22.522   sky130_fd_sc_hd__mux2_1
+       14  140.134   sky130_fd_sc_hd__mux2i_1
+        2   45.043   sky130_fd_sc_hd__mux4_2
+       57  213.955   sky130_fd_sc_hd__nand2_1
+       11   68.816   sky130_fd_sc_hd__nand2b_1
+       21  105.101   sky130_fd_sc_hd__nand3_1
+        4   30.029   sky130_fd_sc_hd__nand3b_1
+        9   56.304   sky130_fd_sc_hd__nand4_1
+       59  221.462   sky130_fd_sc_hd__nor2_1
+        8   50.048   sky130_fd_sc_hd__nor2b_1
+       40  200.192   sky130_fd_sc_hd__nor3_1
+        5   37.536   sky130_fd_sc_hd__nor3b_1
+       12   75.072   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+        1    10.01   sky130_fd_sc_hd__nor4bb_1
+        1    8.758   sky130_fd_sc_hd__o2111ai_1
+        2   15.014   sky130_fd_sc_hd__o211ai_1
+        9   67.565   sky130_fd_sc_hd__o21a_1
+       40  200.192   sky130_fd_sc_hd__o21ai_0
+        2   20.019   sky130_fd_sc_hd__o21ba_1
+        1   11.261   sky130_fd_sc_hd__o221a_1
+        2   17.517   sky130_fd_sc_hd__o22a_1
+        3   18.768   sky130_fd_sc_hd__o22ai_1
+        8   70.067   sky130_fd_sc_hd__o2bb2ai_1
+        1    10.01   sky130_fd_sc_hd__o311a_1
+        1    8.758   sky130_fd_sc_hd__o311ai_0
+        2   17.517   sky130_fd_sc_hd__o31a_1
+        5   37.536   sky130_fd_sc_hd__o31ai_1
+        1    8.758   sky130_fd_sc_hd__o32ai_1
+        1    8.758   sky130_fd_sc_hd__o41ai_1
+        8   50.048   sky130_fd_sc_hd__or2_0
+        6   37.536   sky130_fd_sc_hd__or3_1
+        5   37.536   sky130_fd_sc_hd__or4_1
+       58  1814.24   sky130_fd_sc_hd__sdfrtp_1
+       13  439.171   sky130_fd_sc_hd__sdfstp_1
+       51 1.34E+03   sky130_fd_sc_hd__sdfxtp_1
+       36 1.31E+03   sky130_fd_sc_hd__sedfxtp_1
+       27  236.477   sky130_fd_sc_hd__xnor2_1
+       15  131.376   sky130_fd_sc_hd__xor2_1
+
+   Chip area for module '\tt_um_hust_apb_uart': 8426.832000
+     of which used for sequential elements: 4899.699200 (58.14%)
+
+7. Executing Verilog backend.
+Dumping module `\tt_um_hust_apb_uart'.
+
+End of script. Logfile hash: 3b9a030259, time: 0.80s, user: 0.44s, system: 0.07s, MEM: 56.83 MB peak
+Yosys 0.69 (git sha1 9f75ca1f9834a39a863915b5dae0c7b1e33533bc, Release, Clang /nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+Time spent: 34% 1x stat (0 sec), 28% 2x read_liberty (0 sec), ...

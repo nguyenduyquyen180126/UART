@@ -1,0 +1,182 @@
+[gold]
+read_verilog -formal /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/rtl/*.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/eqy_func_top.v
+prep -top eqy_func_top -flatten
+splitnets
+iopadmap -bits -outpad $_BUF_ A:Y o:uo_out
+
+[gate]
+read_verilog -formal -sv /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/formal_pdk.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g4_synth_gls/tt_um_scan_sky130.v /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g6_sta_lec/eqy_func_top.v
+hierarchy -check -top eqy_func_top
+prep -top eqy_func_top -flatten
+splitnets
+iopadmap -bits -outpad $_BUF_ A:Y o:uo_out
+
+[match eqy_func_top]
+nodefault
+gold-match dut.uart_top.paddr[2]
+gold-match dut.uart_top.paddr[3]
+gold-match dut.uart_top.paddr[4]
+gold-match dut.uart_top.paddr[5]
+gold-match dut.uart_top.pwdata[0]
+gold-match dut.uart_top.pwdata[10]
+gold-match dut.uart_top.pwdata[11]
+gold-match dut.uart_top.pwdata[12]
+gold-match dut.uart_top.pwdata[13]
+gold-match dut.uart_top.pwdata[14]
+gold-match dut.uart_top.pwdata[15]
+gold-match dut.uart_top.pwdata[1]
+gold-match dut.uart_top.pwdata[2]
+gold-match dut.uart_top.pwdata[3]
+gold-match dut.uart_top.pwdata[4]
+gold-match dut.uart_top.pwdata[5]
+gold-match dut.uart_top.pwdata[6]
+gold-match dut.uart_top.pwdata[7]
+gold-match dut.uart_top.pwdata[8]
+gold-match dut.uart_top.pwdata[9]
+gold-match dut.uart_top.u_apb_uart.data_bits[0]
+gold-match dut.uart_top.u_apb_uart.data_bits[1]
+gold-match dut.uart_top.u_apb_uart.div_frac[0]
+gold-match dut.uart_top.u_apb_uart.div_frac[1]
+gold-match dut.uart_top.u_apb_uart.div_frac[2]
+gold-match dut.uart_top.u_apb_uart.div_frac[3]
+gold-match dut.uart_top.u_apb_uart.div_int[0]
+gold-match dut.uart_top.u_apb_uart.div_int[10]
+gold-match dut.uart_top.u_apb_uart.div_int[11]
+gold-match dut.uart_top.u_apb_uart.div_int[1]
+gold-match dut.uart_top.u_apb_uart.div_int[2]
+gold-match dut.uart_top.u_apb_uart.div_int[3]
+gold-match dut.uart_top.u_apb_uart.div_int[4]
+gold-match dut.uart_top.u_apb_uart.div_int[5]
+gold-match dut.uart_top.u_apb_uart.div_int[6]
+gold-match dut.uart_top.u_apb_uart.div_int[7]
+gold-match dut.uart_top.u_apb_uart.div_int[8]
+gold-match dut.uart_top.u_apb_uart.div_int[9]
+gold-match dut.uart_top.u_apb_uart.frame_err
+gold-match dut.uart_top.u_apb_uart.parity_en
+gold-match dut.uart_top.u_apb_uart.parity_type
+gold-match dut.uart_top.u_apb_uart.rx_data[0]
+gold-match dut.uart_top.u_apb_uart.rx_data[1]
+gold-match dut.uart_top.u_apb_uart.rx_data[2]
+gold-match dut.uart_top.u_apb_uart.rx_data[3]
+gold-match dut.uart_top.u_apb_uart.rx_data[4]
+gold-match dut.uart_top.u_apb_uart.rx_data[5]
+gold-match dut.uart_top.u_apb_uart.rx_data[6]
+gold-match dut.uart_top.u_apb_uart.rx_data[7]
+gold-match dut.uart_top.u_apb_uart.rx_dis
+gold-match dut.uart_top.u_apb_uart.rx_overrun
+gold-match dut.uart_top.u_apb_uart.soft_rst
+gold-match dut.uart_top.u_apb_uart.start_tx
+gold-match dut.uart_top.u_apb_uart.stop_bits
+gold-match dut.uart_top.u_apb_uart.tx_data[0]
+gold-match dut.uart_top.u_apb_uart.tx_data[1]
+gold-match dut.uart_top.u_apb_uart.tx_data[2]
+gold-match dut.uart_top.u_apb_uart.tx_data[3]
+gold-match dut.uart_top.u_apb_uart.tx_data[4]
+gold-match dut.uart_top.u_apb_uart.tx_data[5]
+gold-match dut.uart_top.u_apb_uart.tx_data[6]
+gold-match dut.uart_top.u_apb_uart.tx_data[7]
+gold-match dut.uart_top.u_apb_uart.tx_dis
+gold-match dut.uart_top.u_apb_uart.u_apb_regs.ier[0]
+gold-match dut.uart_top.u_apb_uart.u_apb_regs.ier[1]
+gold-match dut.uart_top.u_apb_uart.u_apb_regs.ier[2]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt[0]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt[1]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.bit_cnt[2]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_armed
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.frame_error_latched
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state[0]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state[1]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.state[2]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt[0]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt[1]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt[2]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_controller_inst.tick_cnt[3]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_par_acc
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_shift[0]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_shift[1]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_shift[2]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_shift[3]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_shift[4]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_shift[5]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_shift[6]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_shift[7]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_sync1
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.rx_sync2
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.acc_q[0]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.acc_q[1]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.acc_q[2]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.acc_q[3]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.carry_q
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[0]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[10]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[11]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[1]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[2]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[3]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[4]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[5]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[6]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[7]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[8]
+gold-match dut.uart_top.u_apb_uart.u_rx_uart.u_rx_baud_gen.cnt[9]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt[0]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt[1]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.bit_cnt[2]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.controller.cts_n
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.controller.state[0]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.controller.state[1]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.controller.state[2]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.cts_n_sync1
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt[0]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt[1]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt[2]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.tick_cnt_ins.cnt[3]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q[0]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q[1]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q[2]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.acc_q[3]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.carry_q
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[0]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[10]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[11]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[1]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[2]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[3]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[4]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[5]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[6]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[7]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[8]
+gold-match dut.uart_top.u_apb_uart.u_tx_uart.u_baud_gen.cnt[9]
+gold-match dut.uart_top.u_spi_apb.apb_state[0]
+gold-match dut.uart_top.u_spi_apb.apb_state[1]
+gold-match dut.uart_top.u_spi_apb.bit_cnt[0]
+gold-match dut.uart_top.u_spi_apb.bit_cnt[1]
+gold-match dut.uart_top.u_spi_apb.bit_cnt[2]
+gold-match dut.uart_top.u_spi_apb.bit_cnt[3]
+gold-match dut.uart_top.u_spi_apb.bit_cnt[4]
+gold-match dut.uart_top.u_spi_apb.bit_cnt[5]
+gold-match dut.uart_top.u_spi_apb.clk_pipe[0]
+gold-match dut.uart_top.u_spi_apb.clk_pipe[1]
+gold-match dut.uart_top.u_spi_apb.clk_pipe[2]
+gold-match dut.uart_top.u_spi_apb.cmd_err_reg
+gold-match dut.uart_top.u_spi_apb.cs_n_pipe[0]
+gold-match dut.uart_top.u_spi_apb.cs_n_pipe[1]
+gold-match dut.uart_top.u_spi_apb.cs_n_pipe[2]
+gold-match dut.uart_top.u_spi_apb.miso_out
+gold-match dut.uart_top.u_spi_apb.mosi_pipe[0]
+gold-match dut.uart_top.u_spi_apb.mosi_pipe[1]
+gold-match dut.uart_top.u_spi_apb.pslverr_reg
+
+[script]
+async2sync
+
+[strategy simple]
+use sat
+depth 10
+
+[strategy pdr]
+apply *
+use sby
+engine abc pdr
+timeout 180

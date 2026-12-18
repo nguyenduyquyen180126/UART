@@ -1,0 +1,422 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) '/home/vietanh/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim -c -quiet -t 1ps -lib /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/g8_post_pnr/questa_sdf/work tb_max_baud_nom_tt_025C_1v80_opt -do "tcheck_set /tb_max_baud/dut/_1178_ OFF; tcheck_set /tb_max_baud/dut/_1194_ OFF; tcheck_set /tb_max_baud/dut/_1195_ OFF; tcheck_set /tb_max_baud/dut/_1197_ OFF; tcheck_set /tb_max_baud/dut/_1200_ OFF; vcd file /tmp/v3_tb_max_baud.vcd; vcd add -r /tb_max_baud/dut/*; run -all; vcd flush; quit -f" 
+# Start time: 17:08:51 on Dec 18,2026
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1518): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1519): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1520): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1521): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1522): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1523): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1524): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(1526): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2487): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart/LO' is not connected to the destination '/tb_max_baud/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2488): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_141/LO' is not connected to the destination '/tb_max_baud/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2489): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_142/LO' is not connected to the destination '/tb_max_baud/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2490): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_143/LO' is not connected to the destination '/tb_max_baud/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2491): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_144/LO' is not connected to the destination '/tb_max_baud/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2492): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_145/LO' is not connected to the destination '/tb_max_baud/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2493): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_146/LO' is not connected to the destination '/tb_max_baud/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2494): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_147/LO' is not connected to the destination '/tb_max_baud/dut/uio_oe'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2495): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_148/LO' is not connected to the destination '/tb_max_baud/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2496): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_149/LO' is not connected to the destination '/tb_max_baud/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2497): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_150/LO' is not connected to the destination '/tb_max_baud/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2498): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_151/LO' is not connected to the destination '/tb_max_baud/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2499): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_152/LO' is not connected to the destination '/tb_max_baud/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2500): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_153/LO' is not connected to the destination '/tb_max_baud/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2501): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_154/LO' is not connected to the destination '/tb_max_baud/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Warning: (vsim-SDF-16107) /home/vietanh/Downloads/code/UART/UART/opensource_v3_full_flow/tinytapeout_v3/runs/wokwi/final/sdf/nom_tt_025C_1v80/tt_um_hust_apb_uart__nom_tt_025C_1v80.sdf(2502): The interconnect '/tb_max_baud/dut/tt_um_hust_apb_uart_155/LO' is not connected to the destination '/tb_max_baud/dut/uio_out'.
+# The interconnect request will be replaced with a port annotation at the destination.
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/Downloads/code/UART/UART/tb/tb_max_baud.v
+# tcheck_set /tb_max_baud/dut/_1178_ OFF
+# /tb_max_baud/dut/_1178_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  SET_B) ) ) MsgOff XOff 
+# 
+#  tcheck_set /tb_max_baud/dut/_1194_ OFF
+# /tb_max_baud/dut/_1194_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  SET_B) ) ) MsgOff XOff 
+# 
+#  tcheck_set /tb_max_baud/dut/_1195_ OFF
+# /tb_max_baud/dut/_1195_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  RESET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  RESET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  RESET_B) ) ) MsgOff XOff 
+# 
+#  tcheck_set /tb_max_baud/dut/_1197_ OFF
+# /tb_max_baud/dut/_1197_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  SET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  SET_B) ) ) MsgOff XOff 
+# 
+#  tcheck_set /tb_max_baud/dut/_1200_ OFF
+# /tb_max_baud/dut/_1200_:
+# 1 ( REMOVAL (COND (awake === 1) (posedge  RESET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 2 ( RECOVERY (COND (awake === 1) (posedge  RESET_B) ) (COND (awake === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 3 ( SETUP (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 4 ( HOLD (COND (cond1 === 1) (posedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 5 ( SETUP (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 6 ( HOLD (COND (cond1 === 1) (negedge  D) ) (COND (cond1 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 7 ( SETUP (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 8 ( HOLD (COND (cond2 === 1) (posedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 9 ( SETUP (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 10 ( HOLD (COND (cond2 === 1) (negedge  SCD) ) (COND (cond2 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 11 ( SETUP (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 12 ( HOLD (COND (cond3 === 1) (posedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 13 ( SETUP (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 14 ( HOLD (COND (cond3 === 1) (negedge  SCE) ) (COND (cond3 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 15 ( WIDTH (COND (cond4 === 1) (posedge  CLK) ) ) MsgOff XOff 
+# 16 ( WIDTH (COND (cond4 === 1) (negedge  CLK) ) ) MsgOff XOff 
+# 17 ( WIDTH (COND (awake === 1) (negedge  RESET_B) ) ) MsgOff XOff 
+# 
+#  vcd file /tmp/v3_tb_max_baud.vcd
+#  vcd add -r /tb_max_baud/dut/*
+#  run -all
+# 
+# === [1] Spec Ceiling E5 Guard: BAUD=0x0000 rejected, BAUD=0x0001 accepted ===
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 22701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 45701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 88421418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# 
+# === [2] Direct TX Bit-Period Measurement at 1,562,500 bps ===
+#   [MEAS] 2-bit duration at BAUD=0x0001 (25 MHz): 1280 ns (ideal = 1280 ns -> 1.562 Mbps)
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 189421418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 190221418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 191021418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 191821418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# 
+# === [3] Back-to-Back 8-Byte Streaming Loopback at 1.5625 Mbps (8N1) ===
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 263621418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 264021418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 358381418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 358781418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 378981418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 379381418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 379781418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 380181418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 380581418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 380981418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 381381418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 381781418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 453141418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 453541418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 474141418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 474941418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 475741418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 476541418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 547901418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 548301418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 568501418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 569301418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 570101418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 570901418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 642661418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 643061418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 663261418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 664061418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 665261418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 666061418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 737421418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 737821418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 758421418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 759221418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 759621418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 760421418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 832181418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 832581418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 853581418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 853981418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 854381418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 854781418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 926941418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 927341418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 947541418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 947941418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 949941418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 950341418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# 
+# === [4] Multi-Format Matrix at 1.5625 Mbps (8E1, 8O2, 7E1, 5N1) ===
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1045301418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1045701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1065901418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1066701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1067901418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1068701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1140701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1141101418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1164101418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1259701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1260101418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1280701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1281501418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1281901418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1282701418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1355741418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1356141418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1376341418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1376741418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1377141418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1377541418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1377941418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1378341418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1378741418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1379141418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1473461418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1473861418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1494461418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1494861418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1495261418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1495661418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1496061418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1496461418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1496861418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1589261418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1589661418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1611061418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1611461418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1611861418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1612261418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1612661418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# 
+# === [5] Fractional High-Speed Baud BAUD=0x8001 (div=1.5 -> 1,041,667 bps) ===
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1734101418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1734501418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1755101418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1755501418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1756301418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1757501418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1833021418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1833421418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1853621418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1854821418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1855621418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1856021418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# 
+# === [6] External RX Tolerance (+/-2.0%) at 1.5625 Mbps (BAUD=0x0001) ===
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1930141418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1930541418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1931341418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1932141418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1932941418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1960501418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1961301418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1962101418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# ** Warning: (vsim-3819) Scheduled event on delay net tb_max_baud.dut._1132_.D_delayed was cancelled.
+#    Time: 1962501418 ps  Iteration: 0  Instance: /tb_max_baud File: /home/vietanh/.ciel/ciel/sky130/versions/792ef67037d74c8c51811eab3ce23cf793491296/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v Line: 137742
+# 
+# ======================================================================
+# MAX BAUD VERIFICATION SUMMARY: CHECKS=137 FAIL=0 (Peak = 1,562,500 bps @ 25 MHz)
+# ======================================================================
+# PASS: tb_max_baud all checks passed!
+# ** Note: $finish    : /home/vietanh/Downloads/code/UART/UART/tb/tb_max_baud.v(320)
+#    Time: 1966360 ns  Iteration: 1  Instance: /tb_max_baud
+# End time: 17:13:04 on Dec 18,2026, Elapsed time: 0:04:13
+# Errors: 0, Warnings: 141
