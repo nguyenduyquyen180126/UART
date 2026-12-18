@@ -96,7 +96,11 @@
         ]
       },
       {
-        "name": "rx_done / rts_n",
+        "name": "rx_done_next (comb)",
+        "wave": "0.....|..1.|....0.."
+      },
+      {
+        "name": "rx_done / rts_n_q",
         "wave": "0.....|...1|.....0."
       },
       {

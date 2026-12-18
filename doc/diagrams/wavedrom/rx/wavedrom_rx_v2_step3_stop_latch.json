@@ -70,7 +70,7 @@
     ],
     {},
     [
-      "Output Regs",
+      "Output Regs (rts_n_q)",
       {
         "name": "rx_data [7:0]",
         "wave": "2........5.......",
@@ -80,11 +80,15 @@
         ]
       },
       {
+        "name": "rx_done_next (comb)",
+        "wave": "0.......1....0..."
+      },
+      {
         "name": "rx_done",
         "wave": "0........1....0.."
       },
       {
-        "name": "rts_n",
+        "name": "rts_n (rts_n_q FF)",
         "wave": "0........1....0.."
       },
       {
@@ -98,7 +102,7 @@
     ]
   ],
   "head": {
-    "text": "Step 3 — 2-Stop Bits (stop_b_num=1: STOP1→STOP2), Early-Return to IDLE, Output Latch & rx_clear",
+    "text": "Step 3 — 2-Stop Bits (stop_b_num=1), Early IDLE, rx_done_next Look-Ahead -> rts_n_q & rx_clear",
     "tick": 0
   },
   "config": {

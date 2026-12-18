@@ -1,0 +1,61 @@
+{
+  "signal": [
+    {
+      "name": "Phase",
+      "wave": "8...|8.....|8....",
+      "data": [
+        "A: Reset Release",
+        "B: APB rx_dis_next Look-Ahead",
+        "C: soft_rst_next Masks rx_dis_next"
+      ]
+    },
+    {
+      "name": "clk",
+      "wave": "p...|......|....."
+    },
+    {
+      "name": "rst_n",
+      "wave": "0.1.|......|....."
+    },
+    {},
+    [
+      "apb_regs Look-Ahead",
+      {
+        "name": "wr_cfg (CFG[6])",
+        "wave": "0...|.1010.|....."
+      },
+      {
+        "name": "rx_dis_next (comb)",
+        "wave": "0...|.1.0..|10..."
+      },
+      {
+        "name": "rx_dis (cfg[6])",
+        "wave": "0...|..1.0.|1..0."
+      },
+      {
+        "name": "do_soft_rst (CTRL[8])",
+        "wave": "0...|......|.10.."
+      },
+      {
+        "name": "soft_rst_next (comb)",
+        "wave": "0...|......|.10.."
+      },
+      {
+        "name": "soft_rst (reg)",
+        "wave": "0...|......|..10."
+      }
+    ],
+    {},
+    {
+      "name": "rts_n (rts_n_q FF)",
+      "wave": "1..0|..1.0.|1...0"
+    }
+  ],
+  "head": {
+    "text": "Step 5 — Registered rts_n_q (Preset=1) & apb_regs Look-Ahead (rx_dis_next / soft_rst_next)",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 2
+  }
+}
